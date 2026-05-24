@@ -99,9 +99,9 @@ if [ "$COMMIT" == "null" ]; then
   exit 1
 fi
 
-URL=https://patch-diff.githubusercontent.com/$ORG/$REPO/commit/$COMMIT.patch
+URL=https://api.github.com/repos/$ORG/$REPO/commits/$COMMIT
+PATCH_BODY=$(curl -Lfs -H "Accept: application/vnd.github.patch" "$URL")
 
-PATCH_BODY=$(curl -Lfs "$URL")
 CURL_EXIT=$?
 
 if [ "$CURL_EXIT" != "0" ]; then
