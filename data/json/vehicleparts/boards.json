@@ -86,7 +86,7 @@
     "copy-from": "base_board_abstract",
     "type": "vehicle_part",
     "item": "sheet_metal",
-    "durability": 120,
+    "durability": 220,
     "breaks_into": "ig_vp_sheet_metal",
     "//": "1 m square sheet, assume 200 cm weld, 50 cm weld per damage quadrant to repair",
     "requirements": {
@@ -114,6 +114,15 @@
     "type": "vehicle_part",
     "name": { "str": "quarterpanel" },
     "description": "A half-height metal wall.  Keeps zombies outside the vehicle but allows people to see over it.",
+    "requirements": {
+      "install": {
+        "skills": [ [ "mechanics", 1 ] ],
+        "time": "30 m",
+        "using": [ [ "welding_standard", 100 ], [ "vehicle_bolt_install", 1 ] ]
+      },
+      "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "12 m", "using": [ [ "vehicle_weld_removal", 1 ] ] },
+      "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "8 m", "using": [ [ "repair_welding_standard", 3 ] ] }
+    },
     "proportional": { "durability": 0.8 },
     "extend": { "flags": [ "HALF_BOARD" ] }
   },
@@ -161,7 +170,7 @@
     "name": { "str": "stow board" },
     "item": "sheet_metal",
     "color": "white",
-    "durability": 90,
+    "durability": 120,
     "description": "A metal wall with some small storage compartments built into it.  Keeps zombies outside the vehicle and prevents people from seeing through it.",
     "size": "30000 ml",
     "//": "1 m square sheet, assume 200 cm weld, 50 cm weld per damage quadrant to repair",
@@ -194,7 +203,7 @@
     "copy-from": "base_board_abstract",
     "item": "steel_plate",
     "color": "dark_gray",
-    "durability": 450,
+    "durability": 350,
     "description": "A strong metal wall.  Keeps zombies outside the vehicle and prevents people from seeing through it.",
     "breaks_into": "ig_vp_steel_plate",
     "//": "steel plating doesn't have a defined length so assume 200 cm weld like regular board, 50 cm weld per damage quadrant to repair",
@@ -223,6 +232,15 @@
     "name": { "str": "heavy-duty quarterpanel" },
     "description": "A half-height strong metal wall.  Keeps zombies outside the vehicle but allows people to see over it.",
     "proportional": { "durability": 0.8 },
+    "requirements": {
+      "install": {
+        "skills": [ [ "mechanics", 1 ] ],
+        "time": "80 m",
+        "using": [ [ "welding_standard", 20 ], [ "vehicle_bolt_install", 2 ] ]
+      },
+      "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "22 m", "using": [ [ "vehicle_weld_removal", 1 ] ] },
+      "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "8 m", "using": [ [ "repair_welding_standard", 3 ] ] }
+    },
     "extend": { "flags": [ "HALF_BOARD" ] }
   },
   {
@@ -232,7 +250,7 @@
     "item": "wood_plate",
     "color": "brown",
     "broken_color": "brown",
-    "durability": 100,
+    "durability": 80,
     "breaks_into": "ig_vp_wood_plate",
     "requirements": {
       "install": { "skills": [ [ "fabrication", 1 ] ], "time": "30 m", "using": [ [ "vehicle_nail_install", 1 ] ] },
@@ -256,6 +274,11 @@
     "name": { "str": "wooden quarterpanel" },
     "description": "A half-height wooden wall.  Keeps zombies outside the vehicle but allows people to see over it.",
     "proportional": { "durability": 0.8 },
+    "requirements": {
+      "install": { "skills": [ [ "fabrication", 1 ] ], "time": "25 m", "using": [ [ "vehicle_nail_install", 1 ] ] },
+      "removal": { "skills": [ [ "fabrication", 2 ] ], "time": "12 m", "using": [ [ "vehicle_nail_removal", 1 ] ] },
+      "repair": { "skills": [ [ "fabrication", 2 ] ], "time": "8 m", "using": [ [ "adhesive", 1 ] ] }
+    },
     "extend": { "flags": [ "HALF_BOARD" ] }
   },
   {
@@ -265,7 +288,7 @@
     "name": { "str": "extra light quarterpanel" },
     "item": "pipe",
     "looks_like": "halfboard",
-    "durability": 70,
+    "durability": 60,
     "description": "A half-height thin metal wall.  Keeps zombies outside the vehicle but allows people to see over it.",
     "breaks_into": [ { "item": "pipe", "prob": 50 } ],
     "//": "60 cm pipe, assume 120 cm weld, 30 weld per damage quadrant to repair",
@@ -273,7 +296,7 @@
       "install": {
         "skills": [ [ "mechanics", 1 ] ],
         "time": "20 m",
-        "using": [ [ "welding_standard", 120 ], [ "vehicle_bolt_install", 1 ] ]
+        "using": [ [ "welding_standard", 100 ], [ "vehicle_bolt_install", 1 ] ]
       },
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "10 m", "using": [ [ "vehicle_weld_removal", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "5 m", "using": [ [ "repair_welding_standard", 3 ] ] }
@@ -290,7 +313,7 @@
     "color": "dark_gray",
     "durability": 600,
     "name": { "str": "counterweight" },
-    "description": "A half-height heavy metal wall.  Commonly used in forklifts to balance them when lifting heavy things.",
+    "description": "A heavy block of metal about a meter tall.  These are commonly used in forklifts to balance them when lifting heavy things.",
     "//": "110 cm block, so 1/4 that, 30 cm weld per damage quadrant to repair",
     "breaks_into": "ig_vp_hdframe",
     "requirements": {
