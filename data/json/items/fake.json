@@ -55,6 +55,7 @@
     "use_action": [ "CAMERA", "PORTABLE_GAME", "EBOOKSAVE", "E_FILE_DEVICE" ],
     "etransfer_rate": "140 MB",
     "e_port": "phone",
+    "material": [ "plastic" ],
     "variables": { "browsed": "true" },
     "pocket_data": [
       {
@@ -89,6 +90,7 @@
     "description": "A system of surgical-grade scalpels.  They allow you to make precise cuts on corpses.",
     "to_hit": 2,
     "techniques": [ "PRECISE" ],
+    "material": [ "steel" ],
     "extend": { "flags": [ "TRADER_AVOID", "BIONIC_WEAPON", "UNBREAKABLE_MELEE", "CONDUCTIVE" ] },
     "qualities": [ [ "CUT", 2 ], [ "CUT_FINE", 5 ], [ "BUTCHER", 14 ] ],
     "melee_damage": { "stab": 8 }
