@@ -2599,7 +2599,7 @@
     "difficulty": 7,
     "time": "7 h 10 m",
     "book_learn": [ [ "textbook_armwest", 6 ], [ "book_arms_india", 7 ], [ "textbook_fabrication", 6 ], [ "recipe_melee", 6 ] ],
-    "using": [ [ "chainmail_standard", 7 ], [ "tailoring_cotton_sheet", 6 ] ],
+    "using": [ [ "chainmail_standard", 7 ] ],
     "components": [ [ [ "link_sheet", 7 ] ], [ [ "chain_link", 175 ] ], [ [ "wire", 1 ] ] ],
     "proficiencies": [ { "proficiency": "prof_closures" }, { "proficiency": "prof_chain_armour" } ]
   },
@@ -2610,7 +2610,7 @@
     "category": "CC_ARMOR",
     "subcategory": "CSC_ARMOR_TORSO",
     "time": "7 h 10 m",
-    "using": [ [ "chainmail_standard", 5 ], [ "tailoring_cotton_sheet", 4 ] ],
+    "using": [ [ "chainmail_standard", 5 ] ],
     "components": [ [ [ "link_sheet", 5 ] ], [ [ "chain_link", 131 ] ], [ [ "wire", 1 ] ] ]
   },
   {
@@ -2620,7 +2620,7 @@
     "category": "CC_ARMOR",
     "subcategory": "CSC_ARMOR_TORSO",
     "time": "8 h 5 m",
-    "using": [ [ "chainmail_standard", 10 ], [ "tailoring_cotton_sheet", 9 ] ],
+    "using": [ [ "chainmail_standard", 10 ] ],
     "components": [ [ [ "link_sheet", 10 ] ], [ [ "chain_link", 210 ] ], [ [ "wire", 2 ] ] ]
   },
   {
@@ -2635,12 +2635,10 @@
     "book_learn": [ [ "textbook_armwest", 6 ], [ "book_arms_india", 7 ], [ "textbook_fabrication", 6 ], [ "recipe_melee", 6 ] ],
     "using": [
       [ "chainmail_standard", 7 ],
-      [ "tailoring_cotton_sheet", 6 ],
       [ "armor_chainmail_assembling", 4 ],
       [ "strap_small", 4 ],
       [ "clasps", 4 ]
     ],
-    "components": [ [ [ "link_sheet", 7 ] ], [ [ "chain_link", 175 ] ], [ [ "wire", 1 ] ] ],
     "proficiencies": [ { "proficiency": "prof_closures" }, { "proficiency": "prof_chain_armour" } ]
   },
   {
@@ -2652,12 +2650,10 @@
     "time": "10 h",
     "using": [
       [ "chainmail_standard", 5 ],
-      [ "tailoring_cotton_sheet", 4 ],
       [ "armor_chainmail_assembling", 3 ],
       [ "strap_small", 2 ],
       [ "clasps", 4 ]
-    ],
-    "components": [ [ [ "link_sheet", 5 ] ], [ [ "chain_link", 131 ] ], [ [ "wire", 1 ] ] ]
+    ]
   },
   {
     "result": "chainmail_hauberk_xl",
@@ -2668,12 +2664,10 @@
     "time": "18 h",
     "using": [
       [ "chainmail_standard", 10 ],
-      [ "tailoring_cotton_sheet", 9 ],
       [ "armor_chainmail_assembling", 5 ],
       [ "strap_small", 8 ],
       [ "clasps", 4 ]
-    ],
-    "components": [ [ [ "link_sheet", 10 ] ], [ [ "chain_link", 210 ] ], [ [ "wire", 2 ] ] ]
+    ]
   },
   {
     "result": "bronze_cuirass",
