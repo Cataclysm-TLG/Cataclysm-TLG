@@ -362,6 +362,7 @@
         "encumbrance": 4
       },
       {
+        "material": [ { "type": "steel", "covered_by_mat": 100, "thickness": 1.2 } ],
         "encumbrance": 5,
         "coverage": 95,
         "covers": [
