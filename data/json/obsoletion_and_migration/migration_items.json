@@ -4517,6 +4517,11 @@
     "replace": "backpack"
   },
   {
+    "id": "survivor_rucksack",
+    "type": "MIGRATION",
+    "replace": "backpack"
+  },
+  {
     "id": "survivor_belt_notools",
     "type": "MIGRATION",
     "replace": "webbing_belt"
