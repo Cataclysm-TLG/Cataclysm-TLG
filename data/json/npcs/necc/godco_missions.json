@@ -925,7 +925,7 @@
       "offer": "Demand for my herbal medicine has gone up recently, and I'm struggling to get all of my ingredients sustainably.  I'm going to build some planters on the rooftop, but I lack the material to do so in full.  I'd compensate you fairly for bringing me a few loads of gravel.",
       "accepted": "Thanks, <name_g>.",
       "rejected": "I understand that it seems formidable, but the pay is good.",
-      "advice": "An outdoor emporium should have some.  Of course, you could always dig them up from a lakeshore or driveway.",
+      "advice": "If you can find a gravel pit you could dig them up there, or perhaps a home improvement or hardware.",
       "inquire": "Do you have the gravel?",
       "success": "Bless you.  I'll start on the garden right away.",
       "success_lie": "What good is this?",
