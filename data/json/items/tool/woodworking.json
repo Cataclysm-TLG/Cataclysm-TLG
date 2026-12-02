@@ -41,6 +41,7 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
+      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__chainsaw",
@@ -132,6 +133,7 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
+      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__polesaw",
@@ -217,6 +219,7 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
+      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__circsaw",
@@ -314,7 +317,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "electric chainsaw (off)", "str_pl": "electric chainsaws (off)" },
     "category": "tools",
-    "description": "A treecutting tool moonlighting as a weapon of opportunity.  If loaded with batteries, using this item will turn it on, turning it into a very powerful but unwieldy melee weapon.",
+    "description": "A woodcutting tool moonlighting as a weapon of opportunity.  If loaded with batteries, using this item will turn it on, turning it into a very powerful but unwieldy melee weapon.  Unfortunately, battery-powered saws are nowhere near as good at cutting down trees.",
     "weight": "6577 g",
     "volume": "2500 ml",
     "longest_side": "82 cm",
@@ -329,6 +332,7 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
+      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__elec_chainsaw",
@@ -416,6 +420,7 @@
       {
         "type": "effect_on_conditions",
         "menu_text": "Turn on",
+        "need_charges": 1,
         "effect_on_conditions": [
           {
             "id": "EOC_toolweapon_activate__elec_chainsaw_cord",
