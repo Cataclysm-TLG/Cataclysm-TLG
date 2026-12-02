@@ -5,21 +5,8 @@
     "looks_like": "hk_mp5",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
-    "//": [
-      "Yes, I know it's not really a glock smg.",
-      "It takes glock magazines, and it's own special one that I am also renaming to a glock magazine",
-      "so, I'm calling it a glock smg."
-    ],
-    "name": { "str": "Glock submachine gun" },
-    "description": "A submachine gun chambered in .45 ACP, accepting Glock magazines.",
-    "variant_type": "gun",
-    "variants": [
-      {
-        "id": "TDI",
-        "name": { "str": "KRISS Vector SMG" },
-        "description": "The Vector SMG is a delayed blowback submachine gun with a unique, in-line design that places both the shooter's hand and shoulder in line with the bore axis, reducing muzzle climb during bursts.  This one is chambered in .45 ACP."
-      }
-    ],
+    "name": { "str": "KRISS Vector SMG" },
+    "description":  "The Vector SMG is a delayed blowback submachine gun with a unique, in-line design that places both the shooter's hand and shoulder in line with the bore axis, reducing muzzle climb during bursts.",
     "weight": "3100 g",
     "volume": "4248 ml",
     "longest_side": "611 mm",
@@ -227,7 +214,7 @@
       [ "underbarrel mount", 1 ]
     ],
     "faults": [ { "fault": "fault_gun_blackpowder" }, { "fault": "fault_gun_dirt" } ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_EJECT", "NO_TURRET", "EASY_CLEAN" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_EJECT", "NO_TURRET", "EASY_CLEAN", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "45": 1 } } ],
     "melee_damage": { "bash": 10 }
   },
@@ -379,7 +366,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "pocket_data": [
       {
         "pocket_type": "MAGAZINE_WELL",
