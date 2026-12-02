@@ -86,7 +86,7 @@
     "id": "boating_license",
     "name": "Boating License",
     "description": "You've trained in how to pilot marine craft, as well as general boating and swimming safety.",
-    "points": 0,
+    "points": 1,
     "proficiencies": [ "prof_boat_pilot" ]
   },
   {
@@ -95,7 +95,7 @@
     "id": "lockpicking",
     "name": "Lockpicking (Beginner)",
     "description": "Whether it was for fun, innocent utility, or criminal intent, you learned the basics of how to silently pick locks.  Now, being able to get into secured places just got a lot more useful.",
-    "points": 1,
+    "points": 2,
     "proficiencies": [ "prof_lockpicking" ]
   },
   {
@@ -104,7 +104,7 @@
     "id": "lockpicking_expert",
     "name": "Lockpicking (Expert)",
     "description": "Maybe you're a certified locksmith, a career burglar, or an intense hobbyist.  Regardless, you've spent so long picking locks you could pop most open in under a minute easy, with the right tools.",
-    "points": 3,
+    "points": 4,
     "proficiencies": [ "prof_lockpicking", "prof_lockpicking_expert" ]
   },
   {
@@ -113,7 +113,7 @@
     "id": "parkour",
     "name": "Parkour",
     "description": "You've practiced parkour for many years, and made the world your playground.  It wouldn't be a lie to say that running is your life.  Which is good, because now that the end has come, you're running for your life.",
-    "points": 2,
+    "points": 4,
     "proficiencies": [ "prof_parkour" ]
   },
   {
@@ -167,7 +167,7 @@
     "id": "trapping",
     "name": "Trapping",
     "description": "You're experienced with setting traps and snares for small game or pests.",
-    "points": 2,
+    "points": 3,
     "proficiencies": [ "prof_traps", "prof_disarming", "prof_spotting" ]
   },
   {
@@ -244,7 +244,7 @@
     "id": "bushcraft",
     "name": "Bushcraft",
     "description": "You're proficient in a variety of core survival skills.",
-    "points": 3,
+    "points": 4,
     "proficiencies": [ "prof_fibers", "prof_leatherworking_basic", "prof_fibers_rope", "prof_traps", "prof_knapping", "prof_carving" ]
   },
   {
@@ -319,7 +319,7 @@
     "id": "melee_training",
     "name": "Melee Style",
     "description": "Whether for school, ren faires, or fitness, you've learned how to handle some kind of medieval weapon.  You start with a weapon-based martial arts style of your choosing.",
-    "points": 3,
+    "points": 4,
     "traits": [ "MARTIAL_ARTS_MELEE" ]
   },
   {
