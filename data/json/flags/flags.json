@@ -846,37 +846,44 @@
   {
     "id": "SHEATH_AXE",
     "type": "json_flag",
-    "restriction": "Item must fit in an axe sheath",
-    "info": "This item can <info>fit in an axe sheath</info> of the appropriate size."
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be an axe or similarly shaped item"
   },
   {
     "id": "SHEATH_KNIFE",
     "type": "json_flag",
-    "restriction": "Item must fit in a sheath",
-    "info": "This item can <info>fit in a sheath</info> of the appropriate size."
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be a knife or similarly shaped item"
   },
   {
     "id": "SHEATH_SWORD",
     "type": "json_flag",
-    "restriction": "Item must fit in a scabbard",
-    "info": "This item can <info>fit in a scabbard</info> of the appropriate size."
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be a sword or similarly shaped item"
   },
   {
     "id": "SHEATH_SPEAR",
     "type": "json_flag",
-    "restriction": "Item must attach to a spear strap",
-    "info": "This item can <info>attach to a spear strap</info> of the appropriate size."
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be a spear or similarly shaped item"
   },
   {
     "id": "SHEATH_BOW",
     "type": "json_flag",
-    "restriction": "Item must fit in a bow sling",
-    "info": "This item can <info>fit in a bow sling</info> of the appropriate size."
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be a bow or similarly shaped item"
   },
   {
-    "id": "SHEATH_GOLF",
+    "id": "HOLSTER_SMALL",
     "type": "json_flag",
-    "//": "This item can be stored in a bag of the appropriate size."
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be a handgun or similarly shaped item"
+  },
+  {
+    "id": "HOLSTER_LARGE",
+    "type": "json_flag",
+    "//": "Storage flag for pocket restrictions.",
+    "restriction": "Must be a long gun or similarly shaped item"
   },
   {
     "id": "SKINTIGHT",

@@ -80,7 +80,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "44": 10 } } ],
     "melee_damage": { "bash": 12 }
   },
@@ -113,7 +113,7 @@
     "barrel_length": "600 mm",
     "valid_mod_locations": [ [ "sling", 1 ], [ "sights mount", 1 ] ],
     "faults": [ { "fault": "fault_gun_blackpowder" }, { "fault": "fault_gun_dirt" } ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_EJECT", "NO_TURRET", "EASY_CLEAN" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_EJECT", "NO_TURRET", "EASY_CLEAN", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "44": 1 } } ],
     "melee_damage": { "bash": 10 }
   },
@@ -288,7 +288,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "44": 8 } } ],
     "melee_damage": { "bash": 12 }
   },
@@ -325,7 +325,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "44": 10 } } ],
     "melee_damage": { "bash": 12 }
   }
