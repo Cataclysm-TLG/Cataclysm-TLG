@@ -2689,7 +2689,12 @@
   {
     "type": "MIGRATION",
     "id": "backpack_giant",
-    "replace": "bigback"
+    "replace": "backpack_hiking"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bigback",
+    "replace": "backpack_hiking"
   },
   {
     "type": "MIGRATION",

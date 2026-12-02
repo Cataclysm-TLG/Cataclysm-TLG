@@ -60,7 +60,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       }
     ],
     "warmth": 6,
@@ -87,8 +88,8 @@
     "pocket_data": [
       {
         "pocket_type": "CONTAINER",
-        "max_contains_volume": "35 L",
-        "max_contains_weight": "40 kg",
+        "max_contains_volume": "38 L",
+        "max_contains_weight": "45 kg",
         "max_item_length": "60 cm",
         "magazine_well": "12 L",
         "moves": 450
@@ -157,7 +158,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -172,7 +174,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
@@ -186,7 +189,8 @@
         "extra_encumbrance": 1,
         "description": "Secured under compression straps or with a tool loop.",
         "ripoff": 5,
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
@@ -374,7 +378,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -389,7 +394,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -404,7 +410,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "tucked against back",
@@ -426,103 +433,6 @@
     "flags": [ "BELTED", "WATERPROOF", "ONLY_ONE", "OVERSIZE" ],
     "armor": [
       { "encumbrance": [ 10, 55 ], "coverage": 100, "covers": [ "torso" ], "specifically_covers": [ "torso_hanging_back" ] }
-    ]
-  },
-  {
-    "id": "bigback",
-    "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
-    "name": { "str": "high-volume rucksack" },
-    "description": "Also known as a \"bigpack\", this gigantic rucksack is prized by packrats, but it would be inadvisable to attempt any physical activity while wearing it.",
-    "weight": "3539 g",
-    "volume": "21 L",
-    "price": "200 USD",
-    "price_postapoc": "25 USD",
-    "material": [ "leather" ],
-    "symbol": "[",
-    "looks_like": "rucksack",
-    "color": "dark_gray",
-    "pocket_data": [
-      {
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "45 L",
-        "max_contains_weight": "50 kg",
-        "max_item_length": "75 cm",
-        "magazine_well": "10 L",
-        "moves": 300
-      },
-      {
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "5 L",
-        "max_contains_weight": "10 kg",
-        "max_item_length": "40 cm",
-        "magazine_well": "1 L",
-        "moves": 200
-      },
-      {
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "3 L",
-        "max_contains_weight": "3 kg",
-        "max_item_length": "30 cm",
-        "magazine_well": "800 ml",
-        "moves": 120
-      },
-      {
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "3 L",
-        "max_contains_weight": "3 kg",
-        "max_item_length": "30 cm",
-        "magazine_well": "800 ml",
-        "moves": 120
-      },
-      {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
-        "pocket_type": "CONTAINER",
-        "holster": true,
-        "max_contains_volume": "4 L",
-        "max_contains_weight": "6 kg",
-        "max_item_length": "100 cm",
-        "min_item_length": "40 cm",
-        "moves": 300,
-        "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
-        "ripoff": 5,
-        "transparent": true
-      },
-      {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
-        "pocket_type": "CONTAINER",
-        "holster": true,
-        "max_contains_volume": "4 L",
-        "max_contains_weight": "6 kg",
-        "max_item_length": "100 cm",
-        "min_item_length": "40 cm",
-        "moves": 300,
-        "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
-        "ripoff": 5,
-        "transparent": true
-      },
-      {
-        "//": "tucked against back",
-        "pocket_type": "CONTAINER",
-        "holster": true,
-        "max_contains_volume": "5 L",
-        "max_contains_weight": "4 kg",
-        "max_item_length": "150 cm",
-        "min_item_length": "60 cm",
-        "moves": 200,
-        "extra_encumbrance": 10,
-        "description": "Tucked between you and the backpack.",
-        "ripoff": 3,
-        "transparent": true
-      }
-    ],
-    "warmth": 10,
-    "material_thickness": 2,
-    "flags": [ "BELTED", "WATERPROOF", "ONLY_ONE", "OVERSIZE" ],
-    "armor": [
-      { "encumbrance": [ 16, 65 ], "coverage": 100, "covers": [ "torso" ], "specifically_covers": [ "torso_hanging_back" ] }
     ]
   },
   {
@@ -575,7 +485,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       }
     ],
     "warmth": 5,
@@ -648,7 +559,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       }
     ],
     "warmth": 5,
@@ -1704,7 +1616,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -1719,7 +1632,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "tucked against back",
@@ -1796,7 +1710,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -1811,7 +1726,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "tucked against back",
@@ -1888,7 +1804,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -1903,7 +1820,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "tucked against back",
@@ -2155,7 +2073,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -2170,7 +2089,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -2185,7 +2105,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       }
     ],
     "warmth": 8,

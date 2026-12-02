@@ -1604,17 +1604,16 @@
   {
     "id": "camelbak",
     "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
     "category": "container",
     "name": { "str": "hydration pack" },
     "looks_like": "runner_bag",
-    "description": "A slim and lightweight insulated plastic bladder worn on the back or within a hydration pouch in a backpack.  It has a large pocket and a capped mouth for filling with liquid, with a hose that allows the wearer to drink hands-free.",
+    "description": "A lightweight plastic bladder designed to be filled with water and stored in a specialized backpack.  An attached hose allows for hands-free drinking.",
     "weight": "286 g",
     "volume": "250 ml",
     "price": "100 USD",
     "price_postapoc": "2 USD 50 cent",
     "to_hit": -1,
-    "material": [ "nylon", "vinyl" ],
+    "material": [ "vinyl" ],
     "symbol": ")",
     "color": "dark_gray",
     "pocket_data": [
@@ -1627,18 +1626,7 @@
         "max_contains_weight": "20 kg"
       }
     ],
-    "armor": [
-      {
-        "material": [
-          { "type": "nylon", "covered_by_mat": 100, "thickness": 1.0 },
-          { "type": "vinyl", "covered_by_mat": 100, "thickness": 0.4 }
-        ],
-        "coverage": 30,
-        "covers": [ "torso" ],
-        "specifically_covers": [ "torso_hanging_back" ]
-      }
-    ],
-    "flags": [ "BELTED", "COLLAPSE_CONTENTS", "OVERSIZE" ],
+    "flags": [ "COLLAPSE_CONTENTS" ],
     "melee_damage": { "bash": 1 }
   },
   {

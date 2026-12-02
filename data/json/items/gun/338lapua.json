@@ -32,7 +32,7 @@
       [ "underbarrel mount", 1 ]
     ],
     "default_mods": [ "cheek_pad", "butt_hook", "bipod", "rifle_scope", "muzzle_brake" ],
-    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "ai_338mag", "ai_338mag_10" ] } ],
     "melee_damage": { "bash": 12 }
   },
@@ -71,7 +71,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "RELOAD_EJECT", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "RELOAD_EJECT", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "338lapua": 1 } } ],
     "barrel_volume": "820 ml",
     "melee_damage": { "bash": 12 }
@@ -98,7 +98,7 @@
     "durability": 10,
     "blackpowder_tolerance": 24,
     "built_in_mods": [ "cheek_pad" ],
-    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "//": "Cheek pad required for holding the buttstock in place and keep it from folding.",
     "default_mods": [ "match_trigger", "muzzle_brake" ],
     "valid_mod_locations": [
@@ -148,7 +148,7 @@
       [ "underbarrel", 1 ],
       [ "stock", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "melee_damage": { "bash": 12 }
   }
 ]

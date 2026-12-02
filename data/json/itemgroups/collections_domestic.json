@@ -500,7 +500,6 @@
       { "item": "travelpack", "prob": 7 },
       { "item": "backpack_denim", "prob": 1 },
       { "item": "backpack_hiking", "prob": 4 },
-      { "item": "bigback", "prob": 1 },
       { "item": "petpack", "prob": 1 },
       { "item": "smart_lamp", "prob": 1 },
       { "item": "runner_bag", "prob": 5 },

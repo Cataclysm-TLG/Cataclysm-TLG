@@ -469,7 +469,6 @@
         { "item": "backpack_tactical_large", "x": 55, "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "molle_pack", "x": 54, "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "rucksack", "x": 53, "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
-        { "item": "bigback", "x": [ 51, 52 ], "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "duffelbag", "x": [ 49, 50 ], "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "glasses_bal", "x": 46, "y": 65, "chance": 75, "repeat": [ 0, 100 ] },
         { "item": "mask_bal", "x": 45, "y": 65, "chance": 75, "repeat": [ 0, 50 ] },
