@@ -41,7 +41,6 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
-      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__chainsaw",
@@ -133,7 +132,6 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
-      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__polesaw",
@@ -219,7 +217,6 @@
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
-      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__circsaw",
@@ -258,6 +255,7 @@
     "to_hit": { "grip": "solid", "length": "hand", "surface": "line", "balance": "uneven" },
     "power_draw": "400 W",
     "revert_to": "circsaw_off",
+    "charges_per_use": 0,
     "qualities": [ [ "CUT", 1 ], [ "SAW_W", 2 ], [ "BUTCHER", -40 ] ],
     "use_action": {
       "type": "effect_on_conditions",
@@ -327,16 +325,15 @@
     "material": [ "steel", "plastic" ],
     "symbol": "/",
     "color": "red",
-    "charges_per_use": 0,
+    "charges_per_use": 1,
     "techniques": [ "SWEEP" ],
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Turn on",
-      "need_charges": 1,
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__elec_chainsaw",
-          "condition": { "math": [ "rng(6, 10) - n_damage_level() > 5" ] },
+          "condition": { "and": [ { "math": [ "rng(6, 10) - n_damage_level() > 5" ] }, { "not": "u_is_underwater" }, "has_ammo" ] },
           "effect": {
             "run_eocs": "EOC_toolweapon_activate",
             "variables": {
@@ -420,11 +417,10 @@
       {
         "type": "effect_on_conditions",
         "menu_text": "Turn on",
-        "need_charges": 1,
         "effect_on_conditions": [
           {
             "id": "EOC_toolweapon_activate__elec_chainsaw_cord",
-            "condition": { "math": [ "rng(6, 10) - n_damage_level() > 5" ] },
+          "condition": { "and": [ { "math": [ "rng(6, 10) - n_damage_level() > 5" ] }, { "not": "u_is_underwater" }, "has_ammo" ] },
             "effect": {
               "run_eocs": "EOC_toolweapon_activate",
               "variables": {

@@ -112,7 +112,7 @@
       },
       { "type": "link_up", "cable_length": 2, "charge_rate": "120 W" }
     ],
-    "flags": [ "SHEATH_SWORD", "NONCONDUCTIVE", "WATER_BREAK_ACTIVE" ],
+    "flags": [ "SHEATH_KNIFE", "NONCONDUCTIVE", "WATER_BREAK_ACTIVE" ],
     "melee_damage": { "bash": 2, "cut": 8 },
     "tool_ammo": [ "battery" ]
   },
