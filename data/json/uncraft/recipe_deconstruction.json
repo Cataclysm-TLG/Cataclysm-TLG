@@ -1219,51 +1219,6 @@
     ]
   },
   {
-    "result": "broken_mech_lifter",
-    "type": "uncraft",
-    "activity_level": "MODERATE_EXERCISE",
-    "skill_used": "electronics",
-    "difficulty": 8,
-    "time": "10 h",
-    "using": [ [ "soldering_standard", 30 ], [ "welding_standard", 20 ] ],
-    "qualities": [ { "id": "SCREW", "level": 1 }, { "id": "WRENCH", "level": 1 }, { "id": "SAW_M", "level": 1 } ],
-    "components": [
-      [ [ "ai_module", 1 ] ],
-      [ [ "sensor_module", 1 ] ],
-      [ [ "memory_module", 1 ] ],
-      [ [ "pathfinding_module", 1 ] ],
-      [ [ "identification_module", 1 ] ],
-      [ [ "targeting_module", 1 ] ],
-      [ [ "power_supply", 20 ] ],
-      [ [ "medium_storage_battery", 2 ] ],
-      [ [ "plut_cell", 4 ] ],
-      [ [ "mil_plate", 6 ] ]
-    ]
-  },
-  {
-    "result": "broken_mech_combat",
-    "type": "uncraft",
-    "activity_level": "MODERATE_EXERCISE",
-    "skill_used": "electronics",
-    "difficulty": 8,
-    "time": "10 h",
-    "using": [ [ "soldering_standard", 30 ], [ "welding_standard", 20 ] ],
-    "qualities": [ { "id": "SCREW", "level": 1 }, { "id": "WRENCH", "level": 1 }, { "id": "SAW_M", "level": 1 } ],
-    "components": [
-      [ [ "gatling_mech_laser_single", 1 ] ],
-      [ [ "ai_module", 1 ] ],
-      [ [ "sensor_module", 1 ] ],
-      [ [ "memory_module", 1 ] ],
-      [ [ "pathfinding_module", 1 ] ],
-      [ [ "identification_module", 1 ] ],
-      [ [ "targeting_module", 1 ] ],
-      [ [ "power_supply", 20 ] ],
-      [ [ "medium_storage_battery", 2 ] ],
-      [ [ "plut_cell", 4 ] ],
-      [ [ "mil_plate", 20 ] ]
-    ]
-  },
-  {
     "result": "broken_nursebot",
     "type": "uncraft",
     "activity_level": "MODERATE_EXERCISE",
