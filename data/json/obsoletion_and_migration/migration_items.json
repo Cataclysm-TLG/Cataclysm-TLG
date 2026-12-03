@@ -4630,5 +4630,15 @@
     "id": "bundle_javelin",
     "type": "MIGRATION",
     "replace": "javelin"
+  },
+  {
+    "id": "gatling_mech_laser",
+    "type": "MIGRATION",
+    "replace": "recon_mech_laser"
+  },
+  {
+    "id": "gatling_mech_laser_single",
+    "type": "MIGRATION",
+    "replace": "recon_mech_laser_single"
   }
 ]
