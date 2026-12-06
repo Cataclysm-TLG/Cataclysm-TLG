@@ -268,6 +268,7 @@ static const efftype_id effect_onfire( "onfire" );
 static const efftype_id effect_paincysts( "paincysts" );
 static const efftype_id effect_pre_conjunctivitis_bacterial( "pre_conjunctivitis_bacterial" );
 static const efftype_id effect_pre_conjunctivitis_viral( "pre_conjunctivitis_viral" );
+static const efftype_id effect_playing_instrument( "playing_instrument" );
 static const efftype_id effect_quadruped_full( "quadruped_full" );
 static const efftype_id effect_quadruped_half( "quadruped_half" );
 static const efftype_id effect_recover( "recover" );
@@ -12872,6 +12873,10 @@ read_condition_result Character::check_read_condition( const item &book ) const
             result |= read_condition_result::DRIVING;
         }
 
+        if( has_effect( effect_playing_instrument ) ) {
+            result |= read_condition_result::PLAYING_INSTRUMENT;
+        }
+
         if( !fun_to_read( book ) && !has_morale_to_read() && has_identified( book.typeId() ) ) {
             result |= read_condition_result::MORALE_LOW;
         }
@@ -12952,6 +12957,9 @@ const Character *Character::get_book_reader( const item &book,
     if( condition & read_condition_result::ILLITERATE ) {
         reasons.emplace_back( is_avatar() ? _( "You're illiterate!" ) : string_format(
                                   _( "%s is illiterate!" ), disp_name() ) );
+    } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+        reasons.emplace_back( is_avatar() ? _( "You are too busy playing an instrument." ) :
+                              string_format( _( "%s is too busy playing an instrument." ), disp_name() ) );
     } else if( condition & read_condition_result::NEED_GLASSES ) {
         reasons.emplace_back( is_avatar() ? _( "Your eyes won't focus without reading glasses." ) :
                               string_format( _( "%s's eyes won't focus without reading glasses." ), disp_name() ) );
@@ -12988,6 +12996,9 @@ const Character *Character::get_book_reader( const item &book,
             reasons.push_back( string_format( _( "%s %d needed to understand.  %s has %d" ),
                                               book_skill->name(), book_skill_requirement, elem->disp_name(),
                                               elem->get_knowledge_level( book_skill ) ) );
+        } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+            reasons.push_back( string_format( _( "%s is busy playing an instrument." ),
+                                              elem->disp_name() ) );
         } else if( condition & read_condition_result::NEED_GLASSES ) {
             reasons.push_back( string_format( _( "%s needs reading glasses!" ),
                                               elem->disp_name() ) );

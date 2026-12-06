@@ -492,7 +492,8 @@ enum class read_condition_result {
     NEED_GLASSES = 1 << 5,
     TOO_DARK = 1 << 6,
     MORALE_LOW = 1 << 7,
-    BLIND = 1 << 8
+    BLIND = 1 << 8,
+    PLAYING_INSTRUMENT = 1 << 9
 };
 
 template<>

@@ -1375,6 +1375,8 @@ bool npc::can_read( const item &book, std::vector<std::string> &fail_reasons )
     // Check for conditions that disqualify us
     if( condition & read_condition_result::ILLITERATE ) {
         fail_reasons.emplace_back( _( "I can't read!" ) );
+    } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+        fail_reasons.emplace_back( _( "I'm trying to play an instrument here." ) );
     } else if( condition & read_condition_result::NEED_GLASSES ) {
         fail_reasons.emplace_back( _( "I can't read without my glasses." ) );
     } else if( condition & read_condition_result::TOO_DARK ) {
