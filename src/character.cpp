@@ -5900,7 +5900,7 @@ void Character::check_needs_extremes()
                         category = "emaciated";
                     } else if( get_kcal_percent() < 0.5f ) {
                         category = "malnourished";
-                    } else if( get_kcal_percent() < 0.8f ) {
+                    } else if( get_kcal_percent() < 0.75f ) {
                         category = "low_cal";
                     }
                 } else {
@@ -5910,7 +5910,7 @@ void Character::check_needs_extremes()
                         category = "empty_emaciated";
                     } else if( get_kcal_percent() < 0.5f ) {
                         category = "empty_malnourished";
-                    } else if( get_kcal_percent() < 0.8f ) {
+                    } else if( get_kcal_percent() < 0.75f ) {
                         category = "empty_low_cal";
                     }
                 }
