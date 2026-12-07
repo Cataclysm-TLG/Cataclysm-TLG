@@ -358,7 +358,7 @@
     "min_cycle_recoil": 450,
     "modes": [ [ "DEFAULT", "semi-auto", 1 ] ],
     "valid_mod_locations": [ [ "barrel", 1 ], [ "mechanism", 2 ], [ "rail mount", 1 ], [ "sights mount", 1 ], [ "stock mount", 1 ] ],
-    "flags": [ "RELOAD_ONE" ],
+    "flags": [ "RELOAD_ONE", "HOLSTER_SMALL" ],
     "pocket_data": [
       {
         "pocket_type": "MAGAZINE",
@@ -374,8 +374,8 @@
     "copy-from": "mauser_c96",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
-    "name": { "str": "Federal Ordnance M714 Broomhandle pistol" },
-    "description": "A modern take on the original Mauser design, this variant is chambered for 9x19mm cartridges and, unlike its elder brother, the pre-1900 Mauser Broomhandle, this firearm feeds from detachable box magazines.  Whilst it features surplus Mauser parts in its construction, the frame of the pistol is of relatively modern manufacture.",
+    "name": { "str": "FO M714 Broomhandle pistol" },
+    "description": "Federal Ordnance's modern take on the original Mauser design, this variant is chambered for 9x19mm cartridges and, unlike its elder brother the pre-1900 Mauser Broomhandle, feeds from detachable box magazines.  While it features surplus Mauser parts in its construction, the frame of the pistol is of relatively modern manufacture.",
     "weight": "1070 g",
     "volume": "615 ml",
     "price": "900 USD",
