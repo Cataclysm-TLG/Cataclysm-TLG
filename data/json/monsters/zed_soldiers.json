@@ -397,7 +397,7 @@
     "description": "Still dressed in the ragged remains of deep blue naval fatigues, it's clear that this walking corpse was once a sailor of some description.",
     "copy-from": "mon_zombie_milbase_personnel",
     "looks_like": "mon_zombie_soldier",
-    "//": "no provision for body armour or helmets in either the weak point set or dissection set, as Navy sailors aren't normally dressed in military combat gear whilst shipside.",
+    "//": "no provision for body armour or helmets in either the weak point set or dissection set, as Navy sailors aren't normally dressed in military combat gear while shipside.",
     "death_drops": "mon_zombie_sailor_death_drops",
     "armor": { "electric": 2, "bash": 2, "cut": 2, "acid": 8, "bullet": 2 }
   },
