@@ -1089,11 +1089,9 @@ void avatar::reset_stats()
             mod_int_bonus( it.get_mod( "INT", reduced ) );
         }
     }
-
     Character::reset_stats();
     invalidate_tile_eye_level_cache();
     recalc_sight_limits();
-
 }
 
 // based on  D&D 5e level progression
