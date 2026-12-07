@@ -13647,8 +13647,12 @@ int item::fill_with( const item &contained, const int amount,
         }
     }
     if( num_contained == 0 ) {
-        debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
-                  contained_item.typeId().str(), contained_item.charges, typeId().str() );
+        if( !carrier || !carrier->is_avatar() ) {
+            debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
+                    contained_item.typeId().str(), contained_item.charges, typeId().str() );
+        } else {
+            add_msg( _( "The %s can't hold the %s." ), typeId().str(), contained_item.typeId().str() );
+        }
     }
     on_contents_changed();
     return num_contained;
