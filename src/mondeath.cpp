@@ -85,7 +85,7 @@ item_location mdeath::normal( map *here, monster &z )
             return splatter( here, z );
         } else {
             const float damage = std::floor( corpse_damage * itype::damage_scale );
-            return make_mon_corpse( here,  z, static_cast<int>( damage ) );
+            return make_mon_corpse( here, z, static_cast<int>( damage ) );
         }
     }
     return {};
@@ -336,9 +336,10 @@ item_location make_mon_corpse( map *here, monster &z, int damageLvl )
                 continue;
             }
 
-            if( veh.add_item( *here, vpart, corpse ) ) {
+            if( const std::optional<vehicle_stack::iterator> it =
+                    veh.add_item( *here, vpart, corpse ) ) {
                 vehicle_cursor vc( veh, part );
-                return item_location( vc, &corpse );
+                return item_location( vc, &**it );
             }
         }
     }
