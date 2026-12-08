@@ -3434,6 +3434,12 @@ void monster::drop_items_on_death( map *here, item *corpse ) const
     // for non corpses this is much simpler
     if( !corpse ) {
         for( item &it : new_items ) {
+            if( has_flag( mon_flag_FILTHY ) ) {
+                if( ( it.is_armor() || it.is_pet_armor() ) && !it.is_gun() ) {
+                    // handle wearable guns as a special case
+                    it.set_flag( STATIC( flag_id( "FILTHY" ) ) );
+                }
+            }
             here->add_item_or_charges( pos_bub( *here ), it );
         }
         return;
