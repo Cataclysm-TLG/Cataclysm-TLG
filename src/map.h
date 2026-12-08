@@ -1372,6 +1372,7 @@ class map
         map_stack i_at( const point_bub_ms &p ) {
             return i_at( tripoint_bub_ms( p, abs_sub.z() ) );
         }
+        // Gets liquids from water sources where they are considered infinite, e.g. "shallow water" but not a toilet with finite_water_source.
         item liquid_from( const tripoint_bub_ms &p ) const;
         void i_clear( const tripoint_bub_ms &p );
         void i_clear( const point_bub_ms &p ) {

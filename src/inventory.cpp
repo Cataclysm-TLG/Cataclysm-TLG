@@ -530,11 +530,11 @@ void inventory::form_from_map( map &m, std::vector<tripoint_bub_ms> pts, const C
 
     for( const tripoint_bub_ms &p : pts ) {
         const ter_id &t = m.ter( p );
-        // a temporary hack while trees are terrain
+        // A temporary hack while trees are terrain.
         if( t->has_flag( ter_furn_flag::TFLAG_TREE ) ) {
             provide_pseudo_item( itype_butchery_tree_pseudo );
         }
-        // Another terrible hack, as terrain can't provide pseudo items, and construction can't do multi-step furniture
+        // Another terrible hack, as terrain can't provide pseudo items, and construction can't do multi-step furniture.
         ter_id brick_oven( "t_brick_oven" );
         if( t == brick_oven ) {
             provide_pseudo_item( itype_brick_oven_pseudo );
@@ -562,8 +562,10 @@ void inventory::form_from_map( map &m, std::vector<tripoint_bub_ms> pts, const C
                 }
             }
         }
+
         if( m.accessible_items( p ) ) {
             // Liquidcont means the tile has a basin, tub, etc. that works like a watertight container.
+            // TODO: Is this not supposed to be getting finite sources like keg and finite_water_source?
             const bool liquidcont = t->has_flag( ter_furn_flag::TFLAG_LIQUIDCONT );
             for( item &i : m.i_at( p ) ) {
                 // If it's the player requesting this from from map inventory, don't allow
@@ -580,19 +582,28 @@ void inventory::form_from_map( map &m, std::vector<tripoint_bub_ms> pts, const C
                 }
             }
         }
-        // Kludges for now!
+
         if( m.has_nearby_fire( p, 0 ) ) {
             if( item *fire = provide_pseudo_item( itype_fire ) ) {
                 fire->charges = 1;
             }
         }
-        // Handle any water from map sources.
-        item water = m.liquid_from( p );
-        if( !water.is_null() ) {
-            add_item( water );
+
+        // Infinite sources of liquids:
+        item liquid = m.liquid_from( p );
+        if( !liquid.is_null() ) {
+            add_item( liquid );
         }
 
-        // keg-kludge
+        // Finite sources of liquids:
+        if( f->has_examine( iexamine::finite_water_source ) ) {
+            map_stack liq_contained = m.i_at( p );
+            for( item &i : liq_contained ) {
+                if( i.made_of( phase_id::LIQUID ) ) {
+                    add_item( i );
+                }
+            }
+        }
         if( f->has_examine( iexamine::keg ) ) {
             map_stack liq_contained = m.i_at( p );
             for( item &i : liq_contained ) {
@@ -602,7 +613,7 @@ void inventory::form_from_map( map &m, std::vector<tripoint_bub_ms> pts, const C
             }
         }
 
-        // form from vehicle
+        // Form from vehicle:
         if( optional_vpart_position vp = m.veh_at( p ) ) {
             vp->form_inventory( m, *this );
         }
