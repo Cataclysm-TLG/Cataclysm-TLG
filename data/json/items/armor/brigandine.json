@@ -11,12 +11,13 @@
     "price": "600 USD",
     "price_postapoc": "120 USD",
     "to_hit": -5,
-    "material": [ "canvas", "steel" ],
+    "material": [ { "type": "canvas", "portion": 8 }, { "type": "steel", "portion": 2 } ],
     "melee_damage": { "bash": 6 },
     "symbol": "[",
     "looks_like": "armor_larmor",
     "color": "light_gray",
     "longest_side": "60 cm",
+    "warmth": 45,
     "flags": [ "OUTER", "STURDY", "VARSIZE" ],
     "armor": [
       {
@@ -26,7 +27,7 @@
         ],
         "covers": [ "torso" ],
         "coverage": 95,
-        "encumbrance": 26
+        "encumbrance": 24
       }
     ]
   },
@@ -61,7 +62,8 @@
     "price": "300 USD",
     "price_postapoc": "10 USD",
     "to_hit": 1,
-    "material": [ "steel", "canvas" ],
+    "warmth": 45,
+    "material": [ { "type": "steel", "portion": 2 }, { "type": "canvas", "portion": 8 } ],
     "symbol": "[",
     "looks_like": "armguard_hard",
     "color": "light_gray",
@@ -110,7 +112,8 @@
     "price": "400 USD",
     "price_postapoc": "10 USD",
     "to_hit": 1,
-    "material": [ "steel", "canvas" ],
+    "warmth": 45,
+    "material": [ { "type": "steel", "portion": 2 }, { "type": "canvas", "portion": 8 } ],
     "symbol": "[",
     "looks_like": "platemail_leg_guards",
     "color": "light_gray",
@@ -159,8 +162,9 @@
     "price": "50 USD 12 cent",
     "price_postapoc": "25 USD",
     "to_hit": -1,
+    "warmth": 45,
     "melee_damage": { "bash": 6 },
-    "material": [ "steel", "canvas" ],
+    "material": [ { "type": "steel", "portion": 3 }, { "type": "canvas", "portion": 7 } ],
     "symbol": "[",
     "color": "light_gray",
     "flags": [ "STURDY", "OUTER", "VARSIZE" ],
@@ -172,7 +176,7 @@
         ],
         "covers": [ "hand_l", "hand_r" ],
         "specifically_covers": [ "hand_back_l", "hand_back_r", "hand_wrist_l", "hand_wrist_r" ],
-        "coverage": 100,
+        "coverage": 95,
         "encumbrance": 26
       },
       {
