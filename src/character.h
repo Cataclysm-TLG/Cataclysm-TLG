@@ -703,12 +703,14 @@ class Character : public Creature, public visitable
         std::vector<speed_bonus_effect> get_speed_bonus_effects() const;
         int get_speed() const override;
         int get_enchantment_speed_bonus() const;
-        // Strength modified by limb lifting score
+        // Strength modified by limb lifting score.
         int get_arm_str() const;
         // Perception modified by vision score (or NV, if it's dark).
         int get_vision_per() const;
-        // Defines distance from which CAMOUFLAGE mobs are visible
+        // Defines distance from which CAMOUFLAGE mobs are visible.
         int spot_check() const override;
+        // Gets throwing skill modified by posture,
+        float throwing_skill_adjusted() const;
 
         // Penalty modifiers applied for ranged attacks due to low stats
         int ranged_dex_mod() const;
