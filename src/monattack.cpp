@@ -389,8 +389,8 @@ bool mattack::eat_crop( monster *z )
                 continue;
             }
             if( z->amount_eaten <= z->stomach_size ) {
-                //Check for stomach size 0 so as to not break creatures which haven't
-                //been given a stomach size yet.
+                // Check for stomach size 0 so as to not break creatures which haven't
+                // been given a stomach size yet.
                 int consumed = 1;
                 if( item.count_by_charges() ) {
                     int kcal = default_character_compute_effective_nutrients( item ).kcal();

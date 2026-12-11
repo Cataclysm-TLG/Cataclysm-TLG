@@ -2319,9 +2319,10 @@ class Character : public Creature, public visitable
         int item_reload_cost( const item &it, const item &ammo, int qty ) const;
 
         projectile thrown_item_projectile( const item &thrown ) const;
-        int thrown_item_adjusted_damage( const item &thrown ) const;
-        // calculates the total damage possible from a thrown item, without resistances and such.
-        int thrown_item_total_damage_raw( const item &thrown ) const;
+
+        /** Returns bonus bash damage on an item thrown by this character. */
+        float thrown_item_bonus_damage( const item &thrown, bool railgun = false ) const;
+
         /** Maximum thrown range with a given item, taking all active effects into account. */
         int throw_range( const item & ) const;
         /** Maximum thrown range with a given item, taking all active effects into account. */

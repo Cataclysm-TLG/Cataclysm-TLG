@@ -518,7 +518,7 @@
     "material": [ "stone" ],
     "ammo_type": "rock",
     "flags": [ "TRADER_AVOID", "NPC_THROWN" ],
-    "weight": "657 g",
+    "weight": "575 g",
     "volume": "250 ml",
     "damage": { "damage_type": "bash", "amount": 7 },
     "stack_max": 1,
@@ -530,8 +530,7 @@
     "recovery_chance": 98,
     "effects": [ "NEVER_MISFIRES", "NON_FOULING" ],
     "qualities": [ [ "HAMMER", 1 ] ],
-    "melee_damage": { "bash": 7 },
-    "thrown_damage": { "damage_type": "bash", "amount": 6 }
+    "melee_damage": { "bash": 7 }
   },
   {
     "type": "ITEM",
@@ -543,7 +542,7 @@
     "description": "A palm-sized stone about the right shape to be used as ammunition for a sling.",
     "material": [ "stone" ],
     "volume": "50 ml",
-    "weight": "67 g",
+    "weight": "115 g",
     "ammo_type": "pebble",
     "flags": [ "TRADER_AVOID" ],
     "damage": { "damage_type": "bash", "amount": 2 },

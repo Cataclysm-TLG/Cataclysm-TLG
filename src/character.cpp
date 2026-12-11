@@ -8432,13 +8432,13 @@ ret_val<void> Character::can_wield( const item &it ) const
             const optional_vpart_position veh_part = here.veh_at( pos_abs() );
             if( !veh_part.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) {
                 return ret_val<void>::make_failure( _( "You need both hands to wield the %s but are driving." ),
-                    it.tname() );
+                                                    it.tname() );
             }
         }
         if( missing_arms || armor_restricts_hands ) {
             if( armor_restricts_hands ) {
                 return ret_val<void>::make_failure(
-                        _( "Something you are wearing hinders the use of both hands." ) );
+                           _( "Something you are wearing hinders the use of both hands." ) );
             } else {
                 return ret_val<void>::make_failure( _( "You are too weak to wield the %s with only one good arm." ),
                                                     it.tname() );

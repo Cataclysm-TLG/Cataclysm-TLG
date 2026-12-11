@@ -119,6 +119,7 @@ static const ammotype ammo_m235( "m235" );
 static const ammotype ammo_metal_rail( "metal_rail" );
 static const ammotype ammo_strange_arrow( "strange_arrow" );
 
+static const bionic_id bio_pitch_perfect( "bio_pitch_perfect" );
 static const bionic_id bio_railgun( "bio_railgun" );
 
 static const character_modifier_id
@@ -160,15 +161,9 @@ static const limb_score_id limb_score_manip( "manip" );
 static const limb_score_id limb_score_night_vis( "night_vis" );
 static const limb_score_id limb_score_vision( "vision" );
 
-static const material_id material_budget_steel( "budget_steel" );
-static const material_id material_case_hardened_steel( "case_hardened_steel" );
 static const material_id material_glass( "glass" );
-static const material_id material_high_steel( "high_steel" );
 static const material_id material_iron( "iron" );
-static const material_id material_low_steel( "low_steel" );
-static const material_id material_med_steel( "med_steel" );
 static const material_id material_steel( "steel" );
-static const material_id material_tempered_steel( "tempered_steel" );
 
 static const morale_type morale_pyromania_nofire( "morale_pyromania_nofire" );
 static const morale_type morale_pyromania_startfire( "morale_pyromania_startfire" );
@@ -193,7 +188,7 @@ static const trap_str_id tr_target_spinner( "tr_target_spinner" );
 
 static const std::string gun_mechanical_simple( "gun_mechanical_simple" );
 
-static const std::set<material_id> ferric = { material_iron, material_steel, material_budget_steel, material_case_hardened_steel, material_high_steel, material_low_steel, material_med_steel, material_tempered_steel };
+static const std::set<material_id> ferric = { material_iron, material_steel };
 
 // Maximum duration of aim-and-fire loop, in turns
 static constexpr int AIF_DURATION_LIMIT = 10;
@@ -1510,28 +1505,16 @@ int Character::throwing_dispersion( const item &to_throw, Creature *critter,
 static float throwing_skill_adjusted( const Character &guy )
 {
     float skill_level = std::min( static_cast<float>( MAX_SKILL ), guy.get_skill_level( skill_throw ) );
-    // if you are lying on the floor, you can't really throw that well
-    if( guy.has_effect( effect_downed ) ) {
-        skill_level = std::max( 0.0f, skill_level - 5 );
+    // if you are lying on the floor, you can't really throw that well.
+    if( guy.is_on_ground() ) {
+        if( !guy.has_flag( flag_PSEUDOPOD_GRASP ) ) {
+            skill_level = std::max( 0.0f, skill_level - 4 );
+        }
+    }
+    if( guy.has_bionic( bio_pitch_perfect ) ) {
+        skill_level += 2;
     }
     return skill_level;
-}
-
-int Character::thrown_item_adjusted_damage( const item &thrown ) const
-{
-    const bool do_railgun = has_active_bionic( bio_railgun ) && thrown.made_of_any( ferric );
-
-    // The damage dealt due to item's weight, player's strength, and skill level
-    // Up to str/2 or weight/100g (lower), so 10 str is 5 damage before multipliers
-    // Railgun doubles the effective strength
-    ///\ARM_STR increases throwing damage
-    double stats_mod = do_railgun ? get_arm_str() : ( get_arm_str() / 2.0 );
-    // modify strength impact based on skill level, clamped to [0.15 - 1]
-    // mod = mod * [ ( ( skill / max_skill ) * 0.85 ) + 0.15 ]
-    stats_mod *= ( std::min( static_cast<float>( MAX_SKILL ),
-                             get_skill_level( skill_throw ) ) /
-                   static_cast<double>( MAX_SKILL ) ) * 0.85 + 0.15;
-    return stats_mod;
 }
 
 projectile Character::thrown_item_projectile( const item &thrown ) const
@@ -1543,33 +1526,45 @@ projectile Character::thrown_item_projectile( const item &thrown ) const
     return proj;
 }
 
-int Character::thrown_item_total_damage_raw( const item &thrown ) const
+float Character::thrown_item_bonus_damage( const item &thrown, bool railgun ) const
 {
+    const bool do_railgun = railgun;
+    double stats_mod = get_arm_str() / 2.0;
+    // Railgun effectively adds up to 12 strength to our damage here.
+    if( do_railgun ) {
+        const int ferric_portion = thrown.made_of( material_steel ) + thrown.made_of( material_iron );
+        if( ferric_portion > 0 ) {
+            const float ferric_fraction = ferric_portion / static_cast<float>( thrown.type->mat_portion_total );
+            stats_mod += 6.0 * ferric_fraction;
+            add_msg_debug( debugmode::DF_RANGED, "Item is %1s%% ferric, effective strength is %2s.",
+                           ( ferric_fraction * 100.0 ), ( stats_mod * 2.0 ) );
+        }
+    }
+
+    double throw_skill = static_cast<double>( std::min( static_cast<float>( MAX_SKILL ),
+                         throwing_skill_adjusted( *this ) ) );
+    stats_mod *= ( throw_skill / static_cast<double>( MAX_SKILL ) ) * 0.85 + 0.15;
+
     projectile proj = thrown_item_projectile( thrown );
 
-    // FIXME: Low-weight items with 0 melee damage, such as pebbles, always come back 0 here.
+    double mass = to_gram( thrown.weight() );
+    double volume = to_milliliter( thrown.volume() );
+    double density = mass / volume;
 
-    proj.impact.add_damage( damage_bash, std::min( thrown.weight() / 100.0_gram,
-                            static_cast<double>( thrown_item_adjusted_damage( thrown ) ) ) );
-    const int glass_portion = thrown.made_of( material_glass );
-    const float glass_fraction = glass_portion / static_cast<float>( thrown.type->mat_portion_total );
-    const units::volume volume = thrown.volume() * glass_fraction;
-    // Item will shatter upon landing, destroying the item, dealing damage, and making noise
-    if( !thrown.active && glass_portion &&
-        rng( 0, units::to_milliliter( 2_liter - volume ) ) < get_arm_str() * 100 ) {
-        proj.impact.add_damage( damage_cut, units::to_milliliter( volume ) / 500.0f );
-    }
-    // Some minor (skill/2) armor piercing for skillful throws
-    // Not as much as in melee, though
-    const float skill_level = throwing_skill_adjusted( *this );
-    for( damage_unit &du : proj.impact.damage_units ) {
-        du.res_pen += skill_level / 2.0f;
-    }
+    double weight_cap = std::max( mass / 100.0,
+                                  std::sqrt( mass * density / 100.0 ) );
+    double bash_bonus = std::min( stats_mod, weight_cap );
+    add_msg_debug( debugmode::DF_RANGED,
+                   "Damage cap from character: %1s, from weight and density: %2s, final bonus damage: %3s", stats_mod,
+                   weight_cap, bash_bonus );
+    proj.impact.add_damage( damage_bash, bash_bonus );
 
     int total_damage = 0;
     for( damage_unit &du : proj.impact.damage_units ) {
         total_damage += du.amount * du.damage_multiplier;
+
     }
+
     return total_damage;
 }
 
@@ -1583,49 +1578,53 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     const int move_cost = throw_cost( *this, to_throw );
     mod_moves( -move_cost );
 
-    const int throwing_skill = round( get_skill_level( skill_throw ) );
+    const int throwing_skill_raw = round( get_skill_level( skill_throw ) );
+    const int throwing_skill = throwing_skill_adjusted( *this );
     const units::volume volume = to_throw.volume();
     const units::mass weight = to_throw.weight();
 
-    // Set activity level to 12 * str_ratio, with 12 being max (EXPLOSIVE_EXERCISE)
-    // This ratio should never be below 0 and above 1
     const int stamina_cost = get_standard_stamina_cost( &thrown );
-    mod_stamina( stamina_cost + throwing_skill );
+    mod_stamina( stamina_cost );
 
-    const float skill_level = throwing_skill_adjusted( *this );
-    add_msg_debug( debugmode::DF_RANGED, "Adjusted throw skill %g", skill_level );
     projectile proj = thrown_item_projectile( thrown );
     damage_instance &impact = proj.impact;
+    add_msg_debug( debugmode::DF_RANGED, "Sum of base damage (all types) for item: %1s",
+                   thrown.base_damage_thrown().total_damage() );
     std::set<ammo_effect_str_id> &proj_effects = proj.proj_effects;
 
+    // Pre-check sources of bonus damage.
     const bool do_railgun = has_active_bionic( bio_railgun ) && thrown.made_of_any( ferric );
+    // Item will shatter upon landing, destroying the item, dealing damage, and making noise
+    const int glass_portion = thrown.made_of( material_glass );
+    const float glass_fraction = glass_portion / static_cast<float>( thrown.type->mat_portion_total );
+    const units::volume glass_vol = volume * glass_fraction;
+    /** @ARM_STR increases chance of shattering thrown glass items */
+    const bool shatter = !thrown.active && glass_portion &&
+                         rng( 0, units::to_milliliter( 2_liter - glass_vol ) ) < get_arm_str() * 100;
 
-    impact.add_damage( damage_bash, std::min( weight / 100.0_gram,
-                       static_cast<double>( thrown_item_adjusted_damage( thrown ) ) ) );
+    double bonus_bash_damage = static_cast<double>( thrown_item_bonus_damage( thrown, do_railgun ) );
+    add_msg_debug( debugmode::DF_RANGED, "Bonus bash damage: %s", bonus_bash_damage );
 
+    // Add the bash damage to our throw.
+    impact.add_damage( damage_bash, std::min( weight / 100.0_gram, bonus_bash_damage ) );
+
+    // Bonus damage or multipliers from enchantments.
     impact.add_damage( damage_bash,
                        enchantment_cache->get_value_add( enchant_vals::mod::THROW_DAMAGE ) );
     impact.mult_damage( 1 + enchantment_cache->get_value_multiply( enchant_vals::mod::THROW_DAMAGE ) );
+
     if( thrown.has_flag( flag_ACT_ON_RANGED_HIT ) ) {
         proj_effects.insert( ammo_effect_ACT_ON_RANGED_HIT );
         thrown.active = true;
     }
 
-    // Item will shatter upon landing, destroying the item, dealing damage, and making noise
-    const int glass_portion = thrown.made_of( material_glass );
-    const float glass_fraction = glass_portion / static_cast<float>( thrown.type->mat_portion_total );
-    const units::volume glass_vol = volume * glass_fraction;
-    /** @ARM_STR increases chance of shattering thrown glass items (NEGATIVE) */
-    const bool shatter = !thrown.active && glass_portion &&
-                         rng( 0, units::to_milliliter( 2_liter - glass_vol ) ) < get_arm_str() * 100;
-
-    // Item will burst upon landing, destroying the item, and spilling its contents
+    // Item will burst upon landing, destroying the item, and spilling its contents.
     const bool burst = thrown.has_property( "burst_when_filled" ) && thrown.is_container() &&
                        thrown.get_property_int64_t( "burst_when_filled" ) <= static_cast<double>
                        ( thrown.total_contained_volume().value() ) / thrown.get_total_capacity().value() *
                        100;
 
-    // Add some ammo_effects to the projectile
+    // Add some ammo_effects to the projectile.
     if( weight > 500_gram ) {
         proj_effects.insert( ammo_effect_HEAVY_HIT );
     }
@@ -1638,7 +1637,7 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     proj_effects.insert( ammo_effect_NO_ITEM_DAMAGE );
 
     if( thrown.active ) {
-        // Can't have Molotovs embed into monsters as monsters don't have inventory processing
+        // Can't have Molotovs embed into monsters as monsters don't have inventory processing.
         proj_effects.insert( ammo_effect_NO_EMBED );
     }
 
@@ -1651,10 +1650,15 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
         proj_effects.insert( ammo_effect_WIDE );
     }
 
-    // Deal extra cut damage if the item breaks
     if( shatter ) {
-        impact.add_damage( damage_cut, units::to_milliliter( volume ) / 500.0f );
-        proj_effects.insert( ammo_effect_SHATTER_SELF );
+        // Add randomized cut damage based on volume of glass shattered.
+        if( !thrown.active && glass_portion ) {
+            float shatter_damage = rng_float( 0.f,
+                                              static_cast<float>( units::to_milliliter( glass_vol ) ) / 500.0f );
+            add_msg_debug( debugmode::DF_RANGED, "Shattering glass adds %s cut damage.", shatter_damage );
+            proj.impact.add_damage( damage_cut, shatter_damage );
+            proj_effects.insert( ammo_effect_SHATTER_SELF );
+        }
     }
 
     // TODO: Add wet effect if other things care about that
@@ -1665,7 +1669,7 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     // Some minor (skill/2) armor piercing for skillful throws
     // Not as much as in melee, though
     for( damage_unit &du : impact.damage_units ) {
-        du.res_pen += skill_level / 2.0f;
+        du.res_pen += throwing_skill / 2.0f;
     }
     // handling for tangling thrown items
     if( thrown.has_flag( flag_TANGLE ) ) {
@@ -1680,7 +1684,7 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
                                          blind_throw_from_pos.has_value() ) );
     const itype *thrown_type = thrown.type;
 
-    // Put the item into the projectile
+    // Put the item into the projectile.
     proj.set_drop( std::move( thrown ) );
     if( thrown_type->has_flag( flag_CUSTOM_EXPLOSION ) ) {
         proj.set_custom_explosion( thrown_type->explosion );
@@ -1691,12 +1695,10 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
 
     int range = trig_dist( throw_from, target );
     proj.range = range;
-    float skill_lvl = get_skill_level( skill_throw );
-
-    // XP is awarded based on difficulty of the throw relative to our skill
-    float range_factor = range - skill_lvl + 5;
+    // XP is awarded based on difficulty of the throw relative to our actual skill.
+    float range_factor = range - throwing_skill_raw + 5;
     if( critter ) {
-        range_factor += std::max( 0.f, critter->get_dodge() - get_skill_level( skill_throw ) );
+        range_factor += std::max( 0.f, critter->get_dodge() - throwing_skill_raw );
         range_factor += std::max( 0.0, 3.0 - critter->ranged_target_size() );
     }
 
@@ -4690,7 +4692,8 @@ bool gunmode_checks_common( avatar &you, const map &m, std::vector<std::string> 
 
     const optional_vpart_position vp = m.veh_at( you.pos_bub() );
     if( vp && vp->vehicle().player_in_control( m, you ) && ( ( ( gmode->is_two_handed( you ) ||
-            gmode->has_flag( flag_FIRE_TWOHAND ) ) ) && !vp.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) ) {
+            gmode->has_flag( flag_FIRE_TWOHAND ) ) ) &&
+            !vp.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) ) {
         messages.push_back( string_format( _( "You can't fire your %s while driving." ),
                                            gmode->tname() ) );
         result = false;

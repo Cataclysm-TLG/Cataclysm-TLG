@@ -103,6 +103,7 @@ static const damage_type_id damage_heat( "heat" );
 
 static const efftype_id effect_airborne( "airborne" );
 static const efftype_id effect_blind( "blind" );
+static const efftype_id effect_deaf( "deaf" );
 static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_foamcrete_slow( "foamcrete_slow" );
 static const efftype_id effect_invisibility( "invisibility" );
@@ -1834,8 +1835,9 @@ bool Creature::react_to_ranged( const Creature *attacker, bool low_velocity )
         return false;
     }
     map &here = get_map();
-    // If we're blind or stunned we can't track throws, and we don't need to if we see the attacker.
-    if( sees( here, *attacker ) || has_effect( effect_blind ) || has_effect( effect_stunned ) ) {
+    // If we're senseless or stunned we can't track throws, and we don't need to if we see the attacker.
+    if( sees( here, *attacker ) || ( has_effect( effect_blind ) && ( has_effect( effect_deaf ) ||
+                                     !has_flag( mon_flag_GOODHEARING ) ) ) || has_effect( effect_stunned ) ) {
         return false;
     }
     // Zombies are dumb. Robots are REALLY dumb.
