@@ -870,7 +870,9 @@ npc_attack_rating npc_attack_throw::evaluate_tripoint(
     }
 
     const float throw_mult = throw_cost( source, single_item ) * source.speed_rating() / 100.0f;
-    const int damage = source.thrown_item_total_damage_raw( single_item );
+    // Get the item's base damage plus how much we would do if we threw it.
+    const int damage = single_item.base_damage_thrown().total_damage() +
+                       source.thrown_item_bonus_damage( single_item );
     float dps = damage / throw_mult;
     const int distance_to_me = trig_dist( location,
                                           source.pos_bub() );

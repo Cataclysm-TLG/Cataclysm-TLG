@@ -135,6 +135,8 @@ static const ammotype ammo_NULL( "NULL" );
 static const crafting_category_id crafting_category_CC_FOOD( "CC_FOOD" );
 
 static const damage_type_id damage_bash( "bash" );
+static const damage_type_id damage_cut( "cut" );
+static const damage_type_id damage_stab( "stab" );
 static const damage_type_id damage_bullet( "bullet" );
 
 static const flag_id json_flag_NO_RELOAD( "NO_RELOAD" );
@@ -381,6 +383,8 @@ void Item_factory::finalize_pre( itype &obj )
 
     if( obj.thrown_damage.empty() ) {
         obj.thrown_damage.add_damage( damage_bash, obj.melee.damage_map[damage_bash] * 0.75 );
+        obj.thrown_damage.add_damage( damage_cut, obj.melee.damage_map[damage_cut] * 0.2 );
+        obj.thrown_damage.add_damage( damage_stab, obj.melee.damage_map[damage_stab] * 0.5 );
     }
 
     // if variant omit it's name or description,

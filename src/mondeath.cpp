@@ -339,7 +339,7 @@ item_location make_mon_corpse( map *here, monster &z, int damageLvl )
             if( const std::optional<vehicle_stack::iterator> it =
                     veh.add_item( *here, vpart, corpse ) ) {
                 vehicle_cursor vc( veh, part );
-                return item_location( vc, &**it );
+                return item_location( vc, & **it );
             }
         }
     }

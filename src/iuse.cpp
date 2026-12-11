@@ -593,7 +593,7 @@ std::optional<int> iuse::ecig( Character *p, item *it, const tripoint_bub_ms & )
         p->add_msg_if_player( m_bad, _( "Your %s is out of battery." ), it->tname() );
         return std::nullopt;
     }
-    item *liquid = it->get_contents().get_item_with( []( const item &contained ) {
+    item *liquid = it->get_contents().get_item_with( []( const item & contained ) {
         return contained.typeId() == itype_nicotine_liquid;
     } );
 

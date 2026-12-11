@@ -13651,7 +13651,7 @@ int item::fill_with( const item &contained, const int amount,
             if( !carrier->is_avatar() ) {
                 // Skip the error message unless an NPC is trying to do it, in which case that is probably a bug that needs fixing.
                 debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
-                        contained_item.typeId().str(), contained_item.charges, typeId().str() );
+                          contained_item.typeId().str(), contained_item.charges, typeId().str() );
             } else {
                 add_msg( _( "The %s can't hold the %s." ), typeId().str(), contained_item.typeId().str() );
             }
