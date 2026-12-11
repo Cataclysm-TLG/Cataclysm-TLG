@@ -96,6 +96,24 @@
     "melee_damage": { "stab": 8 }
   },
   {
+    "id": "bio_cable_link",
+    "copy-from": "fake_item",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str": "bionic power cable" },
+    "description": "A fast-charging cable connected to an internal power supply system.  It can be plugged into a vehicle, power bank, or power grid to charge.",
+    "to_hit": { "grip": "bad", "length": "long", "surface": "line", "balance": "clumsy" },
+    "material": [ "copper", "plastic" ],
+    "extend": { "flags": [ "TRADER_AVOID", "CONDUCTIVE", "CABLE_SPOOL", "SINGLE_USE", "INTEGRATED" ] },
+    "max_charges": 4,
+    "initial_charges": 4,
+    "use_action": {
+      "type": "link_up",
+      "menu_text": "Attach / Manage connections",
+      "targets": [ "no_link", "bio_cable", "ups", "vehicle_battery" ]
+    }
+  },
+  {
     "id": "fake_sharp_metal_wreckage",
     "copy-from": "fake_item",
     "type": "ITEM",
