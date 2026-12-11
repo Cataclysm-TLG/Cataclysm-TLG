@@ -1550,6 +1550,10 @@ float Character::thrown_item_bonus_damage( const item &thrown, bool railgun ) co
     double mass = to_gram( thrown.weight() );
     double volume = to_milliliter( thrown.volume() );
     double density = mass / volume;
+    if( thrown.is_soft() ) {
+        // FIXME: Magic number for now. Soft items basically shouldn't do damage except in extreme cases here.
+        density /= 10.0;
+    }
 
     double weight_cap = std::max( mass / 100.0,
                                   std::sqrt( mass * density / 100.0 ) );
