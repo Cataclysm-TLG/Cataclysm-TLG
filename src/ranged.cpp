@@ -1530,12 +1530,12 @@ float Character::thrown_item_bonus_damage( const item &thrown, bool railgun ) co
 {
     const bool do_railgun = railgun;
     double stats_mod = get_arm_str() / 2.0;
-    // Railgun effectively adds up to 12 strength to our damage here.
+    // Railgun effectively adds up to 14 strength to our damage here.
     if( do_railgun ) {
         const int ferric_portion = thrown.made_of( material_steel ) + thrown.made_of( material_iron );
         if( ferric_portion > 0 ) {
             const float ferric_fraction = ferric_portion / static_cast<float>( thrown.type->mat_portion_total );
-            stats_mod += 6.0 * ferric_fraction;
+            stats_mod += 7.0 * ferric_fraction;
             add_msg_debug( debugmode::DF_RANGED, "Item is %1s%% ferric, effective strength is %2s.",
                            ( ferric_fraction * 100.0 ), ( stats_mod * 2.0 ) );
         }
