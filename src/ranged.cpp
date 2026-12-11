@@ -119,7 +119,6 @@ static const ammotype ammo_m235( "m235" );
 static const ammotype ammo_metal_rail( "metal_rail" );
 static const ammotype ammo_strange_arrow( "strange_arrow" );
 
-static const bionic_id bio_pitch_perfect( "bio_pitch_perfect" );
 static const bionic_id bio_railgun( "bio_railgun" );
 
 static const character_modifier_id
@@ -1355,8 +1354,7 @@ int throw_cost( const Character &c, const item &to_throw )
     // Dex is more (2x) important for throwing speed
     // At 10 skill, the cost is down to 0.75%, not 0.66%
     const int base_move_cost = to_throw.attack_time( c ) / 2;
-    const float throw_skill = std::min( static_cast<float>( MAX_SKILL ),
-                                        c.get_skill_level( skill_throw ) );
+    const float throw_skill = c.throwing_skill_adjusted();
     ///\EFFECT_THROW increases throwing speed
     const int skill_cost = static_cast<int>( ( base_move_cost * ( 20 - throw_skill ) / 20 ) );
     ///\EFFECT_DEX increases throwing speed
@@ -1502,27 +1500,24 @@ int Character::throwing_dispersion( const item &to_throw, Creature *critter,
     return std::max( 0, dispersion );
 }
 
-static float throwing_skill_adjusted( const Character &guy )
+float Character::throwing_skill_adjusted() const
 {
-    float skill_level = std::min( static_cast<float>( MAX_SKILL ), guy.get_skill_level( skill_throw ) );
-    // if you are lying on the floor, you can't really throw that well.
-    if( guy.is_on_ground() ) {
-        if( !guy.has_flag( flag_PSEUDOPOD_GRASP ) ) {
+    float skill_level = std::min( static_cast<float>( MAX_SKILL ), get_skill_level( skill_throw ) );
+    // If you are lying on the floor, you can't really throw that well.
+    if( is_on_ground() ) {
+        if( !has_flag( flag_PSEUDOPOD_GRASP ) ) {
             skill_level = std::max( 0.0f, skill_level - 4 );
         }
-    }
-    if( guy.has_bionic( bio_pitch_perfect ) ) {
-        skill_level += 2;
     }
     return skill_level;
 }
 
 projectile Character::thrown_item_projectile( const item &thrown ) const
 {
-    // We'll be constructing a projectile
+    // We'll be constructing a projectile.
     projectile proj;
     proj.impact = thrown.base_damage_thrown();
-    proj.speed = 10 + round( throwing_skill_adjusted( *this ) );
+    proj.speed = 10 + static_cast<int>( round( throwing_skill_adjusted() ) );
     return proj;
 }
 
@@ -1541,8 +1536,7 @@ float Character::thrown_item_bonus_damage( const item &thrown, bool railgun ) co
         }
     }
 
-    double throw_skill = static_cast<double>( std::min( static_cast<float>( MAX_SKILL ),
-                         throwing_skill_adjusted( *this ) ) );
+    double throw_skill = static_cast<double>( throwing_skill_adjusted() );
     stats_mod *= ( throw_skill / static_cast<double>( MAX_SKILL ) ) * 0.85 + 0.15;
 
     projectile proj = thrown_item_projectile( thrown );
@@ -1582,8 +1576,8 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     const int move_cost = throw_cost( *this, to_throw );
     mod_moves( -move_cost );
 
-    const int throwing_skill_raw = round( get_skill_level( skill_throw ) );
-    const int throwing_skill = throwing_skill_adjusted( *this );
+    const float throwing_skill_raw = get_skill_level( skill_throw );
+    const float throwing_skill = throwing_skill_adjusted();
     const units::volume volume = to_throw.volume();
     const units::mass weight = to_throw.weight();
 
@@ -1700,7 +1694,7 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     int range = trig_dist( throw_from, target );
     proj.range = range;
     // XP is awarded based on difficulty of the throw relative to our actual skill.
-    float range_factor = range - throwing_skill_raw + 5;
+    float range_factor = range - throwing_skill_raw + 5.f;
     if( critter ) {
         range_factor += std::max( 0.f, critter->get_dodge() - throwing_skill_raw );
         range_factor += std::max( 0.0, 3.0 - critter->ranged_target_size() );
@@ -1747,10 +1741,10 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
         !critter->has_effect_with_flag( json_flag_CANNOT_MOVE ) ) {
         practice( skill_throw, final_xp_mult, MAX_SKILL );
     } else {
-        // Pure grindy practice - cap gain at lvl 2
+        // Pure grindy practice against an unmoving target. Cap gain at skill level 2.
         practice( skill_throw, rng( 1, 5 ), 2 );
     }
-    // Reset last target pos
+    // Reset last target position.
     last_target_pos = std::nullopt;
     shared_ptr_fast<Creature> last_target = this->last_target.lock();
     if( !last_target || last_target->is_dead_state() ) {
@@ -1758,7 +1752,7 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     }
     recoil = MAX_RECOIL;
     // MLB pitchers can throw around 100 times a day.
-    const float str_ratio = static_cast<float>( weight / 100.0_gram ) / str_cur;
+    const float str_ratio = ( ( weight / 100.0_gram ) * 2.f ) / ( get_arm_str() + throwing_skill );
     set_activity_level( 12.f * std::clamp( str_ratio, 0.5f, 1.0f ) );
     return dealt_attack;
 }
