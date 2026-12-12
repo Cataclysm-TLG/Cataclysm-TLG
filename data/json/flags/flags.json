@@ -1288,7 +1288,13 @@
     "type": "json_flag"
   },
   {
+    "id": "BIONIC_CABLE",
+    "//": "Used only by the fake cable item that comes with an installed cable charger CBM.",
+    "type": "json_flag"
+  },
+  {
     "id": "CABLE_SPOOL",
+    "//": "Used by cables designed to link a device to a grid or vehicle, or two grids or vehicles to each other.",
     "type": "json_flag"
   },
   {

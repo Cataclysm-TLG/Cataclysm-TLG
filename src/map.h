@@ -1501,9 +1501,9 @@ class map
                                              const std::function<bool( const item & )> &filter );
 
         /**
-        * Consume UPS from UPS sources from area centered at origin.
+        * Consume power from power banks from area centered at origin.
         * @param origin the position of player
-        * @param range how far the UPS can be used from
+        * @param range how far the power bank can be used from
         * @param qty amount of energy to consume. Is rounded down to kJ precision. Do not use negative values.
         * @return Actual amount of energy consumed
         */

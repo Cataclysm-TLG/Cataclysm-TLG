@@ -2281,7 +2281,7 @@ class Character : public Creature, public visitable
          */
         std::vector<item_location> find_reloadables();
         /**
-         * Counts ammo and UPS charges (lower of) for a given gun on the character.
+         * Counts ammo and power bank charges (lower of) for a given gun on the character.
          */
         int ammo_count_for( const item_location &gun ) const;
 
@@ -3100,15 +3100,15 @@ class Character : public Creature, public visitable
         bool use_charges_if_avail( const itype_id &it, int quantity );
 
         /**
-        * Available ups from all sources
-        * Sum of mech, bionic UPS and UPS
-        * @return amount of UPS available
+        * Available power banks from all sources
+        * Sum of mech, bionic, and power banks
+        * @return amount of power banks available
         */
         units::energy available_ups() const;
 
         /**
-        * Consume UPS charges.
-        * Consume order: mech, Bionic UPS, UPS.
+        * Consume power bank charges.
+        * Consume order: mech, Bionics, power bank.
         * @param qty amount of energy to consume. Is rounded down to kJ precision. Do not use negative values.
         * @return Actual amount of energy consumed
         */

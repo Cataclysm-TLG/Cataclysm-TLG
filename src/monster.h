@@ -483,7 +483,7 @@ class monster : public Creature
         void add_item( const item &it );
 
         /**
-        * Consume UPS from mech battery.
+        * Consume power from mech battery.
         * @param amt amount of energy to consume. Is rounded down to kJ precision. Do not use negative values.
         * @return Actual amount of energy consumed
         */

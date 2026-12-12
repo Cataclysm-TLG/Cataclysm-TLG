@@ -143,7 +143,7 @@
     "id": "bio_cable",
     "type": "bionic",
     "name": { "str": "Cable Charger System" },
-    "description": "You have a complex port surgically mounted above your hip.  While active, it will recharge bionic power when connected to a power source via jumper cable.",
+    "description": "Your body has a retractable cable which can plug into power banks, vehicles, and appliances.  When so connected, you may activate this bionic to draw charge from these sources.",
     "is_remote_fueled": true,
     "time": "1 s",
     "fuel_efficiency": 1,
