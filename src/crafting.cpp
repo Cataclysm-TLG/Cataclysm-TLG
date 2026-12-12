@@ -3272,7 +3272,7 @@ Character::select_tool_component( const std::vector<tool_comp> &tools, int batch
             if( map_inv.has_charges( type, count ) ) {
                 map_has.push_back( *it );
             }
-            // Needed for tools that can have power in a different location, such as a UPS.
+            // Needed for tools that can have power in a different location, such as a power bank.
             // Will only populate if no other options were found.
             if( player_inv && player_has.size() + map_has.size() == 0 &&
                 crafting_inventory().has_charges( type, count ) ) {
@@ -3688,7 +3688,7 @@ void Character::consume_tools( map &m, const comp_selection<tool_comp> &tool, in
         use_charges( tool.comp.type, quantity );
     } else if( tool.use_from == usage_from::map ) {
         m.use_charges( origin, radius, tool.comp.type, quantity, return_true<item>, bcp );
-        // Map::use_charges() does not handle UPS charges.
+        // Map::use_charges() does not handle power bank charges.
         if( quantity > 0 ) {
             use_charges( tool.comp.type, quantity, radius );
         }
@@ -3711,7 +3711,7 @@ void Character::consume_tools( map &m, const comp_selection<tool_comp> &tool, in
     }
     if( tool.use_from == usage_from::map || tool.use_from == usage_from::both ) {
         m.use_charges( reachable_pts, tool.comp.type, quantity, return_true<item>, bcp );
-        // Map::use_charges() does not handle UPS charges.
+        // Map::use_charges() does not handle power bank charges.
         if( quantity > 0 ) {
             m.consume_ups( reachable_pts, units::from_kilojoule( static_cast<std::int64_t>( quantity ) ) );
         }

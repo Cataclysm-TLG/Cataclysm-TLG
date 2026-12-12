@@ -4760,8 +4760,8 @@ void item::tool_info( std::vector<iteminfo> &info, const iteminfo_query *parts, 
     // UPS, rechargeable power cells, and bionic power
     if( has_flag( flag_USE_UPS ) && parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_UPSMODDED ) ) {
         info.emplace_back( "DESCRIPTION",
-                           _( "* This tool has been modified to use a <info>universal "
-                              "power supply</info> and is <neutral>not compatible"
+                           _( "* This tool has been modified to use a <info>power "
+                              "bank</info> and is <neutral>not compatible"
                               "</neutral> with <info>standard batteries</info>." ) );
     } else if( has_flag( flag_RECHARGE ) && has_flag( flag_NO_RELOAD ) &&
                parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_NORELOAD ) ) {
@@ -4773,7 +4773,7 @@ void item::tool_info( std::vector<iteminfo> &info, const iteminfo_query *parts, 
                parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_UPSCAPABLE ) ) {
         info.emplace_back( "DESCRIPTION",
                            _( "* This tool has a <info>rechargeable power cell</info> "
-                              "and can be recharged in any <neutral>UPS-compatible "
+                              "and can be recharged in any <neutral>power bank-compatible "
                               "recharging station</neutral>. You could charge it with "
                               "<info>standard batteries</info>, but unloading it is "
                               "impossible." ) );
@@ -14871,7 +14871,7 @@ ret_val<void> item::link_to( vehicle &veh, const point_rel_ms &mount, link_state
         }
     }
 
-    bool bio_link = link_has_states( link_state::no_link, link_state::bio_cable );
+    bool bio_link = link_has_states( link_state::bio_cable, link_state::no_link );
     if( bio_link || has_no_links() ) {
 
         // No link exists, so start a new link to a vehicle/appliance.
@@ -15064,7 +15064,7 @@ bool item::process_link( map &here, Character *carrier, const tripoint_bub_ms &p
     };
     if( link().source == link_state::ups ) {
         if( carrier == nullptr || !carrier->cache_has_item_with( flag_IS_UPS, used_ups ) ) {
-            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the UPS." ), link_name() );
+            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the power bank." ), link_name() );
             reset_link( true, carrier );
             return false;
         }
@@ -15411,9 +15411,12 @@ bool item::reset_link( bool unspool_if_too_long, Character *p, int vpart_index,
     if( loose_message && p ) {
         p->add_msg_if_player( m_info, _( "You reel in the %s and wind it up." ), link_name() );
     }
-
+    bool bio_reset = link().source == link_state::bio_cable;
     link_.reset();
-    if( !cables().empty() ) {
+    if( bio_reset ) {
+        link().source = link_state::bio_cable;
+    }
+    if( bio_reset || !cables().empty() ) {
         // If there are extensions, keep link active to maintain max_length.
         update_link_traits();
     }

@@ -104,7 +104,7 @@
     "description": "A fast-charging cable connected to an internal power supply system.  It can be plugged into a vehicle, power bank, or power grid to charge.",
     "to_hit": { "grip": "bad", "length": "long", "surface": "line", "balance": "clumsy" },
     "material": [ "copper", "plastic" ],
-    "extend": { "flags": [ "TRADER_AVOID", "CONDUCTIVE", "CABLE_SPOOL", "SINGLE_USE", "INTEGRATED" ] },
+    "extend": { "flags": [ "TRADER_AVOID", "CONDUCTIVE", "CABLE_SPOOL", "SINGLE_USE", "INTEGRATED", "BIONIC_CABLE" ] },
     "max_charges": 4,
     "initial_charges": 4,
     "use_action": {

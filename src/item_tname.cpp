@@ -554,7 +554,7 @@ std::string ups( item const &it, unsigned int /* quantity */,
                  segment_bitset const &/* segments */ )
 {
     if( it.is_tool() && it.has_flag( flag_USE_UPS ) ) {
-        return _( " (UPS)" );
+        return _( " (power bank)" );
     }
     return {};
 }
