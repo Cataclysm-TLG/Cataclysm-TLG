@@ -385,7 +385,7 @@
     "activity_level": "MODERATE_EXERCISE",
     "time": "5 m",
     "qualities": [ { "id": "CUT", "level": 2 } ],
-    "components": [ [ [ "rubber_tire_strip", 1 ] ] ]
+    "components": [ [ [ "rubber_tire_strip", 2 ] ] ]
   },
   {
     "result": "tire_medium_slick",
@@ -441,7 +441,7 @@
     "activity_level": "MODERATE_EXERCISE",
     "time": "5 m",
     "qualities": [ { "id": "CUT", "level": 2 } ],
-    "components": [ [ [ "rubber_tire_chunk", 3 ] ] ]
+    "components": [ [ [ "rubber_tire_chunk", 4 ] ] ]
   },
   {
     "result": "rubber_tire_strip",
