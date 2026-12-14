@@ -105,6 +105,7 @@ static const efftype_id effect_emp( "emp" );
 static const efftype_id effect_fake_common_cold( "fake_common_cold" );
 static const efftype_id effect_fake_flu( "fake_flu" );
 static const efftype_id effect_fallout( "fallout" );
+static const efftype_id effect_formication( "formication" );
 static const efftype_id effect_fungus( "fungus" );
 static const efftype_id effect_grabbed( "grabbed" );
 static const efftype_id effect_grabbing( "grabbing" );
@@ -2044,7 +2045,7 @@ bool monster::is_immune_effect( const efftype_id &effect ) const
 {
     // Currently monsters aren't affected by radiation. Fungal effects are handled with the fungal_poison effect.
     if( effect == effect_bite || effect == effect_infected || effect == effect_fallout ||
-        effect == effect_fungus || effect == effect_fungus ) {
+        effect == effect_fungus || effect == effect_fungus || effect == effect_formication ) {
         return true;
     }
 
