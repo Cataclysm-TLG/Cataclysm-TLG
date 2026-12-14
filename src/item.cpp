@@ -150,8 +150,6 @@ static const efftype_id effect_sleep( "sleep" );
 static const fault_id fault_emp_reboot( "fault_emp_reboot" );
 static const fault_id fault_overheat_safety( "fault_overheat_safety" );
 
-static const flag_id flag_WORN_WEAPON( "WORN_WEAPON" );
-
 static const furn_str_id furn_f_metal_smoking_rack_active( "f_metal_smoking_rack_active" );
 static const furn_str_id furn_f_smoking_rack_active( "f_smoking_rack_active" );
 static const furn_str_id furn_f_water_mill_active( "f_water_mill_active" );
@@ -7500,7 +7498,6 @@ int item::damage_melee( const damage_type_id &dt ) const
             }
         }
         return *std::max_element( opts.begin(), opts.end() );
-
     }
 
     return std::max( res, 0 );

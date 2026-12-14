@@ -3,6 +3,7 @@
 #include "cata_utility.h"
 #include "character.h"
 #include "creature_tracker.h"
+#include "damage.h"
 #include "dialogue.h"
 #include "flag.h"
 #include "inventory.h"
@@ -21,7 +22,11 @@
 
 static const bionic_id bio_hydraulics( "bio_hydraulics" );
 
+static const damage_type_id damage_bash( "bash" );
+
 static const json_character_flag json_flag_SUBTLE_SPELL( "SUBTLE_SPELL" );
+
+static const skill_id skill_unarmed( "unarmed" );
 
 namespace npc_attack_constants
 {
@@ -245,7 +250,7 @@ npc_attack_rating npc_attack_spell::evaluate_tripoint(
 
 void npc_attack_melee::use( npc &source, const tripoint_bub_ms &location ) const
 {
-    if( !source.is_wielding( weapon ) ) {
+    if( !weapon.is_null() && !source.is_wielding( weapon ) ) {
         if( !source.wield( weapon ) ) {
             debugmsg( "ERROR: npc tried to equip a weapon it couldn't wield" );
         }
@@ -305,9 +310,6 @@ void npc_attack_melee::use( npc &source, const tripoint_bub_ms &location ) const
                 } else if( clear_path &&
                            source.mem_combat.formation_distance > source.closest_enemy_to_friendly_distance() ) {
                     source.move_to_next();
-                    //add_msg_debug( debugmode::DF_NPC_MOVEAI,
-                    //               "<color_light_gray>%s is at least %i away from allies, enemy within %i of ally.  Going for attack.</color>",
-                    //               source.name, source.mem_combat.formation_distance, source.closest_enemy_to_friendly_distance() );
                 } else if( source.mem_combat.formation_distance <= source.mem_combat.engagement_distance ) {
                     add_msg_debug( debugmode::DF_NPC_MOVEAI,
                                    "<color_light_gray>%s can't path to melee target, and is staying close to ranged allies.  Stay in place.</color>",
@@ -406,7 +408,11 @@ std::vector<npc_attack_rating> npc_attack_melee::all_evaluations( const npc &sou
 
 bool npc_attack_melee::can_use( const npc &source ) const
 {
-    // can't attack with something you can't wield
+    // Punching is always allowed.
+    if( weapon.is_null() ) {
+        return true;
+    }
+    // We need to wield a weapon to be able to use it.
     return source.is_wielding( weapon ) || source.can_wield( weapon ).success();
 }
 
@@ -430,9 +436,44 @@ npc_attack_rating npc_attack_melee::evaluate_critter( const npc &source,
         }
     }
 
-    // TODO: Give bashing weapons a better
-    // rating against armored targets
-    double damage{ weapon.base_damage_melee().total_damage() };
+    // TODO: Try to get a sense for our ability to penetrate armor.
+    double damage = 0.0;
+
+    if( weapon.is_null() ) {
+        std::vector<const item *> worn_items;
+        source.worn.inv_dump( worn_items );
+        int worn_damage = 0;
+        for( const item *worn_item : worn_items ) {
+            if( !worn_item->has_flag( flag_NATURAL_WEAPON ) && !worn_item->has_flag( flag_WORN_WEAPON ) ) {
+                continue;
+            }
+            int total = 0;
+            for( const damage_type &dt : damage_type::get_all() ) {
+                if( !dt.melee_only ) {
+                    continue;
+                }
+                total += worn_item->damage_melee( dt.id );
+            }
+            if( total > worn_damage ) {
+                worn_damage = total;
+            }
+        }
+        const float skill = source.get_skill_level( skill_unarmed );
+        const float skill_mult = skill < 5 ?
+                                0.8f + 0.08f * skill :
+                                0.96f + 0.04f * skill;
+        const float stat_bonus = source.bonus_damage( false ) +
+                                source.mabuff_damage_bonus( damage_bash );
+
+        const float low_cap = std::min( 1.0f, source.get_arm_str() / 20.0f );
+
+        damage = ( stat_bonus * ( 1.0f + low_cap ) / 2.0f ) + worn_damage;
+        damage *= skill_mult;
+        damage *= source.mabuff_damage_mult( damage_bash );
+    } else {
+        damage = weapon.base_damage_melee().total_damage();
+    }
+
     damage *= 100.0 / weapon.attack_time( source );
     const int reach_range{ weapon.reach_range( source ) };
     const int distance_to_me = clamp( rl_dist( source.pos_bub(), critter->pos_bub() ) - reach_range, 0,
