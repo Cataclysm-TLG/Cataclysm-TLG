@@ -1171,7 +1171,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "leather pants" },
-    "description": "A pair of black leather pants.  Very tough, but cumbersome and without much storage.",
+    "description": "A pair of leather pants.  They're quite tough, but equally restricting.",
     "weight": "980 g",
     "volume": "2500 ml",
     "price": "120 USD",
