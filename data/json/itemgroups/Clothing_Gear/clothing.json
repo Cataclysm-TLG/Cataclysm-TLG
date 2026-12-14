@@ -537,7 +537,7 @@
               { "item": "jeans", "prob": 60 },
               { "item": "jeans_skinny", "prob": 10 },
               { "item": "pants", "prob": 100 },
-              { "item": "pants_leather", "prob": 30 },
+              { "item": "pants_leather", "prob": 2 },
               { "item": "pants_tactical", "prob": 20 },
               { "item": "pants_cargo", "prob": 30 },
               { "item": "shorts_cargo", "prob": 60 }
@@ -1099,7 +1099,7 @@
       { "item": "shorts_cargo", "prob": 50 },
       { "item": "under_armor_shorts", "prob": 5 },
       { "item": "pants", "prob": 75 },
-      { "item": "pants_leather", "prob": 60 },
+      { "item": "pants_leather", "prob": 2 },
       { "item": "pants_cargo", "prob": 70 },
       { "item": "pants_ski", "prob": 45 },
       { "item": "pants_tactical", "prob": 40 },
@@ -1145,7 +1145,7 @@
       [ "shorts_denim", 50 ],
       [ "pants", 75 ],
       [ "leather_belt", 30 ],
-      [ "pants_leather", 60 ],
+      [ "pants_leather", 4 ],
       [ "pants_cargo", 70 ],
       [ "pants_hiking", 1 ],
       [ "pants_tactical", 5 ],
@@ -1378,7 +1378,7 @@
       [ "pants_tactical", 5 ],
       [ "pants", 75 ],
       [ "leather_belt", 30 ],
-      [ "pants_leather", 60 ],
+      [ "pants_leather", 4 ],
       [ "pants_cargo", 70 ],
       [ "shorts_cargo", 50 ],
       [ "skirt", 75 ],
@@ -1798,7 +1798,7 @@
       { "item": "cowboy_hat", "prob": 10 },
       { "item": "boots_western", "prob": 8 },
       { "item": "glasses_monocle", "prob": 2 },
-      { "item": "pants_leather", "prob": 60 },
+      { "item": "pants_leather", "prob": 4 },
       { "item": "pants_cargo", "prob": 70 },
       { "item": "pants_hiking", "prob": 2 },
       { "item": "shorts_cargo", "prob": 50 },
@@ -2880,7 +2880,7 @@
       [ "breeches", 10 ],
       [ "suit", 60 ],
       [ "waistcoat", 30 ],
-      [ "pants_leather", 60 ],
+      [ "pants_leather", 4 ],
       [ "pants_cargo", 70 ],
       [ "shorts_cargo", 50 ],
       [ "skirt", 75 ],
@@ -3252,7 +3252,7 @@
           { "item": "hot_pants_fur", "prob": 5 },
           { "item": "hot_pants_leather", "prob": 35 }
         ],
-        "prob": 10
+        "prob": 4
       },
       {
         "distribution": [
@@ -3273,7 +3273,7 @@
       { "item": "legguard_hard", "prob": 3 },
       { "item": "pants", "prob": 70 },
       { "item": "pants_cargo", "prob": 60 },
-      { "item": "pants_leather", "prob": 20 },
+      { "item": "pants_leather", "prob": 4 },
       { "item": "shorts", "prob": 50 },
       { "item": "shorts_cargo", "prob": 60 },
       { "item": "shorts_denim", "prob": 40 },
