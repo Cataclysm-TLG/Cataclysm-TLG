@@ -545,6 +545,7 @@ struct npc_short_term_cache {
     // Position to return to guarding
     std::optional<tripoint_abs_ms> guard_pos;
     double my_weapon_value = 0;
+    double my_unarmed_value = 0;
 
     npc_attack_rating current_attack_evaluation;
     std::shared_ptr<npc_attack> current_attack;

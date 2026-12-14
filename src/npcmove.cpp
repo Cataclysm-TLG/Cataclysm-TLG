@@ -614,7 +614,12 @@ float npc::evaluate_character( const Character &candidate, bool my_gun, bool ene
     bool candidate_gun = candidate.get_wielded_item() && candidate.get_wielded_item()->is_gun();
     const item &candidate_weap = candidate.get_wielded_item() ? *candidate.get_wielded_item() :
                                  null_item_reference();
-    double candidate_weap_val = candidate.weapon_value( candidate_weap );
+    double candidate_weap_val;
+    if( candidate_weap.is_null() ) {
+        candidate_weap_val = candidate.unarmed_value();
+    } else {
+        candidate_weap_val = candidate.weapon_value( candidate_weap );
+    }
     float candidate_health =  candidate.hp_percentage() / 100.0f;
     float armour = estimate_armour( candidate );
     float speed = std::max( 0.25f, candidate.get_speed() / 100.0f );
@@ -716,6 +721,7 @@ float npc::evaluate_self( bool my_gun )
 {
     float threat = 0.0f;
     const double &my_weap_val = ai_cache.my_weapon_value;
+    const double &my_unarmed_val = ai_cache.my_unarmed_value;
     // the worse pain the NPC is in, the more likely they are to overestimate the severity of their injuries.
     // the more perceptive they are, the more they're able to see how bad it really is.
     // Randomize it such that it becomes more swingy as their emotions and pain grow higher.
@@ -750,10 +756,11 @@ float npc::evaluate_self( bool my_gun )
                    "<color_light_green>evaluate_self </color><color_light_gray>%s assesses own defense value as %1.2f.</color>",
                    name, threat );
 
-    threat += my_weap_val;
+    double my_best_val = std::max(my_weap_val, my_unarmed_val);
+    threat += my_best_val;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s assesses own weapon value as %1.2f.",
-                   name, my_weap_val );
+                   "<color_light_gray>%s assesses own melee value as %1.2f.",
+                   name, my_best_val );
 
     threat += static_cast<float>( personality.bravery + personality.aggression );
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
@@ -1389,6 +1396,7 @@ void npc::regen_ai_cache()
     ai_cache.total_danger = 0.0f;
     item &weapon = get_wielded_item() ? *get_wielded_item() : null_item_reference();
     ai_cache.my_weapon_value = weapon_value( weapon );
+    ai_cache.my_unarmed_value = unarmed_value();
     ai_cache.dangerous_explosives = find_dangerous_explosives();
     mem_combat.formation_distance = -1;
 
@@ -4241,7 +4249,14 @@ bool npc::wants_take_that( const item &it )
 {
     bool good = false;
     item &weap = get_wielded_item() ? *get_wielded_item() : null_item_reference();
-    if( item_whitelisted( it ) || weapon_value( it ) > weapon_value( weap ) ) {
+    double melee_value = 0.0;
+    // TODO: Add a rule about fighting barehanded always, never, or according to what the NPC thinks best.
+    if( weap.is_null() ) {
+        melee_value = unarmed_value();
+    } else {
+        melee_value = weapon_value( weap );
+    }
+    if( item_whitelisted( it ) || weapon_value( it ) > melee_value ) {
         good = true;
     }
     return good;
@@ -4492,15 +4507,14 @@ item *npc::evaluate_best_weapon() const
     // To prevent changing to barely better stuff
     best_value *= std::max<float>( 1.0f, std::min<float>( 2.0, ai_cache.danger_assessment / 10.0f ) );
 
-    // Fists aren't checked below
-    double fist_value = evaluate_weapon( null_item_reference(), can_use_gun, use_silent );
-
+    // Checks unarmed skill and strength as well as worn/integrated weapons.
+    double fist_value = unarmed_value();
     if( fist_value > best_value ) {
         best = &null_item_reference();
         best_value = fist_value;
     }
 
-    //Now check through the NPC's inventory for melee weapons, guns, or holstered items
+    // Now check through the NPC's inventory for melee weapons, guns, or holstered items
     visit_items( [this, can_use_gun, use_silent, &weap, &best_value, &best]( item * node, item * ) {
         if( can_wield( *node ).success() ) {
             double weapon_value = 0.0;
@@ -4529,32 +4543,38 @@ item *npc::evaluate_best_weapon() const
 
 bool npc::wield_better_weapon()
 {
-    // These are also assigned here so npc::evaluate_best_weapon() can be called by itself.
     bool can_use_gun = !is_player_ally() || rules.has_flag( ally_rule::use_guns );
     bool use_silent = is_player_ally() && rules.has_flag( ally_rule::use_silent );
 
     item_location weapon = get_wielded_item();
     item &weap = weapon ? *weapon : null_item_reference();
-    item *best = &weap;
 
     item *better_weapon = evaluate_best_weapon();
 
-    if( best == better_weapon ) {
+    if( better_weapon == nullptr ) {
+        if( !weap.is_null() ) {
+            unwield();
+            return true;
+        }
+        return false;
+    }
+
+    if( &weap == better_weapon ) {
         add_msg_debug( debugmode::DF_NPC, "Wielded %s is best at %.1f, not switching",
-                       best->type->get_id().str(),
+                       weap.type->get_id().str(),
                        evaluate_weapon( *better_weapon, can_use_gun, use_silent ) );
         return false;
     }
 
-    add_msg_debug( debugmode::DF_NPC, "Wielding %s at value %.1f", better_weapon->type->get_id().str(),
+    add_msg_debug( debugmode::DF_NPC, "Wielding %s at value %.1f",
+                   better_weapon->type->get_id().str(),
                    evaluate_weapon( *better_weapon, can_use_gun, use_silent ) );
 
-    // Always returns true, but future proof.
-    bool wield_success = wield( *better_weapon );
-    if( !wield_success ) {
+    if( !wield( *better_weapon ) ) {
         debugmsg( "NPC failed to wield better weapon %s", better_weapon->tname() );
         return false;
     }
+
     return true;
 }
 
