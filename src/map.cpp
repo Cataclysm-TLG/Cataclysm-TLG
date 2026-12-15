@@ -5365,7 +5365,7 @@ int map::calculate_vehicle_coverage( const tripoint_bub_ms &pt ) const
     return coverage;
 }
 
-void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
+bool map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
                  const bool hit_items, double dispersion )
 {
     // TODO: make bashing better a destroying, worse at penetrating
@@ -5380,8 +5380,8 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     []( float acc, const std::pair<const damage_type_id, float> &dmg ) {
         return acc + dmg.second;
     } );
-    if( initial_damage < 0 ) {
-        return;
+    if( initial_damage < 0.f ) {
+        return false;
     }
     // TODO: use this for more than just vehicle parts
     const damage_type_id &main_damage_type = std::max_element( dmg_by_type.begin(), dmg_by_type.end(),
@@ -5642,7 +5642,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     // Rescale the damage.
     if( dam <= 0 ) {
         impact.clear();
-        return;
+        return hit_something;
     } else if( dam < initial_damage ) {
         impact.mult_damage( dam / static_cast<double>( initial_damage ) );
     }
@@ -5650,7 +5650,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     // A single projectile cannot (at least for now) hit both an item and furniture/terrain. TODO: Overpenetration, ricochet, etc.
     // Thrown items do not damage items in the tile, just terrain/furniture if applicable.
     if( !hit_items || thrown_item || hit_something ) {
-        return;
+        return hit_something;
     }
 
     // Now, smash items on that tile.
@@ -5661,7 +5661,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
         total_volume += it.volume();
     }
     if( total_volume == 0_ml ) {
-        return;
+        return hit_something;
     }
     // Base chance we hit anything is the total volume of items in tile / 1000 Liters (max tile vol).
     float chance = total_volume.value() / 1000000.f;
@@ -5669,13 +5669,12 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     const double dispersion_factor = std::clamp( dispersion / 1000.0, 0.1, 1.0 );
     chance /= dispersion_factor * dispersion_factor * dispersion_factor * dispersion_factor;
     int percentage = static_cast<int>( std::round( chance * 100.f ) );
-    add_msg_debug( debugmode::DF_MAP,
-                   "shoot(): chance to hit item is %1$d%%.", percentage );
+    add_msg_debug( debugmode::DF_MAP, "shoot(): chance to hit item is %1$d%%.", percentage );
     if( x_in_y( percentage, 100 ) ) {
         if( main_damage_type != damage_bash && main_damage_type != damage_bullet ) {
             // Arrows and (for now) lasers don't harm items.
             // TODO: Lasers and ammo_effect_IGNITE should ignite TINDER items.
-            return;
+            return hit_something;
         }
         int power = static_cast<int>( std::round( dam ) );
         bash_params bsh{
@@ -5683,6 +5682,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
         };
         manually_smash_items( p, power, false, bsh, false );
     }
+    return hit_something;
 }
 
 

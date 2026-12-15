@@ -437,8 +437,9 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
         int projectile_skip_current_frame = rng( 0, projectile_skip_calculation );
         bool has_momentum = true;
         bool print_messages = true;
+        bool hit_something = false;
 
-        for( size_t i = 1; i < traj_len && ( has_momentum || stream ); ++i ) {
+        for( size_t i = 1; i < traj_len && ( has_momentum || !hit_something || stream ); ++i ) {
             tp = t_copy[i];
 
             if( tp.z() != prev_point.z() ) {
@@ -593,7 +594,7 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
                     multishot = true;
                     proj.multishot = true;
                 }
-                here->shoot( tp, source, proj, !no_item_damage && tp == target, aim.dispersion );
+                hit_something = here->shoot( tp, source, proj, !no_item_damage && tp == target, aim.dispersion );
                 has_momentum = multishot ?
                                proj.shot_impact.total_damage() >= 1.0f :
                                proj.impact.total_damage() >= 1.0f;
@@ -605,6 +606,7 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
             }
 
             // Gases, liquids, and tiny projectiles can go through bars, but not walls.
+            // FIXME: Thrown gravel etc. needs to be able to pass through as well.
             if( here->impassable( tp ) && ( !has_momentum || !is_bullet ) ) {
                 traj_len = i;
                 break;
