@@ -51,13 +51,13 @@
 
 static const damage_type_id damage_bash( "bash" );
 
-
 static const efftype_id effect_airborne( "airborne" );
 static const efftype_id effect_badpoison( "badpoison" );
 static const efftype_id effect_bite( "bite" );
 static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_grabbed( "grabbed" );
 static const efftype_id effect_grabbing( "grabbing" );
+static const efftype_id effect_in_pit( "in_pit" );
 static const efftype_id effect_infected( "infected" );
 static const efftype_id effect_incorporeal( "incorporeal" );
 static const efftype_id effect_laserlocked( "laserlocked" );
@@ -88,6 +88,10 @@ static const skill_id skill_driving( "driving" );
 static const skill_id skill_gun( "gun" );
 static const skill_id skill_swimming( "swimming" );
 static const skill_id skill_throw( "throw" );
+
+static const ter_str_id ter_t_pit( "t_pit" );
+static const ter_str_id ter_t_pit_glass( "t_pit_glass" );
+static const ter_str_id ter_t_pit_spiked( "t_pit_spiked" );
 
 static const trait_id trait_TOXICFLESH( "TOXICFLESH" );
 static const trait_id trait_VAMPIRE( "VAMPIRE" );
@@ -671,7 +675,9 @@ int melee_actor::do_grab( monster &z, Creature *target, bodypart_id bp_id ) cons
         target->gravity_check();
         target_pos = target->pos_bub( here );
         here.creature_on_trap( *target );
+        if( target->has_effect( effect_in_pit ) && here.ter( target_pos ) != ter_t_pit && here.ter( target_pos ) != ter_t_pit_glass && here.ter( target_pos ) != ter_t_pit_spiked ) {
 
+        }
         target->add_msg_player_or_npc( msg_type, grab_data.pull_msg_u, grab_data.pull_msg_npc, mon_name,
                                        target->disp_name() );
     } else if( grab_data.pull_chance > -1 ) {
