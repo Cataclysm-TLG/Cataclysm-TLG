@@ -3646,7 +3646,7 @@ int heal_actor::get_stopbleed_level( const Character &healer ) const
 {
     if( bleed > 0 ) {
         /** @EFFECT_FIRSTAID and int_cur make it easier to stop bleeding */
-        float total_bonus = bleed * ( healer.get_skill_level( skill_firstaid ) / 2.0f ) + std::clamp( ( (
+        float total_bonus = bleed * ( std::max( 0.1f, healer.get_skill_level( skill_firstaid ) / 2.0f ) ) + std::clamp( ( (
                                 healer.int_cur - 10.0f ) / 3.0f ), 0.0f, healer.get_skill_level( skill_firstaid ) / 2.66f );
         total_bonus = healer.enchantment_cache->modify_value( enchant_vals::mod::BLEED_STOP_BONUS,
                       total_bonus );
@@ -3691,9 +3691,9 @@ int heal_actor::finish_using( Character &healer, Character &patient, item &it,
     };
 
     if( patient.has_effect( effect_bleed, healed ) ) {
-        // small band-aids won't stop big arterial bleeding, but with tourniquet they just might
+        // Small bandaids won't stop big arterial bleeding, but with a tourniquet they just might.
         int pwr = 3 * get_stopbleed_level( healer );
-        if( patient.worn_with_flag( flag_TOURNIQUET,  healed ) ) {
+        if( patient.worn_with_flag( flag_TOURNIQUET, healed ) ) {
             pwr *= 2;
         }
         if( pwr > patient.get_effect_int( effect_bleed, healed ) ) {
@@ -3710,8 +3710,8 @@ int heal_actor::finish_using( Character &healer, Character &patient, item &it,
             }
         } else {
             heal_msg( m_warning,
-                      _( "Your dressing is too ineffective for a bleeding of this extent, and you fail to stop it." ),
-                      _( "The wound still bleeds." ) );
+                      _( "You fumble with the wound, but can't manage to do anything about the bleeding." ),
+                      _( "The wound continues to bleed." ) );
         }
         practice_amount += bleed / 3.0f;
     }
@@ -3720,7 +3720,7 @@ int heal_actor::finish_using( Character &healer, Character &patient, item &it,
             patient.remove_effect( effect_bite, healed );
             heal_msg( m_good, _( "You clean the wound." ), _( "The wound is cleaned." ) );
         } else {
-            heal_msg( m_warning, _( "Your wound still aches." ), _( "The wound still looks bad." ) );
+            heal_msg( m_warning, _( "The wound still looks bad." ), _( "The wound still looks bad." ) );
         }
 
         practice_amount += bite * 3.0f;
