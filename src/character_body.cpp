@@ -1389,8 +1389,14 @@ bodypart_id Character::body_window( const std::string &menu_header,
             if( bleed > 0 ) {
                 int percent = static_cast<int>( bleed * 100 / bleeding_intensity );
                 percent = std::min( percent, 100 );
-                desc += " -> " + colorize( string_format( _( "%d %% improvement" ), percent ), c_green );
-                treatment_rank += 70 + bleeding_intensity;
+                if( 3 * bleed > bleeding_intensity ) {
+                    int percent = static_cast<int>( bleed * 100 / bleeding_intensity );
+                    percent = std::min( percent, 100 );
+                    desc += " -> " + colorize( string_format( _( "%d%% improvement" ), percent ), c_green );
+                    treatment_rank += 70 + bleeding_intensity;
+                } else {
+                    desc += colorize( _( " (no improvement)" ), c_red );
+                }
             }
             desc += "\n";
         }
@@ -1475,7 +1481,7 @@ bodypart_id Character::body_window( const std::string &menu_header,
     if( !is_valid_choice ) { // no body part can be chosen for this item/effect
         bmenu.init();
         bmenu.desc_enabled = false;
-        bmenu.text = _( "No limb would benefit from it." );
+        bmenu.text = _( "No body part would benefit from it." );
         bmenu.addentry( parts.size(), true, 'q', "%s", _( "Cancel" ) );
     } else {
         bmenu.set_selected( default_selection_idx );
