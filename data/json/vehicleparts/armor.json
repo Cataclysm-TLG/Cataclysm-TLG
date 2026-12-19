@@ -76,39 +76,6 @@
   },
   {
     "type": "vehicle_part",
-    "id": "plating_superalloy",
-    "name": { "str": "superalloy plating" },
-    "categories": [ "warfare" ],
-    "color": "dark_gray",
-    "broken_color": "dark_gray",
-    "durability": 600,
-    "item": "alloy_plate",
-    "location": "armor",
-    "//": "240 cm weld to install, 60 cm weld per damage quadrant",
-    "requirements": {
-      "install": {
-        "skills": [ [ "mechanics", 4 ] ],
-        "time": "50 m",
-        "using": [ [ "welding_standard", 240 ], [ "vehicle_bolt_install", 3 ] ]
-      },
-      "removal": {
-        "skills": [ [ "mechanics", 2 ] ],
-        "time": "30 m",
-        "using": [ [ "vehicle_weld_removal", 1 ], [ "vehicle_wrench_2", 1 ] ]
-      },
-      "repair": { "skills": [ [ "mechanics", 5 ] ], "time": "10 m", "using": [ [ "repair_welding_standard", 6 ] ] }
-    },
-    "flags": [ "ARMOR" ],
-    "breaks_into": [
-      { "item": "steel_chunk", "count": [ 4, 6 ] },
-      { "item": "steel_fragment", "count": [ 4, 6 ] },
-      { "item": "scrap", "count": [ 4, 6 ] }
-    ],
-    "damage_reduction": { "all": 56 },
-    "variants": [ { "symbols": ")", "symbols_broken": ")" } ]
-  },
-  {
-    "type": "vehicle_part",
     "id": "plating_spiked",
     "name": { "str": "spiked plating" },
     "categories": [ "warfare" ],

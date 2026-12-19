@@ -4640,5 +4640,25 @@
     "id": "gatling_mech_laser_single",
     "type": "MIGRATION",
     "replace": "recon_mech_laser_single"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "alloy_plate",
+    "replace": "steel_plate"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "alloy_sheet",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "vehicle_part_migration",
+    "from": "plating_superalloy",
+    "to": "plating_steel"
+  },
+  {
+    "type": "vehicle_part_migration",
+    "from": "superalloy_ram",
+    "to": "ram_blaze"
   }
 ]
