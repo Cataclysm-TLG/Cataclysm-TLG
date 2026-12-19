@@ -1638,7 +1638,7 @@
     "reach_ok": false,
     "crit_ok": true,
     "attack_vectors": [ "vector_claw" ],
-    "description": "A knockdown attack performed ith claws and broad paws",
+    "description": "A knockdown attack performed with claws and broad paws",
     "condition": {
       "and": [
         { "u_has_trait": "PAWS_LARGE" },

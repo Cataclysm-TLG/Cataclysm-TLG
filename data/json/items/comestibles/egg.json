@@ -220,7 +220,7 @@
     "price_postapoc": "5 USD",
     "material": [ "egg" ],
     "proportional": { "weight": 4, "calories": 4, "volume": 4 },
-    "vitamins": [ [ "calcium", 28 ], [ "iron", 72 ], [ "mutant_toxin", 100 ], [ "egg_allergen", 1 ] ],
+    "vitamins": [ [ "calcium", 28 ], [ "iron", 72 ], [ "mutant_toxin", 40 ], [ "egg_allergen", 1 ] ],
     "rot_spawn": { "group": "GROUP_EGG_ANT", "chance": 80 }
   },
   {
@@ -251,7 +251,7 @@
     "copy-from": "egg_insect",
     "looks_like": "ant_egg",
     "color": "white",
-    "vitamins": [ [ "mutant_toxin", 50 ], [ "egg_allergen", 1 ] ],
+    "vitamins": [ [ "calcium", 20 ], [ "iron", 50 ], [ "mutant_toxin", 90 ], [ "egg_allergen", 1 ] ],
     "rot_spawn": { "group": "GROUP_EGG_ROACH", "chance": 40 }
   },
   {
