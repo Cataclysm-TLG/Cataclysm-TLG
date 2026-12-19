@@ -13,7 +13,6 @@
     "subtype": "distribution",
     "entries": [
       { "item": "12mm", "prob": 10 },
-      { "item": "alloy_plate", "prob": 10 },
       { "item": "plasma_gun", "prob": 10 },
       { "item": "can_sealer", "prob": 10 },
       { "item": "hk_g80", "prob": 10 },
