@@ -7092,7 +7092,10 @@ void oxytorch_activity_actor::start( player_activity &act, Character &who )
         act.set_to_null();
         return;
     }
-    if( tool->ammo_sufficient( &who, act.moves_total / 100 ) ||
+
+    const int charges_needed = tool->ammo_required() * ( act.moves_total / 100 );
+
+    if( tool->ammo_sufficient( &who, charges_needed ) ||
         query_yn(
             _( "Your %1$s doesn't have enough charges to complete the job.  Continue anyway?" ), tool->tname()
         ) ||

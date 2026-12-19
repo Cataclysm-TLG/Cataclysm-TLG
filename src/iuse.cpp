@@ -4486,7 +4486,7 @@ std::optional<int> iuse::hacksaw( Character *p, item *it, const tripoint_bub_ms 
     query += "\n";
     query += _( "Time to complete: " );
     int required_moves = p->activity.moves_left;
-    add_msg_debug( debugmode::DF_ACTIVITY, "iuse hacksaw required_moves: %d.", required_moves );
+    add_msg_debug( debugmode::DF_ACTIVITY, "iuse hacksaw required_moves before exertion and speed adjustment: %d.", required_moves );
 
     // We must exceed 15x the number of minutes required for the terrain/furniture.
     if( it->has_quality( qual_SAW_M ) && it->get_quality( qual_SAW_M ) * 90000 < required_moves ) {
@@ -4497,7 +4497,7 @@ std::optional<int> iuse::hacksaw( Character *p, item *it, const tripoint_bub_ms 
 
     const float weary_mult = p->exertion_adjusted_move_multiplier( p->activity.exertion_level() );
     time_duration required_time = time_duration::from_turns( required_moves * weary_mult /
-                                  p->get_speed() );
+                                  ( p->get_speed() / 100.f ) );
     const std::string time_string = colorize( to_string( required_time, true ), c_light_gray );
     query += time_string;
 
