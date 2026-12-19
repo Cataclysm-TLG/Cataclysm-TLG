@@ -404,7 +404,7 @@
     "reversible": true,
     "book_learn": [ [ "textbook_tailor", 2 ], [ "manual_tailor", 3 ] ],
     "using": [ [ "tailoring_fur_sheet", 2 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ]
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "leggings",
@@ -678,7 +678,7 @@
     "autolearn": true,
     "reversible": true,
     "using": [ [ "tailoring_fur_sheet", 2 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ]
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "leg_warmers_xsf",
@@ -703,8 +703,7 @@
     "byproducts": [ [ "fur_patch", 3 ] ],
     "proficiencies": [
       { "proficiency": "prof_closures" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_leatherworking_basic" }
     ]
   },
   {
@@ -720,9 +719,7 @@
     "using": [ [ "tailoring_faux_fur_sheet", 2 ], [ "tailoring_cotton_sheet", 14 ], [ "fastener_small", 1 ] ],
     "byproducts": [ [ "faux_fur_patch", 6 ], [ "cotton_patch", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_closures" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_closures" }
     ]
   },
   {

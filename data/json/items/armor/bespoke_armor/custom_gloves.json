@@ -274,7 +274,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "copy-from": "gloves_fsurvivor",
-    "name": { "str": "XS survivor fire gloves", "str_pl": "pairs of XS survivor fire gloves" },
+    "name": { "str": "survivor fire gloves", "str_pl": "pairs of survivor fire gloves" },
     "proportional": { "weight": 0.75, "volume": 0.75, "price": 0.5 },
     "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
   }

@@ -207,7 +207,7 @@
     "autolearn": true,
     "book_learn": [ [ "manual_tailor", 1 ], [ "textbook_survival", 1 ], [ "pocket_survival", 1 ] ],
     "using": [ [ "tailoring_fur_patch", 3 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ]
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "xs_gloves_fur",
@@ -234,8 +234,7 @@
     "time": "9 h",
     "autolearn": true,
     "book_learn": [ [ "manual_tailor", 1 ], [ "textbook_survival", 1 ], [ "pocket_survival", 1 ], [ "recipe_fauxfur", 1 ] ],
-    "using": [ [ "tailoring_faux_fur_patch", 3 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ]
+    "using": [ [ "tailoring_faux_fur_patch", 3 ] ]
   },
   {
     "result": "xs_gloves_faux_fur",
@@ -265,9 +264,7 @@
     "using": [ [ "sewing_standard", 50 ] ],
     "proficiencies": [
       { "proficiency": "prof_closures_waterproofing" },
-      { "proficiency": "prof_polymerworking" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_articulation" }
+      { "proficiency": "prof_polymerworking" }
     ],
     "tools": [ [ [ "rubber_spray_can", 3 ] ] ],
     "components": [
@@ -658,7 +655,6 @@
       { "proficiency": "prof_closures_waterproofing" },
       { "proficiency": "prof_polymerworking" },
       { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" },
       { "proficiency": "prof_articulation" }
     ],
     "tools": [ [ [ "rubber_spray_can", 3 ] ] ],

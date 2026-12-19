@@ -140,8 +140,7 @@
     "proficiencies": [
       { "proficiency": "prof_cobbling" },
       { "proficiency": "prof_closures" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_leatherworking_basic" }
     ]
   },
   {
@@ -194,9 +193,7 @@
     ],
     "proficiencies": [
       { "proficiency": "prof_cobbling" },
-      { "proficiency": "prof_closures" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_closures" }
     ]
   },
   {
@@ -211,6 +208,10 @@
       [ "fastener_shoes", 1 ],
       [ "shoe_rubber", 1 ],
       [ "adhesive_rubber", 1 ]
+    ],
+    "proficiencies": [
+      { "proficiency": "prof_cobbling" },
+      { "proficiency": "prof_closures" }
     ]
   },
   {
@@ -226,7 +227,11 @@
       [ "shoe_rubber", 2 ],
       [ "adhesive_rubber", 2 ]
     ],
-    "time": "13 h 30 m"
+    "time": "13 h 30 m",
+    "proficiencies": [
+      { "proficiency": "prof_cobbling" },
+      { "proficiency": "prof_closures" }
+    ]
   },
   {
     "result": "boots_survivor",
@@ -369,8 +374,7 @@
       { "proficiency": "prof_cobbling" },
       { "proficiency": "prof_closures" },
       { "proficiency": "prof_closures_waterproofing" },
-      { "proficiency": "prof_polymerworking" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_polymerworking" }
     ],
     "components": [
       [ [ "filament_durable", 100, "LIST" ] ],
@@ -407,13 +411,10 @@
     "autolearn": true,
     "using": [ [ "tailoring_kevlar_sheet", 14 ], [ "fastener_small", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_leatherworking" },
       { "proficiency": "prof_cobbling" },
       { "proficiency": "prof_closures" },
       { "proficiency": "prof_closures_waterproofing" },
-      { "proficiency": "prof_polymerworking" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_polymerworking" }
     ],
     "components": [
       [ [ "filament_durable", 100, "LIST" ] ],
@@ -435,6 +436,12 @@
       [ [ "sheet_metal_small", 2 ] ],
       [ [ "xs_boots", 1 ] ],
       [ [ "faux_fur_patch", 6 ] ]
+    ],
+    "proficiencies": [
+      { "proficiency": "prof_cobbling" },
+      { "proficiency": "prof_closures" },
+      { "proficiency": "prof_closures_waterproofing" },
+      { "proficiency": "prof_polymerworking" }
     ]
   },
   {
@@ -446,13 +453,10 @@
     "time": "54 h",
     "using": [ [ "tailoring_kevlar_sheet", 14 ], [ "fastener_small", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_leatherworking" },
       { "proficiency": "prof_cobbling" },
       { "proficiency": "prof_closures" },
       { "proficiency": "prof_closures_waterproofing" },
-      { "proficiency": "prof_polymerworking" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_polymerworking" }
     ],
     "components": [
       [ [ "filament_durable", 120, "LIST" ] ],
@@ -471,13 +475,10 @@
     "time": "54 h",
     "using": [ [ "tailoring_kevlar_sheet", 14 ], [ "fastener_small", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_leatherworking" },
       { "proficiency": "prof_cobbling" },
       { "proficiency": "prof_closures" },
       { "proficiency": "prof_closures_waterproofing" },
-      { "proficiency": "prof_polymerworking" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_polymerworking" }
     ],
     "components": [
       [ [ "filament_durable", 120, "LIST" ] ],
@@ -685,8 +686,7 @@
     "autolearn": true,
     "proficiencies": [
       { "proficiency": "prof_cobbling" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_leatherworking_basic" }
     ],
     "book_learn": [ [ "textbook_survival", 0 ], [ "pocket_survival", 0 ] ],
     "using": [ [ "tailoring_fur_sheet", 4 ] ]
