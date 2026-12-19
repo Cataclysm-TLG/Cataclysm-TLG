@@ -2616,11 +2616,10 @@
       { "id": "WRENCH", "level": 2 }
     ],
     "components": [
-      [ [ "mil_plate", 1 ], [ "hard_plate", 1 ], [ "alloy_plate", 1 ] ],
+      [ [ "mil_plate", 1 ], [ "hard_plate", 1 ] ],
       [
         [ "mil_plate", 1 ],
         [ "hard_plate", 1 ],
-        [ "alloy_plate", 1 ],
         [ "steel_plate", 1 ],
         [ "steel_chunk", 1 ],
         [ "sheet_metal", 1 ]

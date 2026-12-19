@@ -4659,6 +4659,6 @@
   {
     "type": "vehicle_part_migration",
     "from": "superalloy_ram",
-    "to": "ram_blaze"
+    "to": "ram_steel"
   }
 ]

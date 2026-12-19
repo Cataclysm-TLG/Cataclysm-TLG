@@ -706,7 +706,6 @@
         { "group": "tools_common", "x": 68, "y": [ 8, 9 ], "chance": 20 },
         { "item": "hdframe", "x": 71, "y": [ 11, 12 ], "chance": 75, "repeat": [ 5, 20 ] },
         { "item": "mil_plate", "x": 71, "y": 13, "chance": 75, "repeat": [ 5, 30 ] },
-        { "item": "alloy_plate", "x": 71, "y": 14, "chance": 75, "repeat": [ 5, 30 ] },
         { "item": "steel_plate", "x": 72, "y": 11, "chance": 75, "repeat": [ 10, 40 ] },
         { "item": "hard_plate", "x": 72, "y": 12, "chance": 75, "repeat": [ 5, 30 ] },
         { "item": "tempered_glass_sheet", "x": 72, "y": [ 13, 14 ], "chance": 75, "repeat": [ 1, 5 ] },
