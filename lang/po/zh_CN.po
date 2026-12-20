@@ -4247,12 +4247,12 @@ msgstr "再也别回来。"
 #. ~ Description of achievement "True Freedom"
 #: data/json/achievements.json
 msgid "And to think, you hesitated."
-msgstr ""
+msgstr "想想看，你当初居然还犹豫过。"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
 msgid "Armstrong"
-msgstr ""
+msgstr "阿姆斯特朗"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -4267,7 +4267,7 @@ msgstr "狂热的读者"
 #. ~ Description of achievement "Neanderthal"
 #: data/json/achievements.json
 msgid "BONK."
-msgstr ""
+msgstr "咣！"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -4352,7 +4352,7 @@ msgstr "把家背上"
 #. ~ Name of achievement
 #: data/json/achievements.json
 msgid "Cataclysm Award"
-msgstr ""
+msgstr "大灾变奖"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -4398,7 +4398,7 @@ msgstr "忠实读者"
 #. ~ Description of requirement of achievement "Cataclysm Award"
 #: data/json/achievements.json
 msgid "Die Immediately"
-msgstr ""
+msgstr "开局即死"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -5014,12 +5014,12 @@ msgstr "比人类更像人类"
 #. ~ Description of achievement "The One"
 #: data/json/achievements.json
 msgid "My name… is Neo."
-msgstr ""
+msgstr "我的名字……叫尼奥。"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
 msgid "Neanderthal"
-msgstr ""
+msgstr "尼安德特人"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -5045,7 +5045,7 @@ msgstr "没有转不过的弯。"
 #. ~ Description of achievement "Ultra Instinct"
 #: data/json/achievements.json
 msgid "Nothing personal, kid."
-msgstr ""
+msgstr "别往心里去，小子。"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -5085,7 +5085,7 @@ msgstr "纸糊的四肢"
 #. ~ Description of achievement "The Batter"
 #: data/json/achievements.json
 msgid "Purification in progress..."
-msgstr ""
+msgstr "正在净化……"
 
 #. ~ Description of requirement of achievement "Is this thing on?"
 #: data/json/achievements.json
@@ -5355,7 +5355,7 @@ msgstr "怎么会弯成这样！"
 #. ~ Name of achievement
 #: data/json/achievements.json
 msgid "The Batter"
-msgstr ""
+msgstr "击球手"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -5370,7 +5370,7 @@ msgstr "最后的庇护所"
 #. ~ Name of achievement
 #: data/json/achievements.json
 msgid "The One"
-msgstr ""
+msgstr "救世主"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -5443,7 +5443,7 @@ msgstr "鳞转乾坤"
 #. ~ Description of achievement "Armstrong"
 #: data/json/achievements.json
 msgid "Today is the day I live."
-msgstr ""
+msgstr "今天，我要活下去。"
 
 #. ~ Description of achievement "Hell's Kitchen"
 #: data/json/achievements.json
@@ -5473,7 +5473,7 @@ msgstr "真正的自由"
 #. ~ Name of achievement
 #: data/json/achievements.json
 msgid "Ultra Instinct"
-msgstr ""
+msgstr "自在极意功"
 
 #. ~ Name of achievement
 #: data/json/achievements.json
@@ -8071,7 +8071,7 @@ msgid ""
 "extended through the back of your wrist at the cost of a small amount of "
 "power.  Though exceptionally sharp, it will prevent you from holding "
 "anything else while extended."
-msgstr ""
+msgstr "你的前臂里藏着一把半米长的致命利刃。只需消耗少量电力，就能让刀刃从手腕背侧弹出。这把刀锋利无比，但伸出时，这只手就没法再拿别的东西了。"
 
 #. ~ Description of bionic "Algorithmic Recall"
 #: data/json/bionics.json
@@ -8080,7 +8080,7 @@ msgid ""
 "learning via predictive recall, creating lasting associations before your "
 "synapses have formed connections.  This helps you learn more quickly while "
 "it's active, but it's harder to concentrate when it's unpowered."
-msgstr ""
+msgstr "你脑中植入的装置能预测你要回忆的内容，抢在突触形成连接之前，将相关信息牢牢关联起来，从而增强记忆力和学习能力。启用时，你学东西更快，但断电后，你会更难集中注意力。"
 
 #. ~ Description of bionic "Blood Filter"
 #: data/json/bionics.json
@@ -8299,7 +8299,7 @@ msgstr "警报系统"
 #. ~ Name of a bionic
 #: data/json/bionics.json
 msgid "Algorithmic Recall"
-msgstr ""
+msgstr "算法辅助记忆"
 
 #. ~ Description of bionic "Blackout Lenses"
 #: data/json/bionics.json
@@ -8326,7 +8326,7 @@ msgid ""
 "An bionic device which has shorted out and broken.  It isn't doing anything "
 "harmful, but takes up valuable space that might otherwise be used for power "
 "storage units."
-msgstr ""
+msgstr "这个生化插件已经短路损坏。它虽然无害，却占据了本可用来安装储能模块的宝贵空间。"
 
 #. ~ Description of bionic "Synaptic Regeneration System"
 #: data/json/bionics.json
@@ -8358,7 +8358,7 @@ msgstr ""
 msgid ""
 "An upgrade for bionic eyes which allows the user to browse media files "
 "without needing a screen."
-msgstr ""
+msgstr "仿生眼的升级组件，让你无需屏幕就能浏览媒体文件。"
 
 #. ~ Name of a bionic
 #: data/json/bionics.json
@@ -8488,12 +8488,12 @@ msgstr ""
 #. ~ Name of a bionic
 #: data/json/bionics.json
 msgid "Defensive Electrical Field"
-msgstr ""
+msgstr "防御电场"
 
 #. ~ Name of a bionic
 #: data/json/bionics.json
 msgid "Device Charger"
-msgstr ""
+msgstr "设备充电器"
 
 #. ~ Name of a bionic
 #: data/json/bionics.json
@@ -8729,7 +8729,7 @@ msgstr "关节伺服电机"
 #. ~ Name of a bionic
 #: data/json/bionics.json
 msgid "Joint Torsion Ratchet"
-msgstr "动力齿轮"
+msgstr "关节扭力棘轮"
 
 #. ~ Name of a bionic
 #: data/json/bionics.json
@@ -8817,7 +8817,7 @@ msgstr "噪音污染"
 #. ~ Name of a bionic
 #: data/json/bionics.json
 msgid "Nonfunctional Implant"
-msgstr ""
+msgstr "失效的生化插件"
 
 #. ~ Name of a bionic
 #: data/json/bionics.json
@@ -9110,7 +9110,7 @@ msgstr "该生化插件对于使用者大脑的持续运作已变得至关重要
 msgid ""
 "The bones in your forearm have been replaced with a 12 gauge shotgun that "
 "can pop out on command."
-msgstr ""
+msgstr "你的前臂骨已被一把 12 号口径的霰弹枪取代。只要你心念一动，枪就会弹出。"
 
 #. ~ Description of bionic "Bionic Eyes"
 #: data/json/bionics.json
@@ -9322,7 +9322,7 @@ msgid ""
 "if you were previously deaf or hard of hearing.  Additionally, high-"
 "intensity sounds will be automatically dampened before they can damage your "
 "hearing.  When it is unpowered, you will be unable to hear at all."
-msgstr ""
+msgstr "启用这个生化插件后，即使你原本听力受损甚至完全失聪，听力也会提升至常人的三倍以上。过强的声音会自动减弱，以免损伤听力。一旦断电，你就什么也听不见了。"
 
 #. ~ Description of bionic "Hydraulic Muscles"
 #: data/json/bionics.json
@@ -9365,7 +9365,7 @@ msgstr ""
 msgid ""
 "While powered, these implants will shock attackers in melee who attack "
 "unarmed or with conductive weapons."
-msgstr ""
+msgstr "通电时，若有敌人徒手或用导电武器近身攻击你，这些植入物就会电击对方。"
 
 #. ~ Description of bionic "Olfactory Mask"
 #: data/json/bionics.json
@@ -9517,7 +9517,7 @@ msgid ""
 "Your body has a retractable cable which can plug into power banks, vehicles, "
 "and appliances.  When so connected, you may activate this bionic to draw "
 "charge from these sources."
-msgstr ""
+msgstr "你体内装有一根可伸缩的电缆，能接到移动电源、载具或电器上。接好后，启用这个生化插件就能从中取电。"
 
 #. ~ Description of bionic "Chain Lightning"
 #: data/json/bionics.json
@@ -9594,7 +9594,7 @@ msgid ""
 "Your joints have been surgically equipped with torsion ratchets that slowly "
 "generate power when you move.  While this is toggled, moving will require "
 "more effort, though more power will be generated."
-msgstr ""
+msgstr "你的关节里装有扭力棘轮，能在你移动时缓慢发电。开启后，移动会更费力，但也能产生更多电能。"
 
 #. ~ Description of bionic "Joint Servo"
 #: data/json/bionics.json
@@ -12692,7 +12692,7 @@ msgstr "窗户安装铁条"
 #. ~ Construction group name
 #: data/json/construction_group.json
 msgid "Install Glass Onto Barred Window Frame"
-msgstr ""
+msgstr "给带防护栏的窗框装上玻璃"
 
 #. ~ Construction group name
 #: data/json/construction_group.json
@@ -12907,12 +12907,12 @@ msgstr "放置洗碗机"
 #. ~ Construction group name
 #: data/json/construction_group.json
 msgid "Place Display Chest Freezer"
-msgstr ""
+msgstr "放置卧式展示冰柜"
 
 #. ~ Construction group name
 #: data/json/construction_group.json
 msgid "Place Display Freezer"
-msgstr "放置展示冰柜"
+msgstr "放置立式展示冰柜"
 
 #. ~ Construction group name
 #: data/json/construction_group.json
@@ -12927,7 +12927,7 @@ msgstr "放置钻床"
 #. ~ Construction group name
 #: data/json/construction_group.json
 msgid "Place Drink Fridge"
-msgstr ""
+msgstr "放置饮料冷藏柜"
 
 #. ~ Construction group name
 #: data/json/construction_group.json
@@ -12967,7 +12967,7 @@ msgstr "放置重型冰柜"
 #. ~ Construction group name
 #: data/json/construction_group.json
 msgid "Place Heavy-Duty Drink Fridge"
-msgstr ""
+msgstr "放置重型饮料冷藏柜"
 
 #. ~ Construction group name
 #: data/json/construction_group.json
@@ -13332,7 +13332,7 @@ msgstr "移除空窗框"
 #. ~ Construction group name
 #: data/json/construction_group.json
 msgid "Remove Glass Door"
-msgstr ""
+msgstr "拆除玻璃门"
 
 #. ~ Construction group name
 #: data/json/construction_group.json
@@ -13911,7 +13911,7 @@ msgstr "梦里，你看见自己像兔子一样的独特身影。"
 #. ~ Dream of mutation category "BEAST"
 #: data/json/dreams.json
 msgid "While dreaming, you see a disturbingly bestial version of yourself."
-msgstr ""
+msgstr "梦里，你看到了另一个自己，那副野兽般的模样令你不寒而栗。"
 
 #. ~ Dream of mutation category "MEDICAL"
 #: data/json/dreams.json
@@ -24487,9 +24487,9 @@ msgstr "%s上有一道很严重的裂缝。最好在它完全断裂之前把这�
 
 #. ~ Description of fault "Broken"
 #: data/json/faults/faults_melee.json
-#, fuzzy, c-format
+#, no-c-format
 msgid "This % is completely broken."
-msgstr "这个 % 已经完全损坏。"
+msgstr "%s已经彻底损坏了。"
 
 #. ~ Description of fault "Broken"
 #: data/json/faults/faults_melee.json
@@ -26243,37 +26243,37 @@ msgstr "目标位置<bad>太远</bad>或<bad>太亮</bad>时，激光瞄准器�
 #. ~ Description of restriction of JSON flag "SHEATH_BOW"
 #: data/json/flags/flags.json
 msgid "Must be a bow or similarly shaped item"
-msgstr ""
+msgstr "必须是弓或形状相似的物品"
 
 #. ~ Description of restriction of JSON flag "HOLSTER_SMALL"
 #: data/json/flags/flags.json
 msgid "Must be a handgun or similarly shaped item"
-msgstr ""
+msgstr "必须是手枪或形状相似的物品"
 
 #. ~ Description of restriction of JSON flag "SHEATH_KNIFE"
 #: data/json/flags/flags.json
 msgid "Must be a knife or similarly shaped item"
-msgstr ""
+msgstr "必须是刀或形状相似的物品"
 
 #. ~ Description of restriction of JSON flag "HOLSTER_LARGE"
 #: data/json/flags/flags.json
 msgid "Must be a long gun or similarly shaped item"
-msgstr ""
+msgstr "必须是长管枪械或形状相似的物品"
 
 #. ~ Description of restriction of JSON flag "SHEATH_SPEAR"
 #: data/json/flags/flags.json
 msgid "Must be a spear or similarly shaped item"
-msgstr ""
+msgstr "必须是矛或形状相似的物品"
 
 #. ~ Description of restriction of JSON flag "SHEATH_SWORD"
 #: data/json/flags/flags.json
 msgid "Must be a sword or similarly shaped item"
-msgstr ""
+msgstr "必须是剑或形状相似的物品"
 
 #. ~ Description of restriction of JSON flag "SHEATH_AXE"
 #: data/json/flags/flags.json
 msgid "Must be an axe or similarly shaped item"
-msgstr ""
+msgstr "必须是斧头或形状相似的物品"
 
 #. ~ Name of JSON flag "PHASE_BACK"
 #: data/json/flags/flags.json
@@ -30013,21 +30013,21 @@ msgid ""
 "A big chest freezer.  Its top-loading design makes it far more efficient "
 "than an upright model.  When turned on, it will freeze the food inside, "
 "preventing any further expiration.  Don't fall in!"
-msgstr ""
+msgstr "一台大型卧式冰柜。柜门开在顶部，比立式冰柜省电得多。通电开启后，柜内的食物就会冻起来，不再变质。小心别掉进去！"
 
 #. ~ Description of vehicle part "display chest freezer"
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
 msgid ""
 "A chest freezer with a glass lid for display.  When turned on, it will "
 "freeze the food inside, preventing any further expiration."
-msgstr ""
+msgstr "一台带玻璃盖的卧式冰柜，方便展示柜内的商品。通电开启后，柜内的食物就会冻起来，不再变质。"
 
 #. ~ Description of vehicle part "drink fridge"
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
 msgid ""
 "A commercial refrigerator with a glass door.  When turned on, it will cool "
 "the food inside, extending the time until the food spoils."
-msgstr "一台单玻璃门商用冰箱。开启后会冷藏里面的食物，延缓其变质。"
+msgstr "一台带玻璃门的商用冰箱。通电开启后，可冷藏柜内的食物，延长保鲜期。"
 
 #. ~ Description of vehicle part "freezer"
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
@@ -30062,7 +30062,7 @@ msgstr "一台重型冰箱。开启后会冷藏里面的食物，延缓其变质
 msgid ""
 "A large commercial refrigerator sporting two glass doors.  When turned on, "
 "it will cool the food inside, extending the time until the food spoils."
-msgstr ""
+msgstr "一台带两扇玻璃门的大型商用冰箱。通电开启后，可冷藏柜内的食物，延长保鲜期。"
 
 #. ~ Description of vehicle part "mini chest freezer"
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
@@ -30070,7 +30070,7 @@ msgid ""
 "A small chest freezer.  Its top-loading design makes it far more efficient "
 "than an upright model.  When turned on, it will freeze the food inside, "
 "preventing any further expiration."
-msgstr ""
+msgstr "一台小型卧式冰柜。柜门开在顶部，比立式冰柜省电得多。通电开启后，柜内的食物就会冻起来，不再变质。"
 
 #. ~ Description of vehicle part "minifreezer"
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
@@ -30098,7 +30098,7 @@ msgstr "一台普通的家用冰箱。开启后会冷藏里面的食物，延缓
 msgid ""
 "An upight freezer with a glass door for display.  When turned on, it will "
 "freeze the food inside, preventing any further expiration."
-msgstr ""
+msgstr "一台带玻璃门的立式冰柜，方便展示柜内的商品。通电开启后，柜内的食物就会冻起来，不再变质。"
 
 #. ~ Vehicle part name
 #. ~ Furniture name
@@ -30116,10 +30116,9 @@ msgstr[0] "卧式冰柜"
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
 #: data/json/furniture_and_terrain/furniture_refrigeration.json
 #: data/json/items/appliances/appliances_refrigeration.json
-#, fuzzy
 msgid "display chest freezer"
 msgid_plural "display chest freezers"
-msgstr[0] "展示式卧式冰柜"
+msgstr[0] "卧式展示冰柜"
 
 #. ~ Vehicle part name
 #. ~ Furniture name
@@ -30129,7 +30128,7 @@ msgstr[0] "展示式卧式冰柜"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid "display freezer"
 msgid_plural "display freezers"
-msgstr[0] "展示式冷柜"
+msgstr[0] "立式展示冰柜"
 
 #. ~ Vehicle part name
 #. ~ Furniture name
@@ -30149,7 +30148,7 @@ msgstr[0] "展示式冰箱"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid "drink fridge"
 msgid_plural "drink fridges"
-msgstr[0] ""
+msgstr[0] "饮料冷藏柜"
 
 #. ~ Vehicle part name
 #: data/json/furniture_and_terrain/appliances_refrigeration.json
@@ -30169,7 +30168,7 @@ msgstr "冰箱"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid "heavy-duty drink fridge"
 msgid_plural "heavy-duty drink fridges"
-msgstr[0] ""
+msgstr[0] "重型饮料冷藏柜"
 
 #. ~ Vehicle part name
 #. ~ Furniture name
@@ -38478,7 +38477,7 @@ msgstr ""
 msgid ""
 "A big refrigerator with two glass doors, generally used to display cold "
 "drinks or other items for sale."
-msgstr ""
+msgstr "一台带两扇玻璃门的大冰箱，通常用来陈列待售的冷饮或其他商品。"
 
 #. ~ Description of furniture "chest freezer"
 #: data/json/furniture_and_terrain/furniture_refrigeration.json
@@ -38506,9 +38505,7 @@ msgid ""
 "A commercial upright freezer, used to show ice creams, frozen veggies, "
 "pizza, or anything else a consumer may want frozen and preserved.  "
 "Deconstruct it if you want to connect it to the grid."
-msgstr ""
-"一台商用立式冰柜，用于展示冰淇淋、冷冻蔬菜、披萨，以及其他消费者想冷冻保存的"
-"商品。想将它接入电网，需要先拆解。"
+msgstr "一台商用立式冰柜，用来陈列冰淇淋、冷冻蔬菜、披萨等需要冷冻保存的商品。要接入电网，得先把它拆下来。"
 
 #. ~ Description of furniture "heavy-duty fridge"
 #: data/json/furniture_and_terrain/furniture_refrigeration.json
@@ -38529,7 +38526,7 @@ msgstr "一台用于专业厨房的重型立式冰柜。想将它接入电网，
 msgid ""
 "A refrigerator with a thick sheet of glass for a door, generally used to "
 "display cold drinks or other items for sale."
-msgstr ""
+msgstr "一台用整块厚玻璃做门的冰箱，通常用来陈列待售的冷饮或其他商品。"
 
 #. ~ Description of furniture "chest minifreezer"
 #: data/json/furniture_and_terrain/furniture_refrigeration.json
@@ -45927,14 +45924,14 @@ msgstr ""
 msgid ""
 "Trains used to chug along on these.  These rail tracks stand unused in the "
 "face of the Cataclysm."
-msgstr ""
+msgstr "火车曾经在这些轨道上隆隆驶过。大灾变后，这段铁轨就一直闲置着。"
 
 #. ~ Description of terrain "railroad track"
 #: data/json/furniture_and_terrain/terrain-railroads.json
 msgid ""
 "Trains used to chug along on these.  These rail tracks stand unused in the "
 "face of the Cataclysm.  A crosstie sits underneath, supporting the rails."
-msgstr ""
+msgstr "火车曾经在这些轨道上隆隆驶过。大灾变后，这段铁轨就一直闲置着。下面有一根枕木支撑着铁轨。"
 
 #. ~ Terrain name
 #: data/json/furniture_and_terrain/terrain-railroads.json
@@ -49901,7 +49898,7 @@ msgstr "切割金属"
 #. ~ Item action name of "UNFOLD_GENERIC"
 #: data/json/item_actions.json
 msgid "Deploy"
-msgstr ""
+msgstr "展开"
 
 #. ~ Item action name of "deploy_furn"
 #. ~ Item action name of "deploy_appliance"
@@ -50517,7 +50514,7 @@ msgstr "开启气阀"
 #: data/json/item_actions.json
 msgctxt "ECIG"
 msgid "Vape"
-msgstr ""
+msgstr "吸电子烟"
 
 #. ~ Item action name of "VIEW_PHOTOS"
 #: data/json/item_actions.json
@@ -51056,9 +51053,9 @@ msgstr "创造出一个持续时间很短的充气玩具。"
 
 #. ~ Description of spell "Debug Kill Creature"
 #: data/json/item_spell_effects.json
-#, fuzzy, c-format
+#, no-c-format
 msgid "Deal damage equal to 100% of monster's HP."
-msgstr "造成相当于怪物生命值100%的伤害。"
+msgstr "造成相当于怪物生命值 100% 的伤害。"
 
 #. ~ Spell name
 #: data/json/item_spell_effects.json
@@ -51100,7 +51097,7 @@ msgstr "一枚120mm高爆反坦克弹，能让任何人一整天都不好过。"
 #. ~ Description of "rubber piece"
 #: data/json/items/ammo.json
 msgid "A blob of rubber, stiff yet springy."
-msgstr ""
+msgstr "一小块橡胶，质地坚硬却富有弹性。"
 
 #. ~ Description of "albuterol"
 #: data/json/items/ammo.json
@@ -52112,7 +52109,7 @@ msgstr[0] "卷烟纸"
 #: data/json/items/ammo.json
 msgid "rubber piece"
 msgid_plural "rubber pieces"
-msgstr[0] ""
+msgstr[0] "小块橡胶"
 
 #. ~ Item name
 #: data/json/items/ammo.json
@@ -58104,7 +58101,7 @@ msgid ""
 "A big glass chamber, designed to display different food in a multiple rows, "
 "while cooling it at the same time.  While you might not need to actually "
 "display any of your food, it cools the food as good as any another fridge."
-msgstr ""
+msgstr "一座大型玻璃冷藏柜，能把各种食物分成好几排陈列，同时保持低温。你或许用不着把食物摆出来给人看，但它的冷藏效果一点也不比别的冰箱差。"
 
 #. ~ Description of "chest minifreezer"
 #: data/json/items/appliances/appliances_refrigeration.json
@@ -58112,14 +58109,14 @@ msgid ""
 "A compact version of a chest freezer, designed as a mobile solution for "
 "freezing food.  Its top-loading design makes it far more efficient than an "
 "upright model."
-msgstr ""
+msgstr "一台小巧的卧式冰柜，方便在旅途中冷冻食物。柜门开在顶部，比立式冰柜省电得多。"
 
 #. ~ Description of "minifreezer"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A compact version of an upright freezer, designed as a mobile solution for "
 "freezing food."
-msgstr ""
+msgstr "一台小巧的立式冰柜，方便在旅途中冷冻食物。"
 
 #. ~ Description of "display chest freezer"
 #: data/json/items/appliances/appliances_refrigeration.json
@@ -58127,14 +58124,14 @@ msgid ""
 "A disconnected commercial chest freezer with a glass lid, the type generally "
 "used to display frozen food in a grocery store.  Its top-loading design "
 "makes it far more efficient than an upright model."
-msgstr ""
+msgstr "一台已断开电源的商用卧式冰柜，配有玻璃盖，超市里常用它来陈列冷冻食品。柜门开在顶部，比立式冰柜省电得多。"
 
 #. ~ Description of "display freezer"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A disconnected commercial freezer with a glass door, the type generally used "
 "to display frozen food in a grocery store."
-msgstr ""
+msgstr "一台已断开电源的商用冰柜，配有玻璃门，超市里常用它来陈列冷冻食品。"
 
 #. ~ Description of "drink fridge"
 #. ~ Description of "heavy-duty drink fridge"
@@ -58142,48 +58139,48 @@ msgstr ""
 msgid ""
 "A disconnected commercial refrigerator with a transparent glass door, "
 "designed to display food and cold drinks in grocery stores."
-msgstr ""
+msgstr "一台已断开电源的商用冰箱，配有透明玻璃门，供超市陈列食品和冷饮。"
 
 #. ~ Description of "heavy-duty fridge"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A disconnected commercial refrigerator, used in many professional kitchens."
-msgstr ""
+msgstr "一台已断开电源的商用冰箱，在餐厅后厨很常见。"
 
 #. ~ Description of "household freezer"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A disconnected household freezer.  Great choice if you need to freeze some "
 "discount meat."
-msgstr ""
+msgstr "一台已断开电源的家用冰柜。要是想把打折买来的肉冻起来，选它准没错。"
 
 #. ~ Description of "household fridge"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A disconnected household refrigerator, the kind you'd be likely to find in "
 "any modern home on Earth."
-msgstr ""
+msgstr "一台已断开电源的家用冰箱，世界各地的现代家庭里都能见到这种款式。"
 
 #. ~ Description of "heavy-duty freezer"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A heavy-duty upright freezer.  An standing model of this size is certainly "
 "convenient if you have the space, but terribly inefficient."
-msgstr ""
+msgstr "一台重型立式冰柜。只要有地方放，这么大的立式冰柜用起来确实方便，就是太费电了。"
 
 #. ~ Description of "chest freezer"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A hefty chest freezer, designed to store plenty of perishables for less "
 "power than a standing unit."
-msgstr ""
+msgstr "一台沉甸甸的卧式冰柜，既能存放大量容易变质的食物，又比立式冰柜省电。"
 
 #. ~ Description of "minifridge"
 #: data/json/items/appliances/appliances_refrigeration.json
 msgid ""
 "A knee-high refrigerator, these were used to keep food and drink cool in "
 "hotel and dorm rooms all over the world."
-msgstr ""
+msgstr "一台只有膝盖高的小冰箱。过去，世界各地的酒店客房和宿舍里都用它来冷藏食物和饮料。"
 
 #. ~ Item name
 #: data/json/items/appliances/appliances_refrigeration.json
@@ -60512,7 +60509,7 @@ msgstr "一双自制的凯夫拉强化无指皮革手套。同时注重舒适度
 msgid ""
 "A pair of hand-crafted gloves armored with kevlar, rubberized to offer "
 "protection from chemicals.  These are lined with faux fur."
-msgstr ""
+msgstr "一双用凯夫拉加固的手工手套，表面覆有橡胶涂层，能抵御化学品侵蚀，内衬则是人造毛皮。"
 
 #. ~ Description of "survivor gloves"
 #: data/json/items/armor/bespoke_armor/custom_gloves.json
@@ -69240,14 +69237,14 @@ msgstr[0] "带面甲板甲盔（面甲掀起）"
 msgid ""
 "A Western-style gun belt as worn by cowboys and gunfighters in the movies "
 "and on TV. Has loops across the back to hold spare ammo."
-msgstr ""
+msgstr "一条西部风格的枪腰带，就像电影和电视剧里牛仔和枪手佩戴的那种。腰带后侧有一排弹环，可以插放备用子弹。"
 
 #. ~ Description of "large nylon holster"
 #: data/json/items/armor/holster.json
 msgid ""
 "A belt holster consisting of a loop and strap intended for use with larger "
 "firearms, but made with nylon instead of leather."
-msgstr ""
+msgstr "一款腰挂式枪套，适合较大的枪械。套环和绑带都改用尼龙代替了皮革。"
 
 #. ~ Description of "large holster"
 #: data/json/items/armor/holster.json
@@ -69255,19 +69252,19 @@ msgid ""
 "A belt holster consisting of a loop and strap intended for use with larger "
 "firearms.  Slightly more cumbersome than a standard holster due to the "
 "straps that hold it flat against your leg."
-msgstr ""
+msgstr "一款用套环和绑带制成的腰挂式枪套，适合较大的枪械。绑带能让枪套紧贴腿侧，但也使它比普通枪套稍微碍事些。"
 
 #. ~ Description of "shoulder holster"
 #: data/json/items/armor/holster.json
 msgid ""
 "A comfortable quick-draw holster for larger pistols.  One side holsters a "
 "gun, and the other side holds two magazines."
-msgstr ""
+msgstr "一款佩戴舒适的快拔枪套，适合较大的手枪。一侧能装一把枪，另一侧能装两个弹匣。"
 
 #. ~ Description of "fast draw holster"
 #: data/json/items/armor/holster.json
 msgid "A comfortable quick-draw holster for small guns."
-msgstr ""
+msgstr "一款佩戴舒适的快拔枪套，适合小型枪械。"
 
 #. ~ Description of "single point sling"
 #: data/json/items/armor/holster.json
@@ -69275,7 +69272,7 @@ msgid ""
 "A harness worn over the shoulder and across the chest, designed to connect "
 "to a long gun at a single point.  This type of sling is ideal for quickly "
 "readying a weapon, but is otherwise cumbersome to wear."
-msgstr ""
+msgstr "一条斜挎在肩上、横过胸前的背带，只需在一处与长枪相连。用这种背带能迅速举枪迎敌，平时背着却有些碍事。"
 
 #. ~ Description of "baldric holsters"
 #: data/json/items/armor/holster.json
@@ -69284,19 +69281,19 @@ msgid ""
 "available for quick drawing.  Historically, similar harnesses were used by "
 "pirates to carry multiple loaded flintlock pistols at once, as reloading "
 "them is a lengthy process."
-msgstr ""
+msgstr "一副皮制背带，最多能挂六把手枪大小的枪械，方便快速拔枪。过去，燧发手枪装填起来很费时间，海盗就用类似的背带一次带上好几把装好弹的枪。"
 
 #. ~ Description of "back holster"
 #: data/json/items/armor/holster.json
 msgid ""
 "A leather holster, big enough for a rifle or other large gun.  Designed to "
 "be strapped to the back."
-msgstr ""
+msgstr "一款绑在背上的皮制枪套，大得足以装下步枪或其他大型枪械。"
 
 #. ~ Description of "holster"
 #: data/json/items/armor/holster.json
 msgid "A leather strap worn on the hip for holding pistol-sized guns."
-msgstr ""
+msgstr "一条系在胯侧的皮带，用来挂放手枪大小的枪械。"
 
 #. ~ Description of "drone-tech harness"
 #: data/json/items/armor/holster.json
@@ -69321,28 +69318,28 @@ msgstr "一组用于收纳小型无人机的连接件。"
 msgid ""
 "A small concealed holster worn on the ankle.  It is awkward to use without "
 "practice."
-msgstr ""
+msgstr "一款绑在脚踝上的小型隐藏式枪套。没练过的话，用起来会很不顺手。"
 
 #. ~ Description of "bow sling"
 #: data/json/items/armor/holster.json
 msgid ""
 "A somewhat complicated set of straps and fabric to keep your bow close to "
 "hand and (mostly) out of harm's way."
-msgstr ""
+msgstr "一套用布料和带子做成的弓背带，结构有点复杂。背上它，弓就能随手取用，还能免受磕碰，至少大多数时候如此。"
 
 #. ~ Description of "belly band holster"
 #: data/json/items/armor/holster.json
 msgid ""
 "A wide elastic belly belt with a built-in holster for a pistol and a spare "
 "magazine.  It is very awkward to use without practice."
-msgstr ""
+msgstr "一条宽大的弹力腹带，内置枪套，可容纳一把手枪和一个备用弹匣。没练过的话，用起来会格外别扭。"
 
 #. ~ Description of "deep concealment holster"
 #: data/json/items/armor/holster.json
 msgid ""
 "An elastic band with numerous provisions for concealing a very small pistol "
 "close to the body.  It is awkward to use without practice."
-msgstr ""
+msgstr "一条弹力带，有好几处专门的设计，方便把一把袖珍手枪贴身藏好。没练过的话，用起来会很不顺手。"
 
 #. ~ Description of a pocket in item "drone-tech harness"
 #: data/json/items/armor/holster.json
@@ -69384,7 +69381,7 @@ msgid ""
 "Two holsters attached together by a strap, one in front of the other.  The "
 "placement means that drawing a gun out of the front holster is slower than "
 "the other holster."
-msgstr ""
+msgstr "两个枪套一前一后，用一条带子连在一起。受位置所限，从前面的枪套拔枪比从后面的慢。"
 
 #. ~ Description of "side-by-side double holster"
 #: data/json/items/armor/holster.json
@@ -69392,7 +69389,7 @@ msgid ""
 "Two holsters attached together by a strap, right next to each other.  The "
 "placement means that drawing guns out of either one is slower than a regular "
 "holster."
-msgstr ""
+msgstr "两个枪套紧挨着并排放置，用一条带子连在一起。受位置所限，从哪边拔枪都比用普通枪套慢。"
 
 #. ~ Description of "nylon front-to-back double holster"
 #: data/json/items/armor/holster.json
@@ -69400,7 +69397,7 @@ msgid ""
 "Two nylon holsters attached together by a strap, one in front of the other.  "
 "The placement means that drawing a gun out of the front holster is slower "
 "than the other holster."
-msgstr ""
+msgstr "两个尼龙枪套一前一后，用一条带子连在一起。受位置所限，从前面的枪套拔枪比从后面的慢。"
 
 #. ~ Description of "nylon side-by-side double holster"
 #: data/json/items/armor/holster.json
@@ -69408,7 +69405,7 @@ msgid ""
 "Two nylon holsters attached together by a strap, right next to each other.  "
 "The placement means that drawing guns out of either one is slower than a "
 "regular holster."
-msgstr ""
+msgstr "两个尼龙枪套紧挨着并排放置，用一条带子连在一起。受位置所限，从哪边拔枪都比用普通枪套慢。"
 
 #. ~ Item name
 #: data/json/items/armor/holster.json
@@ -69828,7 +69825,7 @@ msgstr "一对骇人的尖牙，尖锐得如同外科手术刀。"
 msgid ""
 "An extra coat of long, wispy fur adorning the tail.  It provides some extra "
 "warmth."
-msgstr ""
+msgstr "尾巴上多长了一层又细又长的绒毛，看着蓬松，也更暖和了。"
 
 #. ~ Description of "sleek scales"
 #: data/json/items/armor/integrated.json
@@ -70398,7 +70395,7 @@ msgstr[0] "尾锤"
 #: data/json/items/armor/integrated.json
 msgid "tail fluff"
 msgid_plural "tail fluff"
-msgstr[0] ""
+msgstr[0] "尾部绒毛"
 
 #. ~ Item name
 #: data/json/items/armor/integrated.json
@@ -72857,7 +72854,7 @@ msgstr "一条紧裹臀部的皮革超短裤。"
 #. ~ Description of "leather pants"
 #: data/json/items/armor/legs_clothes.json
 msgid "A pair of leather pants.  They're quite tough, but equally restricting."
-msgstr ""
+msgstr "一条皮裤。结实倒是很结实，穿着也相当束手束脚。"
 
 #. ~ Description of "faux fur pants"
 #: data/json/items/armor/legs_clothes.json
@@ -74787,7 +74784,7 @@ msgstr[0] "羊毛围巾"
 msgid ""
 "A belt affixed with a steel ring that serves as a handy place to hang an axe "
 "or hatchet."
-msgstr ""
+msgstr "一条装有钢环的腰带，随手就能把斧头或短柄斧挂在上面。"
 
 #. ~ Description of "birchbark sheath"
 #: data/json/items/armor/sheath.json
@@ -74867,14 +74864,14 @@ msgid ""
 "A leather strap tied around the torso for toting spears while keeping your "
 "hands free.  While convenient for most spears, it isn't possible to wear "
 "pikes or other extremely long weapons this way."
-msgstr ""
+msgstr "一条绑在身上的皮制背带，能让你背着长矛，腾出双手。用它携带大多数长矛都很方便，但重矛之类特别长的武器就没法这么背了。"
 
 #. ~ Description of "throwing knife sheath"
 #: data/json/items/armor/sheath.json
 msgid ""
 "A nylon strap worn on the thigh and affixed with a specialized sheath made "
 "to hold 6 very thin blades."
-msgstr ""
+msgstr "一条绑在大腿上的尼龙带，带有能插放 6 把薄刃飞刀的特制刀鞘。"
 
 #. ~ Description of "ankle sheath"
 #: data/json/items/armor/sheath.json
@@ -74959,7 +74956,7 @@ msgstr[0] "刀鞘（脚）"
 #: data/json/items/armor/sheath.json
 msgid "axe baldric"
 msgid_plural "axe baldrics"
-msgstr[0] ""
+msgstr[0] "挂斧腰带"
 
 #. ~ Item name
 #: data/json/items/armor/sheath.json
@@ -75031,7 +75028,7 @@ msgstr[0] "长矛背带"
 #: data/json/items/armor/sheath.json
 msgid "throwing knife sheath"
 msgid_plural "throwing knife sheaths"
-msgstr[0] ""
+msgstr[0] "飞刀鞘"
 
 #. ~ Description of "leather backpack"
 #: data/json/items/armor/storage.json
@@ -78453,7 +78450,7 @@ msgstr "一种简单的衣物，设计用于围在腰间，既可以作为时尚
 #. ~ Description of "tail warmer"
 #: data/json/items/armor/undergarment.json
 msgid "A simple tube of fabric to help keep the wearer's tail warm."
-msgstr ""
+msgstr "一个用布缝成的简易筒套，能给尾巴保暖。"
 
 #. ~ Description of "unitard"
 #: data/json/items/armor/undergarment.json
@@ -78839,7 +78836,7 @@ msgstr[0] "运动文胸"
 #: data/json/items/armor/undergarment.json
 msgid "tail warmer"
 msgid_plural "tail warmers"
-msgstr[0] ""
+msgstr[0] "暖尾套"
 
 #. ~ Item name
 #. ~ Variant name of item "tank top"
@@ -79157,7 +79154,7 @@ msgid ""
 "A bionic module that extends the user's range of vision into the infrared, "
 "allowing them to see warm-blooded creatures in the dark and through smoke.  "
 "It requires bionic eyes to be installed."
-msgstr ""
+msgstr "这个生化模块让使用者能看见红外线，即使在黑暗中或隔着浓烟，也能看到温血动物。需先安装仿生眼。"
 
 #. ~ Description of "Shockwave Generator CBM"
 #: data/json/items/bionics.json
@@ -79444,7 +79441,7 @@ msgid ""
 "A port that hooks up to the user's power system.  Once installed, it allows "
 "devices which can be charged by power bank to charge from the user's bionic "
 "power."
-msgstr ""
+msgstr "一个接入体内供电系统的接口。安装后，凡是能用移动电源充电的设备，都可以直接从使用者体内获取生化能量。"
 
 #. ~ Description of "Electromagnetic Unit CBM"
 #: data/json/items/bionics.json
@@ -79802,7 +79799,7 @@ msgstr[0] "警报系统CBM"
 #: data/json/items/bionics.json
 msgid "Algorithmic Recall CBM"
 msgid_plural "Algorithmic Recall CBMs"
-msgstr[0] ""
+msgstr[0] "算法辅助记忆CBM"
 
 #. ~ Description of "LED Tattoo CBM"
 #: data/json/items/bionics.json
@@ -79852,7 +79849,7 @@ msgstr ""
 msgid ""
 "An upgrade for a pair of bionic eyes, this implant allows the user to browse "
 "media hands-free using a visual interface that only they can see."
-msgstr ""
+msgstr "仿生眼的升级组件。它能在使用者眼前显示一个只有自己看得见的界面，无需动手就能浏览媒体文件。"
 
 #. ~ Item name
 #: data/json/items/bionics.json
@@ -79887,7 +79884,7 @@ msgstr[0] "电池供能CBM"
 #: data/json/items/bionics.json
 msgid "Bionic Eyes CBM"
 msgid_plural "Bionic Eyes CBMs"
-msgstr[0] "生化义眼CBM"
+msgstr[0] "仿生眼CBM"
 
 #. ~ Item name
 #: data/json/items/bionics.json
@@ -79977,13 +79974,13 @@ msgstr[0] "颅骨加固CBM"
 #: data/json/items/bionics.json
 msgid "Defensive Electrical Field CBM"
 msgid_plural "Defensive Electrical Field CBMs"
-msgstr[0] ""
+msgstr[0] "防御电场CBM"
 
 #. ~ Item name
 #: data/json/items/bionics.json
 msgid "Device Charger CBM"
 msgid_plural "Device Charger CBMs"
-msgstr[0] ""
+msgstr[0] "设备充电器CBM"
 
 #. ~ Item name
 #: data/json/items/bionics.json
@@ -80280,7 +80277,7 @@ msgstr[0] "噪音污染CBM"
 #: data/json/items/bionics.json
 msgid "Nonfunctional CBM"
 msgid_plural "Nonfunctional CBMs"
-msgstr[0] ""
+msgstr[0] "失效的CBM"
 
 #. ~ Item name
 #: data/json/items/bionics.json
@@ -80499,7 +80496,7 @@ msgstr "作为胡乱安装的后果，这个生化插件经常造成肌肉痉挛
 msgid ""
 "These implants generate a strong current which will shock enemies in melee "
 "combat who attack unarmed or with conductive weapons."
-msgstr ""
+msgstr "这些植入物能产生强电流。敌人若徒手或用导电武器近身攻击使用者，就会遭到电击。"
 
 #. ~ Description of "Subdermal Carbon Filament CBM"
 #: data/json/items/bionics.json
@@ -80525,7 +80522,7 @@ msgstr "这个生化插件的接线很乱，偶尔会短路。"
 msgid ""
 "This bionic module modifies the user's eyes to amplify existing light, "
 "allowing them to see in the dark.  It requires bionic eyes to be installed."
-msgstr ""
+msgstr "这个生化模块能改造使用者的双眼，放大周围的微弱光线，使其在暗处也能看清东西。需先安装仿生眼。"
 
 #. ~ Description of "Expanded Digestive System CBM"
 #: data/json/items/bionics.json
@@ -80695,7 +80692,7 @@ msgid ""
 "information before the user's synapses have had time to build new "
 "connections.  However when unpowered it will have the inverse effect, and "
 "once installed it cannot be removed."
-msgstr ""
+msgstr "启用后，这个微型脑部植入物会抢在使用者的突触形成新连接之前，自动将相关信息联系起来，从而提高专注力和学习效率。断电时效果则恰好相反。一旦植入便无法取出。"
 
 #. ~ Item name
 #: data/json/items/bionics.json
@@ -84200,7 +84197,7 @@ msgstr[0] "卫星地图"
 #. ~ Description of "abstract map"
 #: data/json/items/book/maps.json
 msgid "seeing this is a bug."
-msgstr ""
+msgstr "如果你看到了这段文字，说明程序出了错。"
 
 #. ~ Item name
 #: data/json/items/book/maps.json
@@ -106550,7 +106547,7 @@ msgstr "切碎的圆蛤浸泡在水里，就这样塞入了罐中。"
 msgid ""
 "Crispy bits of connective tissue and skin that were allowed to fry in fat as "
 "it was rendered."
-msgstr ""
+msgstr "炼油时留在油锅里炸得酥脆的碎皮和结缔组织。"
 
 #. ~ Description of "cracklins"
 #: data/json/items/comestibles/meat_dishes.json
@@ -106558,7 +106555,7 @@ msgid ""
 "Crispy bits of connective tissue and skin that were allowed to fry in fat as "
 "it was rendered.  These are also known as scratchings, chicharrones, or "
 "rinds."
-msgstr ""
+msgstr "炼油时留在油锅里炸得酥脆的碎皮和结缔组织。各地叫法不一，也有叫脆皮渣、炸猪皮或炸肉皮的。"
 
 #. ~ Description of "dehydrated fish"
 #: data/json/items/comestibles/meat_dishes.json
@@ -107137,13 +107134,13 @@ msgstr[0] "罐装金枪鱼"
 #, c-format
 msgid "cannibal %s"
 msgid_plural "cannibal %s"
-msgstr[0] ""
+msgstr[0] "%s（人肉）"
 
 #. ~ Item name
 #: data/json/items/comestibles/meat_dishes.json
 msgid "cannibal cracklins"
 msgid_plural "cannibal cracklins"
-msgstr[0] ""
+msgstr[0] "香脆油渣（人肉）"
 
 #. ~ Conditional name for "spaghetti bolognese" when VITAMIN matches human_flesh_vitamin
 #: data/json/items/comestibles/meat_dishes.json
@@ -107156,13 +107153,13 @@ msgstr[0] "人肉意大利面"
 #, c-format
 msgid "cataclysm %s"
 msgid_plural "cataclysm %s"
-msgstr[0] ""
+msgstr[0] "%s（变异肉）"
 
 #. ~ Item name
 #: data/json/items/comestibles/meat_dishes.json
 msgid "cataclysm cracklins"
 msgid_plural "cataclysm cracklins"
-msgstr[0] ""
+msgstr[0] "香脆油渣（变异肉）"
 
 #. ~ Conditional name for "currywurst" when VITAMIN matches human_flesh_vitamin
 #: data/json/items/comestibles/meat_dishes.json
@@ -119686,7 +119683,7 @@ msgstr "一个大型木板箱，约一米高。十分坚固，但仍然足够轻
 msgid ""
 "A lightweight plastic bladder designed to be filled with water and stored in "
 "a specialized backpack.  An attached hose allows for hands-free drinking."
-msgstr ""
+msgstr "一个轻便的塑料水囊，装满水后可放进专用背包。水囊上接着一根软管，腾不出手来也能喝水。"
 
 #. ~ Description of "cardboard tube"
 #: data/json/items/containers/containers.json
@@ -122836,7 +122833,7 @@ msgstr ""
 msgid ""
 "A fast-charging cable connected to an internal power supply system.  It can "
 "be plugged into a vehicle, power bank, or power grid to charge."
-msgstr ""
+msgstr "一根接入体内供电系统的快充线。将它接到载具、移动电源或电网上，就能为自己充电。"
 
 #. ~ Description of "smoldering embers"
 #: data/json/items/fake.json
@@ -122887,7 +122884,7 @@ msgstr[0] "生化生火工具"
 #: data/json/items/fake.json
 msgid "bionic power cable"
 msgid_plural "bionic power cables"
-msgstr[0] ""
+msgstr[0] "生化充电线"
 
 #. ~ Item name
 #: data/json/items/fake.json
@@ -126250,7 +126247,7 @@ msgstr "一个小型背光式屏幕，用于显示图像。用于制造某些电
 msgid ""
 "A small eyeball with a cross-shaped pupil.  It seems to be made of stone, "
 "but doesn't look like it was carved."
-msgstr ""
+msgstr "一颗小小的眼球，瞳孔呈十字形。看起来是石头做的，却又不见雕琢的痕迹。"
 
 #. ~ Description of "desk fan"
 #: data/json/items/generic.json
@@ -131293,10 +131290,10 @@ msgstr[0] "5美金礼品卡"
 
 #. ~ Variant name of item "gift card"
 #: data/json/items/generic/mail.json
-#, fuzzy, c-format
+#, no-c-format
 msgid "5% discount card"
 msgid_plural "5% discount cards"
-msgstr[0] "九五折折扣卡"
+msgstr[0] "九五折优惠卡"
 
 #. ~ Description of variant "$10 gift card" of item "gift card"
 #: data/json/items/generic/mail.json
@@ -131543,11 +131540,11 @@ msgstr "这张礼品卡可以在本地一家理发店兑换一次免费理发。
 
 #. ~ Description of variant "5% discount card" of item "gift card"
 #: data/json/items/generic/mail.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "This gift card gives you a 5% discount for purchases at your local shopping "
 "mall.  Can only be redeemed once."
-msgstr "这张礼品卡可以在本地购物中心购物时减免百分之五。只能使用一次。"
+msgstr "凭这张礼品卡在当地购物中心购物可享九五折优惠。仅限使用一次。"
 
 #. ~ Description of variant "get well card" of item "greeting card"
 #: data/json/items/generic/mail.json
@@ -132754,10 +132751,7 @@ msgid ""
 "Modernized and manufactured by Staccato, sporting a double-stack magwell, "
 "sleek solid-steel frame, and ergonomic grip; favored by certain dog-loving "
 "assassins.  This model is chambered in 10mm Auto."
-msgstr ""
-"久负盛名的1911的下一代型号，准备好赢得僵尸世界大战。由Staccato改进并制造，配"
-"有双排弹匣井、流畅的实钢套筒座及符合人体工学的握把，深受某些爱狗刺客的青睐。"
-"这一型号发射10mm Auto弹。"
+msgstr "这是经典 1911 手枪的新一代型号，打赢丧尸世界大战就靠它了。由 Staccato 改进并制造，配有双排弹匣井、线条流畅的全钢套筒座和符合人体工学的握把，深受某些爱狗的杀手青睐。这一款使用 10mm Auto 弹。"
 
 #. ~ Description of gun "EAA Witness pistol"
 #. ~ Description of "EAA Witness pistol"
@@ -132886,7 +132880,7 @@ msgstr[0] "H&K MP5/10 步枪"
 #: data/json/items/gun/10mm.json
 msgid "KRISS Vector SDP pistol"
 msgid_plural "KRISS Vector SDP pistols"
-msgstr[0] "Vector SDP 10mm 手枪"
+msgstr[0] "克里斯 Vector SDP 手枪"
 
 #. ~ Item name
 #. ~ Name of a gun
@@ -132984,7 +132978,7 @@ msgstr ""
 msgid ""
 "The Vector SDP is a delayed blowback \"pistol\" with a unique, downward "
 "reciprocating bolt that helps combat muzzle climb."
-msgstr ""
+msgstr "克里斯 Vector SDP 是一款延迟反冲式“手枪”。其独特的枪机在后坐时向下运动，有助于抑制枪口上跳。"
 
 #. ~ Item name
 #. ~ Name of a gun
@@ -136716,7 +136710,7 @@ msgstr ""
 #: data/json/items/gun/45.json
 msgid "KRISS Vector SMG"
 msgid_plural "KRISS Vector SMGs"
-msgstr[0] "克里斯矢量冲锋枪"
+msgstr[0] "克里斯 Vector 冲锋枪"
 
 #. ~ Item name
 #. ~ Name of a gun
@@ -136815,7 +136809,7 @@ msgid ""
 "The Vector SMG is a delayed blowback submachine gun with a unique, in-line "
 "design that places both the shooter's hand and shoulder in line with the "
 "bore axis, reducing muzzle climb during bursts."
-msgstr ""
+msgstr "克里斯 Vector 冲锋枪采用延迟反冲式自动原理。其独特的直线式布局让射手握枪的手和抵住枪托的肩膀都与枪管轴线对齐，从而减轻连发时的枪口上跳。"
 
 #. ~ Description of variant "PPQ pistol" of gun "Walther PPQ pistol"
 #. ~ Description of variant "Walther PPQ pistol" of item "PPQ pistol"
@@ -138542,7 +138536,7 @@ msgstr ""
 #: data/json/items/gun/9mm.json
 msgid "FO M714 Broomhandle pistol"
 msgid_plural "FO M714 Broomhandle pistols"
-msgstr[0] ""
+msgstr[0] "FO M714 驳壳枪"
 
 #. ~ Description of gun "FO M714 Broomhandle pistol"
 #. ~ Description of "FO M714 Broomhandle pistol"
@@ -138553,7 +138547,7 @@ msgid ""
 "pre-1900 Mauser Broomhandle, feeds from detachable box magazines.  While it "
 "features surplus Mauser parts in its construction, the frame of the pistol "
 "is of relatively modern manufacture."
-msgstr ""
+msgstr "这是联邦军械公司在毛瑟原有设计的基础上推出的现代改型，使用 9×19 毫米枪弹。与 1900 年以前问世的老款毛瑟驳壳枪不同，它采用可拆卸式盒形弹匣供弹。虽然用上了一些库存的毛瑟老零件，枪身框架却是近些年生产的。"
 
 #. ~ Item name
 #. ~ Name of a gun
@@ -139088,7 +139082,7 @@ msgstr[0] "BGM-71F 陶式导弹"
 #. ~ Description of "bionic shotgun"
 #: data/json/items/gun/bio.json
 msgid "A bionic shotgun that replaces the bones of the forearm."
-msgstr ""
+msgstr "一把取代了前臂骨骼的生化霰弹枪。"
 
 #. ~ Item name
 #. ~ Name of a gun
@@ -139955,7 +139949,7 @@ msgid ""
 "This shotgun has a short barrel and no stock, and is set up for breaching "
 "doors.  It is small enough to carry as a sidearm, but has fairly unpleasant "
 "recoil and no sights."
-msgstr ""
+msgstr "这把霰弹枪采用短枪管，没装枪托，专为破门而设。它小巧到足以随身携带，充当副武器，只是后坐力震得人很不好受，连瞄具也没有。"
 
 #. ~ Description of gun "Cobray Streetsweeper shotgun"
 #. ~ Description of "Cobray Streetsweeper shotgun"
@@ -140130,7 +140124,7 @@ msgid ""
 "and boxy, inelegant construction of the RMES mark it as a prototype that "
 "never saw mass adoption.  If powered and properly hooked up to a turret "
 "mount, it might nevertheless be capable of doing some real damage."
-msgstr ""
+msgstr "RMES 是一款车载远程武器。外露的线路和方方正正的笨拙外形一眼就能让人看出，这只是个没能普及的原型。不过，要是把它妥善接到炮塔基座上，再通上电，没准还真能打出不小的威力。"
 
 #. ~ Description of gun "XM34 EMP projector"
 #. ~ Description of "XM34 EMP projector"
@@ -140165,7 +140159,7 @@ msgstr[0] "A7 激光步枪"
 #: data/json/items/gun/ups.json
 msgid "RMES laser cannon"
 msgid_plural "RMES laser cannons"
-msgstr[0] ""
+msgstr[0] "RMES 激光炮"
 
 #. ~ Item name
 #. ~ Name of a gun
@@ -142886,7 +142880,7 @@ msgstr "你解开枪管锁扣，将枪管向前转动，并锁定在展开的射
 msgid ""
 "You tug down on the trigger guard while swinging the barrel assembly up and "
 "over onto the receiver, locking it into place by the buttplate."
-msgstr ""
+msgstr "你向下拉动扳机护圈，同时将枪管组件向上翻折到机匣上方，卡在枪托底板旁锁紧。"
 
 #. ~ "msg" action message of item "folding stock (folded)"
 #. ~ "msg" action message of item "modular folding stock (folded)"
@@ -149918,7 +149912,7 @@ msgid ""
 "certainly capable of splitting zombie skulls, but cutting down a tree with "
 "something like this would probably take an obnoxiously long time for anyone "
 "who didn't really know what they were doing."
-msgstr ""
+msgstr "一把小巧的斧头，野外求生、打理庭院时都能派上不少用场。用它劈开丧尸的脑壳当然没问题，可要是没点真本事，想用它砍倒一棵树，恐怕得砍到天荒地老。"
 
 #. ~ Description of "bronze axe"
 #: data/json/items/melee/axes.json
@@ -151704,7 +151698,7 @@ msgstr ""
 msgid ""
 "A long bone which has been broken at one end and sharpened into a cutting "
 "tool.  Its jagged edge is wicked but fragile."
-msgstr ""
+msgstr "一根长骨，一端折断后磨成了刀刃。锯齿状的刃口锋利得吓人，却也很容易崩裂。"
 
 #. ~ Description of "poignard"
 #: data/json/items/melee/short_blades.json
@@ -151816,14 +151810,14 @@ msgstr "一把锋利而厚重的刀子。是把不错的近战武器，也是用
 msgid ""
 "A sharp, knife-like tool used for harvesting honey from beehives.  It's not "
 "really a weapon, but desperate times may call for desperate measures."
-msgstr ""
+msgstr "一把形似小刀的锋利工具，用来从蜂巢中采蜜。虽说算不上武器，可到了走投无路的时候，哪还顾得上挑呢。"
 
 #. ~ Description of "stone knife"
 #: data/json/items/melee/short_blades.json
 msgid ""
 "A sharpened stone set into a hollowed handle to form a primitive cutting "
 "tool."
-msgstr ""
+msgstr "一块磨出锋刃的石头，嵌在挖空的刀柄里，便成了一把原始的切割工具。"
 
 #. ~ Description of "dive knife"
 #: data/json/items/melee/short_blades.json
@@ -157252,7 +157246,7 @@ msgstr "一小段导火索，长度足够让你有时间逃离爆炸。"
 #: data/json/items/resources/misc.json
 msgid ""
 "A piece of thick, semi-rigid rubber, similar to what tires are made from."
-msgstr ""
+msgstr "一块厚实的半硬质橡胶，跟做轮胎用的橡胶差不多。"
 
 #. ~ Description of "triffid stinger"
 #: data/json/items/resources/misc.json
@@ -157386,7 +157380,7 @@ msgstr[0] "燃烧剂"
 #: data/json/items/resources/misc.json
 msgid "rubber chunk"
 msgid_plural "rubber chunks"
-msgstr[0] ""
+msgstr[0] "大块橡胶"
 
 #. ~ Item name
 #: data/json/items/resources/misc.json
@@ -160234,14 +160228,14 @@ msgstr ""
 #. ~ Description of "laptop"
 #: data/json/items/tool/electronics.json
 msgid "A portable computer, currently powered off."
-msgstr ""
+msgstr "一台便携式电脑，目前处于关机状态。"
 
 #. ~ Description of "laptop (on)"
 #: data/json/items/tool/electronics.json
 msgid ""
 "A portable computer.  It is currently powered on, giving off a small amount "
 "of light and consuming precious battery life."
-msgstr ""
+msgstr "一台便携式电脑。目前开着机，屏幕发出微光，一点点消耗着宝贵的电量。"
 
 #. ~ Description of "portable hard drive"
 #: data/json/items/tool/electronics.json
@@ -160387,12 +160381,12 @@ msgstr[0] "异界测量装置"
 #. ~ "menu_text" action message of item "laptop (on)"
 #: data/json/items/tool/electronics.json
 msgid "Power off"
-msgstr ""
+msgstr "关机"
 
 #. ~ "menu_text" action message of item "laptop"
 #: data/json/items/tool/electronics.json
 msgid "Power on"
-msgstr ""
+msgstr "开机"
 
 #. ~ "menu_text" action message of item "smartphone (locked)"
 #: data/json/items/tool/electronics.json
@@ -160586,7 +160580,7 @@ msgstr "你关闭了屏幕。"
 #. ~ "msg" action message of item "laptop"
 #: data/json/items/tool/electronics.json
 msgid "You turn on the laptop."
-msgstr ""
+msgstr "你打开了笔记本电脑的电源。"
 
 #. ~ "msg" action message of item "EMF detector (off)"
 #: data/json/items/tool/electronics.json
@@ -160596,7 +160590,7 @@ msgstr "你打开了EMF探测器。"
 #. ~ "msg" action message of item "laptop (on)"
 #: data/json/items/tool/electronics.json
 msgid "You turn the laptop off."
-msgstr ""
+msgstr "你关掉了笔记本电脑。"
 
 #. ~ "msg" action message of item "noise emitter (off)"
 #: data/json/items/tool/electronics.json
@@ -160691,7 +160685,7 @@ msgstr "笔记本电脑"
 #: data/json/items/tool/electronics.json
 msgid "laptop (on)"
 msgid_plural "laptop (on)s"
-msgstr[0] ""
+msgstr[0] "笔记本电脑（开）"
 
 #. ~ Item name
 #: data/json/items/tool/electronics.json
@@ -167375,7 +167369,7 @@ msgstr[0] "帐篷"
 msgid ""
 "A cheap electronic cigarette designed to be used until it runs out of juice "
 "and then discarded."
-msgstr ""
+msgstr "一支廉价的一次性电子烟，烟液用完就可以扔了。"
 
 #. ~ Description of "crack pipe"
 #: data/json/items/tool/smoking.json
@@ -167405,7 +167399,7 @@ msgid ""
 "cigarette.  It contains an internal heating unit and atomizer that convert "
 "nicotine liquid into a vapor which is then inhaled.  The practice is "
 "supposedly less harmful than smoking but just as addictive, if not moreso."
-msgstr ""
+msgstr "一种用来吸食尼古丁的可充电设备，也叫电子烟。内置的加热元件和雾化器将尼古丁烟液化成烟雾，供人吸入。据说这样比抽烟危害小，但论起让人上瘾的本事，恐怕有过之而无不及。"
 
 #. ~ Item name
 #: data/json/items/tool/smoking.json
@@ -167417,7 +167411,7 @@ msgstr[0] "烟管"
 #: data/json/items/tool/smoking.json
 msgid "disposable vape"
 msgid_plural "disposable vapes"
-msgstr[0] ""
+msgstr[0] "一次性电子烟"
 
 #. ~ Item name
 #: data/json/items/tool/smoking.json
@@ -167435,7 +167429,7 @@ msgstr[0] "烟斗"
 #: data/json/items/tool/smoking.json
 msgid "vape"
 msgid_plural "vapes"
-msgstr[0] ""
+msgstr[0] "电子烟"
 
 #. ~ Description of "stapler"
 #: data/json/items/tool/stationery.json
@@ -168435,7 +168429,7 @@ msgstr "一件带轮子和手柄的硬壳行李箱。其尺寸适合放在飞机
 #. ~ Description of "skateboard"
 #: data/json/items/tool/unfoldable.json
 msgid "Four wheels bolted to a wooden deck."
-msgstr ""
+msgstr "一块木板，底下用螺栓固定着四个轮子。"
 
 #. ~ Description of "inflatable boat"
 #: data/json/items/tool/unfoldable.json
@@ -168525,7 +168519,7 @@ msgstr ""
 msgid ""
 "A saw that is more at home outdoors than inside.  It's used for trimming "
 "trees and roughly shaping wood, but unfit for cutting down a tree."
-msgstr ""
+msgstr "这把锯子在户外比在室内更能派上用场。适合修剪树枝、粗加工木料，却不适合用来伐树。"
 
 #. ~ Description of "luthier toolset"
 #: data/json/items/tool/woodworking.json
@@ -168576,7 +168570,7 @@ msgid ""
 "batteries, using this item will turn it on, turning it into a very powerful "
 "but unwieldy melee weapon.  Unfortunately, battery-powered saws are nowhere "
 "near as good at cutting down trees."
-msgstr ""
+msgstr "一件锯木工具，必要时也能客串武器。装上电池后，使用它就能启动链锯，使它变成一件威力十足却难以驾驭的近战武器。可惜，要论砍树，靠电池驱动的链锯就逊色多了。"
 
 #. ~ value of variable 'sound_message' in effect in EoC "EOC_toolweapon_running__chainsaw" in use action of item "chainsaw (on)"
 #: data/json/items/tool/woodworking.json
@@ -168870,7 +168864,7 @@ msgid ""
 "improvised electrode holder, and a complete disregard for personal safety.  "
 "It isn't as efficient as a proper arc welder and lacks the precise current "
 "control required to work on certain metals."
-msgstr ""
+msgstr "几只小变压器、一些电线、一把自制焊钳，再加上对自身安危的彻底漠视，就凑成了这台简陋的电弧焊机。它的效率比不上正经的电弧焊机，电流也控制得不够精确，焊不了某些金属。"
 
 #. ~ Description of "makeshift hammer"
 #: data/json/items/tool/workshop.json
@@ -172891,11 +172885,7 @@ msgid ""
 "collected in the sales of the plushies were donated to help the conservation "
 "of the species.  Surely now, without many humans, maybe these animals don't "
 "have to worry so much about their habitat being destroyed."
-msgstr ""
-"这款极其可爱的黑狮狨猴毛绒玩具具有柔软的黑色皮毛、亮橙色的手和脚以及富有表现"
-"力、友善的眼睛。  标签上写着它是该物种的大使，销售毛绒玩具所收集的资金将捐献"
-"给该物种的保护。  当然，现在没有很多人类，也许这些动物不必太担心它们的栖息地"
-"被破坏。"
+msgstr "这只黑狮面狨玩偶可爱极了，黑色的绒毛柔软细腻，手脚呈亮橙色，一双眼睛灵动又友善。标签上说，它是黑狮面狨的形象大使，出售玩偶所得的款项都已捐给了黑狮面狨保护项目。如今人类也没剩多少了，也许它们总算不用那么担心栖息地遭到破坏了。"
 
 #. ~ Description of variant "fruit bat plushie" of item "plush toy"
 #: data/json/items/toy.json
@@ -173107,7 +173097,7 @@ msgstr[0] "黑熊玩偶"
 #: data/json/items/toy.json
 msgid "black lion tamarin plushie"
 msgid_plural "black lion tamarin plushies"
-msgstr[0] ""
+msgstr[0] "黑狮面狨玩偶"
 
 #. ~ Variant name of item "plush toy"
 #: data/json/items/toy.json
@@ -176674,7 +176664,7 @@ msgstr "一款适配钢制摩托车轮圈的越野摩托车轮胎。"
 msgid ""
 "Sized for a standard automobile, this wheel is a bit wider than normal to "
 "better grip the road at a minor cost to fuel economy."
-msgstr ""
+msgstr "这种车轮适用于普通汽车，胎面比一般轮胎稍宽，抓地力更好，油耗也会略有增加。"
 
 #. ~ Description of "off-road wide wheel"
 #. ~ Description of vehicle part "off-road wide wheel"
@@ -176683,7 +176673,7 @@ msgid ""
 "Sized for a standard automobile, this wheel's extra width, thich rubber, and "
 "deep grooves give it great traction and resistance to damage from offroading "
 "at significant cost to fuel economy."
-msgstr ""
+msgstr "这种车轮适用于普通汽车。加宽的胎面、厚实的橡胶和深深的胎纹让它在越野时抓地力极佳，也不易受损，代价是油耗大幅增加。"
 
 #. ~ Description of "small wheels"
 #: data/json/items/vehicle/wheel.json
@@ -178114,6 +178104,9 @@ msgid ""
 "Hydrangea arborescens\n"
 "Planted by <full_name>"
 msgstr ""
+"乔木绣球\n"
+"Hydrangea arborescens\n"
+"种植者：<full_name>"
 
 #. ~ Signage placed on map BotanicalGarden_1a, BotanicalGarden_1b
 #: data/json/mapgen/garden_botanical.json
@@ -192058,7 +192051,7 @@ msgid ""
 "huge raptorial claws on its forelegs.  Despite the tendrils of fungus "
 "sprouting from its exoskeleton, it patiently waits for a chance to put them "
 "to use."
-msgstr ""
+msgstr "这头昔日威风凛凛的捕食者如今只剩一副残躯，靠四条腿摇摇晃晃地撑着，前肢上却还长着硕大的捕捉爪。尽管外骨骼上已钻出了缕缕菌丝，它依然耐心地等待着挥爪的时机。"
 
 #. ~ Monster name
 #: data/json/monsters/fungus.json
@@ -192151,7 +192144,7 @@ msgstr[0] "巨型真菌孢子花"
 #: data/json/monsters/fungus.json
 msgid "giant fungal mantis"
 msgid_plural "giant fungal mantises"
-msgstr[0] ""
+msgstr[0] "巨型真菌螳螂"
 
 #. ~ Monster name
 #: data/json/monsters/fungus.json
@@ -193099,7 +193092,7 @@ msgstr "一条怪物般的蠕虫，嘴里满是刀刃般的舌头。它将巨大
 #. ~ Description of monster "oversized moth"
 #: data/json/monsters/insect_spider.json
 msgid "A moth grown to the size of a wild turkey.  It seems peaceful enough."
-msgstr ""
+msgstr "一只长到了野火鸡那么大的飞蛾。看上去倒还挺温顺。"
 
 #. ~ Description of monster "oversized bee"
 #: data/json/monsters/insect_spider.json
@@ -193281,7 +193274,7 @@ msgid ""
 "meters of moth wings, fluttering around like a kite the size of a seaplane.  "
 "Somehow, the most striking thing about this drab creature is its eyes, "
 "glowing an unearthly pale blue beneath its feathery antennae."
-msgstr ""
+msgstr "矮胖的身躯下长着几条几乎退化殆尽的腿，竟能带动翼展达六米的蛾翼，像一只水上飞机那么大的风筝在空中飘飞。说来也怪，这只灰扑扑的巨蛾最引人注目的竟是那双眼睛，在羽毛般的触角下亮着诡异的淡蓝色幽光。"
 
 #. ~ Description of monster "half worm"
 #: data/json/monsters/insect_spider.json
@@ -193728,7 +193721,7 @@ msgid ""
 "This moth retains its drab coloration despite having mutated to incredible "
 "size.  It keeps its little body aloft with powerful wingbeats as it searches "
 "for equally gigantic flowers to feed from."
-msgstr ""
+msgstr "这只飞蛾虽然变异得大到不可思议，体色却依旧灰暗。它用力扇动翅膀，托着相对小巧的身躯在空中飞行，寻找同样巨大的花朵吸食花蜜。"
 
 #. ~ Description of monster "giant lacewing"
 #: data/json/monsters/insect_spider.json
@@ -208318,7 +208311,7 @@ msgstr "对受擒拿的敌人发动快速爪击。"
 #. ~ Description of martial technique "Bear Claw"
 #: data/json/mutations/mutation_techs.json
 msgid "A knockdown attack performed with claws and broad paws"
-msgstr ""
+msgstr "用利爪和宽厚的兽掌将对手击倒"
 
 #. ~ Description of martial technique "Hoof Kick"
 #: data/json/mutations/mutation_techs.json
@@ -209833,7 +209826,7 @@ msgstr ""
 msgid ""
 "Ever since you had that life-threatening reaction to mutagen, you can't bear "
 "the thought of ever using it again!"
-msgstr ""
+msgstr "自从上次用了诱变剂险些丧命，你就再也不敢用了，连想想都受不了！"
 
 #. ~ Description of mutation "Marloss Rejection"
 #: data/json/mutations/mutations.json
@@ -210032,7 +210025,7 @@ msgstr "脑花怒放"
 msgid ""
 "Flowers bloom from your scalp.  Your blossoms have a pleasant aroma, are "
 "visually striking, and are quite sensitive."
-msgstr ""
+msgstr "你的头皮上开出了花朵。这些花芳香宜人，格外惹眼，对触碰也相当敏感。"
 
 #. ~ Mutation name
 #: data/json/mutations/mutations.json
@@ -213018,7 +213011,7 @@ msgstr ""
 msgid ""
 "While not fully immune, your system is rather tolerant to many types of "
 "poison and venom."
-msgstr ""
+msgstr "你对多种毒物和动物毒液都有相当强的耐受力，但还做不到完全免疫。"
 
 #. ~ Mutation name
 #: data/json/mutations/mutations.json
@@ -213551,7 +213544,7 @@ msgid ""
 "You consider yourself something other than human and no longer empathize "
 "with them.  Combat skills are easy to learn, but your critical thinking, so "
 "characteristic to these creatures, suffers."
-msgstr ""
+msgstr "你已不再把自己当作人类，也不再对他们感同身受。你学起战斗技能来轻而易举，但人类特有的批判性思维能力却有所衰退。"
 
 #. ~ Description of mutation "Extreme Metabolism"
 #: data/json/mutations/mutations.json
@@ -214646,7 +214639,7 @@ msgstr ""
 msgid ""
 "You suffer from a terrible affliction.  Even with treatment, your wounds do "
 "not naturally heal and your bones cannot mend themselves."
-msgstr ""
+msgstr "你患上了一种可怕的病。即使接受治疗，你的伤口也无法自行愈合，断骨也无法自行长好。"
 
 #. ~ Description of mutation "Jittery"
 #: data/json/mutations/mutations.json
@@ -215032,7 +215025,7 @@ msgstr ""
 msgid ""
 "You've developed some sort of bristly hair growing out of parts of your "
 "chitin.  It's unsightly, but provides a bit of warmth."
-msgstr ""
+msgstr "你身上有些地方的甲壳长出了硬毛。看着不太雅观，倒也能保点暖。"
 
 #. ~ Description of mutation "Vine Limbs"
 #: data/json/mutations/mutations.json
@@ -215508,21 +215501,21 @@ msgid ""
 "Your body produces low-level pheromones that amphibians use to recognize "
 "their own kind.  It's no guarantee, but they may be less inclined to attack "
 "you."
-msgstr ""
+msgstr "你的身体会分泌少量两栖动物用来辨认同类的信息素。它们或许就不太会主动攻击你了，但也说不准。"
 
 #. ~ Description of mutation "Insect Pheromones"
 #: data/json/mutations/mutations.json
 msgid ""
 "Your body produces low-level pheromones that insects use to recognize their "
 "own kind.  It's no guarantee, but they may be less inclined to attack you."
-msgstr ""
+msgstr "你的身体会分泌少量昆虫用来辨认同类的信息素。它们或许就不太会主动攻击你了，但也说不准。"
 
 #. ~ Description of mutation "Mammal Pheromones"
 #: data/json/mutations/mutations.json
 msgid ""
 "Your body produces low-level pheromones that mammals use to recognize their "
 "own kind.  It's no guarantee, but they may be less inclined to flee from you."
-msgstr ""
+msgstr "你的身体会分泌少量哺乳动物用来辨认同类的信息素。它们见了你也许就不会那么急着逃跑了，但也说不准。"
 
 #. ~ Description of mutation "Extreme Hyperalgesia"
 #: data/json/mutations/mutations.json
@@ -215624,7 +215617,7 @@ msgid ""
 "Your brain has a lot more in common with a predatory animal than a human, "
 "making it easier to control misplaced reactions to the death of your prey.  "
 "Combat skills, necessary for the hunt, are easier to learn."
-msgstr ""
+msgstr "你的思维方式已经更像捕食性动物，跟人类相去甚远。看着猎物死去时，你更容易压下那些不合时宜的情绪。狩猎必备的战斗技能也更容易学会了。"
 
 #. ~ Description of mutation "Cephalopod Vision"
 #: data/json/mutations/mutations.json
@@ -215679,7 +215672,7 @@ msgstr "你的心血管系统已经适应这副强健体魄，谁还需要人类
 msgid ""
 "Your chitin is partly covered in a layer of downy fuzz.  It provides a bit "
 "of warmth and may appear less frightening to humans than it did before."
-msgstr ""
+msgstr "你的部分甲壳上覆着一层柔软的绒毛，能稍稍保暖，或许还能让你在人类眼里显得没那么可怕。"
 
 #. ~ Description of mutation "Bloodfeeder"
 #: data/json/mutations/mutations.json
@@ -216338,7 +216331,7 @@ msgid ""
 "Your mind and brain have adapted to your new place in the world: as one on "
 "top of the food chain.  You can effortlessly master combat skills, but your "
 "critical thinking has atrophied further."
-msgstr ""
+msgstr "你的身心都已适应了自己在这个世界上的新地位。如今你高踞食物链顶端，掌握战斗技能毫不费力，批判性思维能力却进一步退化了。"
 
 #. ~ Description of mutation "Mood Swings"
 #: data/json/mutations/mutations.json
@@ -216953,19 +216946,19 @@ msgstr "你的翅膀静止不动。"
 #. ~ Description of mutation "Slow Healer"
 #: data/json/mutations/mutations.json
 msgid "Your wounds and broken bones heal a little slower than most."
-msgstr ""
+msgstr "你的伤口和断骨愈合得比常人稍慢。"
 
 #. ~ Description of mutation "Terrible Healer"
 #: data/json/mutations/mutations.json
 msgid "Your wounds and broken bones heal extremely slowly."
-msgstr ""
+msgstr "你的伤口和断骨愈合得极其缓慢。"
 
 #. ~ Description of mutation "Very Slow Healer"
 #: data/json/mutations/mutations.json
 msgid ""
 "Your wounds and broken bones take almost twice as long to heal as they ought "
 "to."
-msgstr ""
+msgstr "你的伤口和断骨要花将近常人两倍的时间才能愈合。"
 
 #. ~ Description of mutation "Fast Healer"
 #: data/json/mutations/mutations.json
@@ -229978,7 +229971,7 @@ msgstr ""
 #. ~ Response to NPC dialogue
 #: data/json/npcs/Backgrounds/scavenger_merc_1.json
 msgid "Is this enough whiskey for you?"
-msgstr ""
+msgstr "这些威士忌够你喝了吗？"
 
 #. ~ NPC dialogue line
 #: data/json/npcs/Backgrounds/scavenger_merc_1.json
@@ -230130,7 +230123,7 @@ msgstr ""
 #: data/json/npcs/Backgrounds/scavenger_merc_1.json
 msgid ""
 "Yeah, yeah.  That'll do.  Hold onto it for me and we'll have a drink later."
-msgstr ""
+msgstr "够了，够了。你先帮我拿着，回头咱俩喝一杯。"
 
 #. ~ Response to NPC dialogue
 #: data/json/npcs/Backgrounds/scavenger_merc_1.json
@@ -249028,7 +249021,7 @@ msgstr ""
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "Be careful, whatever you do.  There were a lot of zombies with it."
-msgstr ""
+msgstr "不管你打算怎么干，都得小心点。它身边跟着一大群丧尸。"
 
 #. ~ Dialogue line in mission "Find Deputy Badge"
 #: data/json/npcs/missiondef.json
@@ -249045,7 +249038,7 @@ msgstr "闯入军械库取回家庭照"
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "Bullshit."
-msgstr ""
+msgstr "放屁。"
 
 #. ~ Dialogue line in mission "Retrieve Black Box Transcript"
 #: data/json/npcs/missiondef.json
@@ -249065,7 +249058,7 @@ msgstr "靠，我们差一点就成了。"
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "Did you do it?"
-msgstr ""
+msgstr "干掉它了吗？"
 
 #. ~ Dialogue line in mission "Gather cattail stalks to create cattail jelly"
 #: data/json/npcs/missiondef.json
@@ -249362,9 +249355,7 @@ msgid ""
 "Hey, I know I wouldn't volunteer for it either… but then I remember that "
 "most of us survivors won't make it unless someone decides to take the "
 "initiative."
-msgstr ""
-"嗨，我知道我也不想自愿做这事儿……但我随即想到我们绝大多数人都不可能活下来，除"
-"非我们中有人能站出来。"
+msgstr "唉，换了我，我也不愿意主动揽下这活儿……可转念一想，要是没人肯站出来，咱们这些幸存者大半都活不下去。"
 
 #. ~ Dialogue line in mission "Follow Sarcophagus Team"
 #: data/json/npcs/missiondef.json
@@ -249584,7 +249575,7 @@ msgstr "我需要你从军械库的保险箱中取回我的全家福照片。"
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "I saw something.  I think it's following me."
-msgstr ""
+msgstr "我看见了个东西。我觉得它一直在跟着我。"
 
 #. ~ Dialogue line in mission "Find Relic"
 #: data/json/npcs/missiondef.json
@@ -250158,7 +250149,7 @@ msgstr "这种事都会发生的。"
 #. ~ Name of the monster "mon_zombie_master" placed on map update on start of mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "Smiler"
-msgstr ""
+msgstr "笑面鬼"
 
 #. ~ Dialogue line in mission "Retrieve Software"
 #: data/json/npcs/missiondef.json
@@ -250336,7 +250327,7 @@ msgstr "谢谢，请确保你已经准备好对付那个不知道是什么东西
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "That's a load off my mind."
-msgstr ""
+msgstr "这下我总算能松口气了。"
 
 #. ~ Dialogue line in mission "Gather cattail stalks to create cattail jelly"
 #: data/json/npcs/missiondef.json data/mods/innawood/npcs/missiondef.json
@@ -250403,7 +250394,7 @@ msgid ""
 "It looked right at me and pointed, and all the others turned to look, too.  "
 "I don't know how, but it's like it's leading them.  Somebody's got to kill "
 "it, but I'm not going back out there.  Not while it's still looking for me."
-msgstr ""
+msgstr "那儿有一大群丧尸。我知道，这没什么稀奇的，可里头有一只跟别的不一样。它站得笔直，走起路来跟活人一样，嘴咧得老大，笑得特别瘆人。我离得挺远，可它还是朝我看了过来。它直勾勾地盯着我，伸手一指，其他丧尸就全都转头朝我看了过来。我不知道它是怎么办到的，可那群丧尸好像都听它指挥。总得有人去干掉它，可我说什么也不回那儿了。只要它还在找我，我就不回去。"
 
 #. ~ Dialogue line in mission "Retrieve Software"
 #: data/json/npcs/missiondef.json
@@ -250461,7 +250452,7 @@ msgstr "去那些大企业的办公楼看看，里面肯定会有会计部。"
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "Ugh, forget I said anything."
-msgstr ""
+msgstr "唉，就当我什么都没说吧。"
 
 #. ~ Dialogue line in mission "Let Somebody Join"
 #: data/json/npcs/missiondef.json
@@ -250740,7 +250731,7 @@ msgstr "什么？！你骗我，我就知道！啊，算了！"
 msgid ""
 "Whatever you do, try to take it out first.  Maybe use a rifle, or sneak up "
 "on it if it gets separated from the others."
-msgstr ""
+msgstr "不管你打算怎么干，尽量先干掉它。可以试试用步枪，或者等它落了单，再悄悄摸过去。"
 
 #. ~ Dialogue line in mission "Retrieve Black Box Transcript"
 #: data/json/npcs/missiondef.json
@@ -250782,7 +250773,7 @@ msgstr "是，我承认，可能性微乎其微。"
 #. ~ Dialogue line in mission "Kill Horde Master"
 #: data/json/npcs/missiondef.json
 msgid "Yeah, I guess that's the smart thing to do."
-msgstr ""
+msgstr "也是，还是别去冒这个险的好。"
 
 #. ~ Dialogue line in mission "Prove You're A Survivor"
 #: data/json/npcs/missiondef.json
@@ -250843,7 +250834,7 @@ msgstr "你也许会从中获得可观的利润哦。"
 #. ~ Dialogue line in mission "Recruit Tracker"
 #: data/json/npcs/missiondef.json
 msgid "You seem to know this new world better than most…"
-msgstr "你似乎比其他人要更了解这个新世界……"
+msgstr "看样子，你比大多数人都了解这个新世界……"
 
 #. ~ Dialogue line in mission "Follow Sarcophagus Team"
 #: data/json/npcs/missiondef.json
@@ -251085,7 +251076,7 @@ msgstr ""
 #. ~ Dialogue line in mission "Getting Gravel"
 #: data/json/npcs/necc/godco_missions.json
 msgid "Bless you.  I'll start on the garden right away."
-msgstr ""
+msgstr "愿上帝保佑你。我这就动手建药圃。"
 
 #. ~ Dialogue line in mission "Natural Chemistry"
 #: data/json/npcs/necc/godco_missions.json
@@ -251217,7 +251208,7 @@ msgid ""
 "get all of my ingredients sustainably.  I'm going to build some planters on "
 "the rooftop, but I lack the material to do so in full.  I'd compensate you "
 "fairly for bringing me a few loads of gravel."
-msgstr ""
+msgstr "最近来找我买草药的人多了，光靠采集，我很难一直凑齐所需的药材。我打算在屋顶搭几个种植箱，可手头的材料还不够。你要是能帮我运几车石子来，我一定不会亏待你。"
 
 #. ~ Dialogue line in mission "Fungus Among Us"
 #: data/json/npcs/necc/godco_missions.json
@@ -251252,7 +251243,7 @@ msgstr "弄到变异莓了吗？"
 #. ~ Dialogue line in mission "Getting Gravel"
 #: data/json/npcs/necc/godco_missions.json
 msgid "Do you have the gravel?"
-msgstr ""
+msgstr "石子带来了吗？"
 
 #. ~ Dialogue line in mission "Store Up Your Grain"
 #: data/json/npcs/necc/godco_missions.json
@@ -251475,7 +251466,7 @@ msgstr "为达里尔·约翰逊找到 150 根钉子。"
 #. ~ Dialogue line in mission "Getting Gravel"
 #: data/json/npcs/necc/godco_missions.json
 msgid "Get 2,500 units of gravel."
-msgstr ""
+msgstr "找来 2500 颗石子。"
 
 #. ~ Dialogue line in mission "Finding Files"
 #: data/json/npcs/necc/godco_missions.json
@@ -251495,7 +251486,7 @@ msgstr "寻找25张寻人启事。"
 #. ~ Description of mission "Getting Gravel"
 #: data/json/npcs/necc/godco_missions.json
 msgid "Get 2500 units of gravel for Kostas."
-msgstr ""
+msgstr "为科斯塔斯找来 2500 颗石子。"
 
 #. ~ Description of mission "Writers' Will II"
 #: data/json/npcs/necc/godco_missions.json
@@ -251640,7 +251631,7 @@ msgstr "寻找两枚结婚戒指。"
 #. ~ Mission name
 #: data/json/npcs/necc/godco_missions.json
 msgid "Getting Gravel"
-msgstr ""
+msgstr "收集石子"
 
 #. ~ Dialogue line in mission "Pickled Meals"
 #: data/json/npcs/necc/godco_missions.json
@@ -252021,14 +252012,14 @@ msgstr "我想多种点本地种群也行。"
 #. ~ Dialogue line in mission "Getting Gravel"
 #: data/json/npcs/necc/godco_missions.json
 msgid "I understand that it seems formidable, but the pay is good."
-msgstr ""
+msgstr "我知道这活儿听起来挺难办的，不过报酬可不低。"
 
 #. ~ Dialogue line in mission "Out Of This World Cures"
 #: data/json/npcs/necc/godco_missions.json
 msgid ""
 "I understand that it seems formidable, but there is a good deal of money for "
 "you."
-msgstr "我知道这任务看起来十分艰巨，但你能够赚到很多钱。"
+msgstr "我知道这活儿听起来挺难办的，不过你能赚上一大笔。"
 
 #. ~ Dialogue line in mission "Missing Persons"
 #: data/json/npcs/necc/godco_missions.json
@@ -252333,7 +252324,7 @@ msgstr ""
 msgid ""
 "If you can find a gravel pit you could dig them up there, or perhaps a home "
 "improvement or hardware."
-msgstr ""
+msgstr "要是能找到砂石场，你可以去那儿挖。建材店或五金店里说不定也有。"
 
 #. ~ Dialogue line in mission "Store Up Your Grain"
 #: data/json/npcs/necc/godco_missions.json
@@ -288500,7 +288491,7 @@ msgstr "砂囊"
 #. ~ Mutation name
 #: data/json/obsoletion_and_migration/obsoletion.json
 msgid "Greedy"
-msgstr ""
+msgstr "贪婪"
 
 #. ~ Mutation name
 #: data/json/obsoletion_and_migration/obsoletion.json
@@ -288616,7 +288607,7 @@ msgstr "已废弃的近战武术变异。"
 #. ~ Description of mutation "Scrooge"
 #: data/json/obsoletion_and_migration/obsoletion.json
 msgid "Obsoleted NPC personality trait."
-msgstr ""
+msgstr "已废弃的 NPC 性格特质。"
 
 #. ~ Description of mutation "Orange Belt"
 #: data/json/obsoletion_and_migration/obsoletion.json
@@ -289002,7 +288993,7 @@ msgstr "徒步旅行者"
 #. ~ Description of proficiency "Furriery"
 #: data/json/obsoletion_and_migration/obsoletion.json
 msgid "Working with fur is a skill all its own."
-msgstr ""
+msgstr "毛皮加工本身就是一门手艺。"
 
 #. ~ "msg" action message of item "crystallizing sugar (obsolete)"
 #: data/json/obsoletion_and_migration/obsoletion.json
@@ -291383,7 +291374,7 @@ msgstr "牧场"
 #. ~ Overmap terrain name
 #: data/json/overmap/overmap_terrain/overmap_terrain_agricultural.json
 msgid "pear orchard"
-msgstr ""
+msgstr "梨园"
 
 #. ~ Overmap terrain name
 #: data/json/overmap/overmap_terrain/overmap_terrain_agricultural.json
@@ -295916,13 +295907,13 @@ msgstr "弩箭猎手"
 #: data/json/professions.json
 msgctxt "profession_female"
 msgid "Cyclist"
-msgstr ""
+msgstr "自行车手"
 
 #. ~ Profession name for male
 #: data/json/professions.json
 msgctxt "profession_male"
 msgid "Cyclist"
-msgstr ""
+msgstr "自行车手"
 
 #. ~ Profession name for female
 #: data/json/professions.json
@@ -298589,7 +298580,7 @@ msgid ""
 "You spend dull nights guarding your workplace from hooligans and petty "
 "thieves.  You're equipped for trouble, but this might be more than you can "
 "handle."
-msgstr ""
+msgstr "你在单位值夜班，夜夜都得提防地痞和小偷，日子过得枯燥乏味。你这身装备足以应付平时的麻烦，可这回恐怕连你也招架不住了。"
 
 #. ~ Description of profession "Security Guard" for male
 #: data/json/professions.json
@@ -298598,7 +298589,7 @@ msgid ""
 "You spend dull nights guarding your workplace from hooligans and petty "
 "thieves.  You're equipped for trouble, but this might be more than you can "
 "handle."
-msgstr ""
+msgstr "你在单位值夜班，夜夜都得提防地痞和小偷，日子过得枯燥乏味。你这身装备足以应付平时的麻烦，可这回恐怕连你也招架不住了。"
 
 #. ~ Description of profession "Guru" for female
 #: data/json/professions.json
@@ -299069,7 +299060,7 @@ msgid ""
 "You were delivering the last pizza of the night when you were swarmed by the "
 "undead.  Fleeing for safety, you find yourself with only your wits and some "
 "leftover pizza.  And they didn't even leave a tip!"
-msgstr ""
+msgstr "你正在送当晚最后一份披萨，突然被一群丧尸团团围住。好不容易逃到安全的地方，你才发现，能靠的就只剩自己的脑子和几块吃剩的披萨了。那帮家伙居然连小费都没给！"
 
 #. ~ Description of profession "Pizza Delivery Boy" for male
 #: data/json/professions.json
@@ -299078,7 +299069,7 @@ msgid ""
 "You were delivering the last pizza of the night when you were swarmed by the "
 "undead.  Fleeing for safety, you find yourself with only your wits and some "
 "leftover pizza.  And they didn't even leave a tip!"
-msgstr ""
+msgstr "你正在送当晚最后一份披萨，突然被一群丧尸团团围住。好不容易逃到安全的地方，你才发现，能靠的就只剩自己的脑子和几块吃剩的披萨了。那帮家伙居然连小费都没给！"
 
 #. ~ Description of profession "Hazmat Unit" for female
 #: data/json/professions.json
@@ -309511,13 +309502,13 @@ msgstr ""
 msgid ""
 "A collection of photographs documenting the extensive spread of a dense, "
 "grayish mold throughout somebody's home."
-msgstr ""
+msgstr "一组照片记录了厚厚的灰色霉菌如何在一户人家里四处蔓延，几乎长满了整间屋子。"
 
 #. ~ Snippet in category "local_files_simple"
 #. ~ mostly work of random people: chat logs, SMSes, popular photos and videos that people share, or something they can film by themselves. 
 #: data/json/snippets/e_logs.json
 msgid "A photograph of a man proudly holding up a fish he has just caught."
-msgstr ""
+msgstr "照片里，一个男人正得意地举着一条刚钓上来的鱼。"
 
 #. ~ Snippet in category "local_files_simple"
 #. ~ mostly work of random people: chat logs, SMSes, popular photos and videos that people share, or something they can film by themselves. 
@@ -309533,6 +309524,12 @@ msgid ""
 "It looks kind of like an artichoke but it smells really sweet, it's almost "
 "nauseating."
 msgstr ""
+"一张帖子截图，来自一个界面很有年代感的植物论坛。\n"
+"\n"
+"主题：求助，谁认识这些杂草？\n"
+"作者：WildVariety\n"
+"\n"
+"“今年我种的东西一样都没发芽，倒是门前长了个带刺的大家伙。这才几月份啊，就长这么大了，真离谱。它看着有点像洋蓟，可闻起来特别甜，甜得都快让人犯恶心了。”"
 
 #. ~ Snippet in category "local_files_simple"
 #. ~ mostly work of random people: chat logs, SMSes, popular photos and videos that people share, or something they can film by themselves. 
@@ -309560,7 +309557,7 @@ msgid ""
 "all of them blurry and only lit by the phone's camera flash, of a street in "
 "the dark.  The final 2 photographs have the vague outline of several zombies "
 "in the background, the camera flash reflecting in their eyes."
-msgstr ""
+msgstr "短短两分钟内连拍的三十九张照片，拍的都是一条漆黑的街道。唯一的光源是手机的闪光灯，每张照片都模糊不清。最后两张的背景里隐约能看见几只丧尸的轮廓，它们的眼睛反射着闪光灯的光。"
 
 #. ~ Snippet in category "local_files_simple"
 #. ~ mostly work of random people: chat logs, SMSes, popular photos and videos that people share, or something they can film by themselves. 
@@ -309583,7 +309580,7 @@ msgstr ""
 msgid ""
 "An image from a movie featuring a funky long-haired man that says, \"The "
 "last 24 hours have been really exciting\"."
-msgstr ""
+msgstr "一张电影截图，画面里一个打扮新潮的长发男人正说着：“过去这 24 小时可真够刺激的。”"
 
 #. ~ Snippet in category "local_files_simple"
 #. ~ mostly work of random people: chat logs, SMSes, popular photos and videos that people share, or something they can film by themselves. 
@@ -309643,6 +309640,9 @@ msgid ""
 "range of targets.  A slo-mo camera catches the shots ripping through a block "
 "of ballistic gel like air."
 msgstr ""
+"Downloads/8x40_shooting.mp4。\n"
+"\n"
+"一名中年男子站在田野里，展示了几发看起来价格不菲的无壳弹，又拿出一把看起来更贵的手枪，装上这些子弹，朝各种靶子开火。慢镜头拍下了子弹射穿一整块弹道凝胶的瞬间，轻松得仿佛穿过的是空气。"
 
 #. ~ Snippet in category "local_files_simple"
 #. ~ mostly work of random people: chat logs, SMSes, popular photos and videos that people share, or something they can film by themselves. 
@@ -314711,7 +314711,7 @@ msgid ""
 "This is an advertisement for a local electronics store, dated a few weeks "
 "before the evacuation order.  \"Sale on power banks and refurbished laptops "
 "at DigiMart, three days only!\""
-msgstr ""
+msgstr "这是当地一家电子产品商店的广告，印在上面的日期比疏散令发布的日子早了几周。“DigiMart 移动电源、翻新笔记本电脑特价促销，仅限三天！”"
 
 #. ~ Snippet in category "flier"
 #: data/json/snippets/fliers.json
@@ -337092,14 +337092,14 @@ msgid ""
 "A sac inside the creature turns out to be a chamber for digestion.  Sweet-"
 "smelling enzymes mingle with the odor of death, and bits of burnt hair from "
 "some unfortunate victim still cling to the inner walls."
-msgstr ""
+msgstr "这生物体内的一个囊袋原来是用来消化食物的。消化酶的甜香混杂着腐臭味，囊壁上还粘着几缕焦毛，不知道是哪个倒霉鬼留下的。"
 
 #. ~ Snippet in category "<triffid_harvest>"
 #: data/json/snippets/triffid_anatomy.json
 msgid ""
 "An intense vegetal smell arises from the dead plant as you cut through it.  "
 "It's not entirely unpleasant."
-msgstr ""
+msgstr "你切开这株死去的植物，一股浓烈的草木气息扑面而来。这味道倒也不算难闻。"
 
 #. ~ Snippet in category "<triffid_harvest_deeper>"
 #: data/json/snippets/triffid_anatomy.json
@@ -337107,14 +337107,14 @@ msgid ""
 "The creature's vascular system is highly advanced, the xylem forming a "
 "complex network of bulbs and vessels that do much more than just handle "
 "circulation.  In life, it used this to move by hydraulic locomotion."
-msgstr ""
+msgstr "这生物的维管系统极其发达，木质部里球状的膨大结构和导管交织成复杂的网络，作用远不止输送汁液。它生前正是靠这套系统产生的液压来移动的。"
 
 #. ~ Snippet in category "<triffid_harvest>"
 #: data/json/snippets/triffid_anatomy.json
 msgid ""
 "The monster lacks muscles or anything else that would obviously allow it to "
 "move around."
-msgstr ""
+msgstr "这怪物没有肌肉，也看不出还有什么别的结构能让它活动自如。"
 
 #. ~ Snippet in category "<triffid_harvest_deeper>"
 #: data/json/snippets/triffid_anatomy.json
@@ -337122,7 +337122,7 @@ msgid ""
 "The monster's roots are well developed, branching out into a multitude of "
 "tendrils that suggest it still takes nutrients from the soil despite its "
 "carnivorous diet."
-msgstr ""
+msgstr "这怪物根系发达，分出无数细长的卷须。看来它虽然吃肉，却仍会从土壤里吸收养分。"
 
 #. ~ Snippet in category "<triffid_harvest>"
 #: data/json/snippets/triffid_anatomy.json
@@ -337335,6 +337335,11 @@ msgid ""
 "<color_light_cyan>clean water</color>), and then move to the corridor to the "
 "north."
 msgstr ""
+"你可以用随身携带的任何容器从这样的水源取水。按 <keybind:examine_and_pickup> 查看饮水机，再按 <color_yellow>'c'</color> 选择装入容器，然后选择<color_light_cyan>塑料瓶</color>来装水。\n"
+"\n"
+"用“查看”指令（<keybind:examine_and_pickup>）可以与多种地形和家具交互，甚至还能捡起物品。\n"
+"\n"
+"要继续教程，请先把塑料瓶装满水，喝上一点（按 <keybind:eat>，选择<color_light_cyan>净水</color>），然后前往北边的走廊。"
 
 #. ~ Snippet in category "tutorial_messages"
 #: data/json/snippets/tutorial.json
@@ -343845,7 +343850,7 @@ msgstr[0] "承受伤害"
 #: data/json/statistics.json
 msgid "dead"
 msgid_plural "dead"
-msgstr[0] ""
+msgstr[0] "死亡"
 
 #. ~ Description of event statistic "num_avatar_consumes_allergen_eggs"
 #: data/json/statistics.json
@@ -350096,9 +350101,9 @@ msgstr "空行"
 
 #. ~ Text in UI widget "spacebar_legend_bar_2"
 #: data/json/ui/spacebar/spacebar_body_and_health_block.json
-#, c-format
+#, no-c-format
 msgid " = splinted, % broken, B bite, I infected  "
-msgstr " = 夹板固定，% 骨折，B 咬伤，I 感染"
+msgstr " = 夹板固定，% 骨折，B 咬伤，I 感染  "
 
 #. ~ Text in UI widget "spacebar_legend_bar_1"
 #: data/json/ui/spacebar/spacebar_body_and_health_block.json
@@ -352468,7 +352473,7 @@ msgstr "一块半高木制隔板。能够阻挡丧尸但是无法阻挡其他人
 msgid ""
 "A heavy block of metal about a meter tall.  These are commonly used in "
 "forklifts to balance them when lifting heavy things."
-msgstr ""
+msgstr "一块约一米高的沉重金属块，常用作叉车的配重，帮助叉车在举起重物时保持平衡。"
 
 #. ~ Description of vehicle part "stow board"
 #: data/json/vehicleparts/boards.json
@@ -353042,7 +353047,7 @@ msgstr "一扇车门。即使关上门你也可以透过其上的窗来观察。
 #. ~ Description of vehicle part "windowless wooden door"
 #: data/json/vehicleparts/doors.json
 msgid "A door.  Solid construction means you can't see through it when closed."
-msgstr "一扇车门。它是实心的，所以关上门时你不能透过它来观察。"
+msgstr "一扇实心车门，关上后就看不到门另一边了。"
 
 #. ~ Description of vehicle part "hatchback trunk"
 #: data/json/vehicleparts/doors.json
@@ -353061,7 +353066,7 @@ msgstr "一扇低矮的车门。无论开关，你总能从这里看见外面。
 #. ~ Description of vehicle part "heavy-duty trunk door"
 #: data/json/vehicleparts/doors.json
 msgid "A solidly-built door for closing off a low cargo space."
-msgstr ""
+msgstr "一扇结实的门，用来封闭低矮的货舱。"
 
 #. ~ Description of vehicle part "hatch"
 #: data/json/vehicleparts/doors.json
@@ -353081,7 +353086,7 @@ msgstr "一扇坚固的车门。即使关上门你也可以透过其上的窗来
 msgid ""
 "A strong door.  Solid construction means you can't see through it when "
 "closed."
-msgstr "一扇坚固的车门。它是实心的，所以关上门时你不能透过它来观察。"
+msgstr "一扇坚固的实心门，关上后就看不到门另一边了。"
 
 #. ~ Description of vehicle part "heavy-duty hatch"
 #: data/json/vehicleparts/doors.json
@@ -353093,7 +353098,7 @@ msgstr "一扇非常坚固的车门。即使关上门你也可以透过其上的
 msgid ""
 "A very strong door.  Solid construction means you can't see through it when "
 "closed."
-msgstr "一扇非常坚固的车门。它是实心的，所以关上门时你不能透过它来观察。"
+msgstr "一扇格外坚固的实心舱门，关上后就看不到门另一边了。"
 
 #. ~ Description of vehicle part "internal door"
 #: data/json/vehicleparts/doors.json
@@ -353262,12 +353267,12 @@ msgstr "重型行李箱门"
 #. ~ Vehicle part name
 #: data/json/vehicleparts/doors.json
 msgid "heavy-duty windowless door"
-msgstr ""
+msgstr "车门（重型无窗）"
 
 #. ~ Vehicle part name
 #: data/json/vehicleparts/doors.json
 msgid "heavy-duty windowless hatch"
-msgstr ""
+msgstr "舱门（重型无窗）"
 
 #. ~ Vehicle part name
 #: data/json/vehicleparts/doors.json
@@ -353292,17 +353297,17 @@ msgstr "后备箱门"
 #. ~ Vehicle part name
 #: data/json/vehicleparts/doors.json
 msgid "windowless door"
-msgstr ""
+msgstr "车门（无窗）"
 
 #. ~ Vehicle part name
 #: data/json/vehicleparts/doors.json
 msgid "windowless hatch"
-msgstr ""
+msgstr "舱门（无窗）"
 
 #. ~ Vehicle part name
 #: data/json/vehicleparts/doors.json
 msgid "windowless wooden door"
-msgstr ""
+msgstr "车门（木制无窗）"
 
 #. ~ Description of vehicle part "motorcycle kickstand"
 #: data/json/vehicleparts/engineering.json
@@ -353505,7 +353510,7 @@ msgstr ""
 msgid ""
 "The sort of large plastic trash bin that people used to wheel out to the "
 "curb on garbage day."
-msgstr ""
+msgstr "一个带轮子的大塑料垃圾桶。以前每逢收垃圾的日子，人们就会把这种桶推到路边。"
 
 #. ~ Vehicle part name
 #: data/json/vehicleparts/frames.json
@@ -355373,7 +355378,7 @@ msgstr "关闭时会阻挡视线。加装车门驱动电机后，可以用载具
 msgid ""
 "Controlling this vehicle effectively requires good balance, athletics skill, "
 "and dexterity."
-msgstr ""
+msgstr "要操控好这辆车，你得有良好的平衡感，运动技能和敏捷也得够高。"
 
 #. ~ Please leave anything in <angle brackets> unchanged.
 #. ~ Description of JSON flag "FLOATS"
@@ -355751,7 +355756,7 @@ msgstr "一只细窄的自行车车轮。"
 msgid ""
 "A wheel sized for a standard automobile, consisting of a rubber tire fitted "
 "over a steel rim."
-msgstr ""
+msgstr "这种车轮适用于普通汽车，由钢制轮辋和套在上面的橡胶轮胎组成。"
 
 #. ~ Description of vehicle part "racing slick"
 #: data/json/vehicleparts/wheel.json
@@ -355760,7 +355765,7 @@ msgid ""
 "over a steel rim.  Its tread is much smoother than a standard tire, "
 "resulting in increased performance on smooth surfaces and significantly "
 "worse offroad capability."
-msgstr ""
+msgstr "这种车轮适用于普通汽车，由钢制轮辋和套在上面的橡胶轮胎组成。它的胎面比普通轮胎光滑得多，在平整路面上表现更好，但越野性能大打折扣。"
 
 #. ~ Description of vehicle part "wooden cart wheel"
 #: data/json/vehicleparts/wheel.json
@@ -368055,7 +368060,7 @@ msgstr ""
 
 #. ~ Description of mission "Upgrade: Stability 3"
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Completing this mission will unlock a permanent upgrade for all future "
 "expeditions.\n"
@@ -368068,12 +368073,11 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 37.5% longer "
 "before warpsickness takes over."
 msgstr ""
-"完成此任务将解锁一项永久升级，适用于未来所有探险。\n"
+"完成这项任务可解锁一项永久升级，此后的每次探险都能受益。\n"
 "\n"
-"用实验性材料和各种杂项零件制作翘曲流装甲板。空岛之心已将配方植入你的脑海。\n"
+"用实验材料和各类零件制作翘曲流装甲板。空岛之心已将配方印在你的脑海里。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 11 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 37.5%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 11 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 37.5%。"
 
 #. ~ Description of mission "Upgrade: Landing 1"
 #: data/mods/Sky_Island/upgrade_missions.json
@@ -368152,7 +368156,7 @@ msgstr ""
 
 #. ~ Description of mission "Upgrade: Stability 2"
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Completing this mission will unlock a permanent upgrade for all future "
 "expeditions.\n"
@@ -368164,13 +368168,11 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 25% longer before "
 "warpsickness takes over."
 msgstr ""
-"完成此任务将解锁一项永久升级，适用于未来所有探险。\n"
+"完成这项任务可解锁一项永久升级，此后的每次探险都能受益。\n"
 "\n"
-"用实验性材料和各种杂项零件制作一面超现实之盾。空岛之心已将配方植入你的脑"
-"海。\n"
+"用实验材料和各类零件制作一面超现实盾牌。空岛之心已将配方印在你的脑海里。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 10 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 25%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 10 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 25%。"
 
 #. ~ Description of mission "Upgrade: Scouting 4"
 #: data/mods/Sky_Island/upgrade_missions.json
@@ -368271,7 +368273,7 @@ msgstr ""
 
 #. ~ Description of mission "Upgrade: Stability 1"
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Completing this mission will unlock a permanent upgrade for all future "
 "expeditions.\n"
@@ -368284,12 +368286,11 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 12.5% longer "
 "before warpsickness takes over."
 msgstr ""
-"完成此任务将解锁一项永久升级，适用于未来所有探险。\n"
+"完成这项任务可解锁一项永久升级，此后的每次探险都能受益。\n"
 "\n"
-"用实验性材料和各种杂项零件制作一瓶翘曲酊剂。空岛之心已将配方植入你的脑海。\n"
+"用实验材料和各类零件制作一瓶翘曲酊剂。空岛之心已将配方印在你的脑海里。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 9 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 12.5%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 9 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 12.5%。"
 
 #. ~ Description of mission "Unlock: Two Exits per Expedition"
 #: data/mods/Sky_Island/upgrade_missions.json
@@ -368390,7 +368391,7 @@ msgstr ""
 
 #. ~ Description of mission "Upgrade: Stability 4"
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Completing this mission will unlock a permanent upgrade for all future "
 "expeditions.\n"
@@ -368403,12 +368404,11 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 50% longer before "
 "warpsickness takes over."
 msgstr ""
-"完成此任务将解锁一项永久升级，适用于未来所有探险。\n"
+"完成这项任务可解锁一项永久升级，此后的每次探险都能受益。\n"
 "\n"
-"用实验性材料和各种杂项零件制作岛屿之坚毅。空岛之心已将配方植入你的脑海。\n"
+"用实验材料和各类零件制作岛屿之坚毅。空岛之心已将配方印在你的脑海里。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 12 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 50%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 12 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 50%。"
 
 #. ~ Description of mission "Upgrade: Landing 5"
 #: data/mods/Sky_Island/upgrade_missions.json
@@ -369284,7 +369284,7 @@ msgstr ""
 
 #. ~ Player message in an effect
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Somehow, you understand the statue is calling out for something that can "
 "strengthen its power.\n"
@@ -369295,15 +369295,14 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 25% longer before "
 "warpsickness takes over."
 msgstr ""
-"不知为何，你明白了这座雕像正在呼唤某种能增强其力量的东西。\n"
-"你学会了一个新配方。制作这件神器即可永久升级岛屿。\n"
+"不知为何，你明白了雕像的意愿。它在呼唤某种能增强它力量的东西。\n"
+"你学会了一个新配方。制作这件神器即可永久升级空岛。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 10 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 25%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 10 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 25%。"
 
 #. ~ Player message in an effect
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Somehow, you understand the statue is calling out for something that can "
 "strengthen its power.\n"
@@ -369314,15 +369313,14 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 37.5% longer "
 "before warpsickness takes over."
 msgstr ""
-"不知为何，你明白这座雕像正在呼唤某种能增强其力量的东西。\n"
-"你学会了一个新配方。制作这件神器即可永久升级岛屿。\n"
+"不知为何，你明白了雕像的意愿。它在呼唤某种能增强它力量的东西。\n"
+"你学会了一个新配方。制作这件神器即可永久升级空岛。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受11次脉冲，而非默认的8次，使你在翘曲失调发作"
-"前能在外停留的时间延长37.5%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 11 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 37.5%。"
 
 #. ~ Player message in an effect
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Somehow, you understand the statue is calling out for something that can "
 "strengthen its power.\n"
@@ -369333,15 +369331,14 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 50% longer before "
 "warpsickness takes over."
 msgstr ""
-"不知为何，你明白了这座雕像正在呼唤某种能增强其力量的东西。\n"
-"你学会了一个新配方。制作这件神器即可永久升级岛屿。\n"
+"不知为何，你明白了雕像的意愿。它在呼唤某种能增强它力量的东西。\n"
+"你学会了一个新配方。制作这件神器即可永久升级空岛。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 12 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 50%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 12 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 50%。"
 
 #. ~ Player message in an effect
 #: data/mods/Sky_Island/upgrade_missions.json
-#, fuzzy, c-format
+#, no-c-format
 msgid ""
 "Somehow, you understand the statue is calling out for something that can "
 "strengthen its power.\n"
@@ -369352,11 +369349,10 @@ msgid ""
 "pulses instead of the default 8, allowing you to stay out 12.5% longer "
 "before warpsickness takes over."
 msgstr ""
-"不知为何，你明白了这座雕像正在呼唤某种能增强其力量的东西。\n"
-"你学会了一个新配方。制作这件神器即可永久升级岛屿。\n"
+"不知为何，你明白了雕像的意愿。它在呼唤某种能增强它力量的东西。\n"
+"你学会了一个新配方。制作这件神器即可永久升级空岛。\n"
 "\n"
-"效果：每次探险开始时，你将能够承受 9 次脉冲，而非默认的 8 次，使你在翘曲失调"
-"发作前能在外停留的时间延长 12.5%。"
+"效果：今后每次探险，你能承受的脉冲次数将从默认的 8 次增至 9 次。这样一来，在翘曲失调发作前，你在外停留的时间就能延长 12.5%。"
 
 #. ~ Item name
 #: data/mods/Sky_Island/upgrade_missions.json
@@ -380656,22 +380652,22 @@ msgstr "你松开了 %s。"
 #: src/activity_actor.cpp:9281 src/activity_actor.cpp:9302
 #, c-format
 msgid "There's no room to deploy the %s."
-msgstr ""
+msgstr "这里没有足够的空间展开%s。"
 
 #: src/activity_actor.cpp:9286
 #, c-format
 msgid "The %s is too damaged to be deployed."
-msgstr ""
+msgstr "%s损坏得太严重，无法展开。"
 
 #: src/activity_actor.cpp:9308
 #, c-format
 msgid "You need %1s to deploy the %2s."
-msgstr ""
+msgstr "你需要%1s才能展开%2s。"
 
 #: src/activity_actor.cpp:9330 src/iuse_actor.cpp:1117
 #, c-format
 msgid "You deploy the %s."
-msgstr "你设置好了%s。"
+msgstr "你部署好了%s。"
 
 #: src/activity_actor.cpp:9427
 msgid "You can't find the appliance any more."
@@ -383779,7 +383775,7 @@ msgstr "不能在骑乘时激活 %s。"
 
 #: src/bionics.cpp:968
 msgid "Your torsion ratchet locks onto your joints."
-msgstr "你的动力齿轮紧紧锁在了你的关节上。"
+msgstr "扭力棘轮扣紧了你的关节。"
 
 #: src/bionics.cpp:971
 msgid "You can now run faster, assisted by joint servomotors."
@@ -383922,7 +383918,7 @@ msgstr "远程操控无线电"
 
 #: src/bionics.cpp:1237
 msgid "Your bionic cable charger is damaged and must be replaced."
-msgstr ""
+msgstr "你的电缆充电器已损坏，必须更换。"
 
 #: src/bionics.cpp:1250
 msgid ""
@@ -383934,12 +383930,12 @@ msgstr "你已经和太阳能背包相接，在阳光下展开它就能给自己
 msgid ""
 "You are attached to a power bank.  It will charge you if it has some juice "
 "in it."
-msgstr ""
+msgstr "你已接上移动电源。只要它还有电，就能给你充电。"
 
 #: src/bionics.cpp:1261
 msgid ""
 "You are plugged in and will draw charge so long as it remains available."
-msgstr ""
+msgstr "你已接通电源。只要供电不中断，你就能持续充电。"
 
 #: src/bionics.cpp:1280
 #, c-format
@@ -384010,12 +384006,12 @@ msgstr "<npcname> 体内储存的卡路里低于安全门槛，%s 自动关闭�
 #: src/bionics.cpp:1475
 #, c-format
 msgid "Your %s has no available source to draw power from."
-msgstr ""
+msgstr "你的%s找不到可用的电源。"
 
 #: src/bionics.cpp:1476
 #, c-format
 msgid "<npcname>'s %s has no available source to draw power from."
-msgstr ""
+msgstr "<npcname>的%s找不到可用的电源。"
 
 #: src/bionics.cpp:1480
 #, c-format
@@ -385199,22 +385195,22 @@ msgstr "opengles2"
 #: src/cata_tiles.cpp:6786
 msgctxt "GPU backend"
 msgid "Direct3D 12"
-msgstr ""
+msgstr "Direct3D 12"
 
 #: src/cata_tiles.cpp:6787
 msgctxt "GPU backend"
 msgid "Metal"
-msgstr ""
+msgstr "Metal"
 
 #: src/cata_tiles.cpp:6788
 msgctxt "GPU backend"
 msgid "Vulkan"
-msgstr ""
+msgstr "Vulkan"
 
 #: src/cata_tiles.cpp:6791
 msgctxt "GPU backend"
 msgid "Automatic"
-msgstr ""
+msgstr "自动"
 
 #: src/cata_tiles.cpp:6809
 msgid "Display 0"
@@ -385809,7 +385805,7 @@ msgstr "%s 已经损坏，无法激活。"
 #, c-format
 msgid "Your %s needs %d kJ from a power bank."
 msgid_plural "Your %s needs %d kJ from a power bank."
-msgstr[0] ""
+msgstr[0] "你的%s需要从移动电源获取 %d kJ 的电能。"
 
 #: src/character.cpp:7572
 #, c-format
@@ -385999,12 +385995,12 @@ msgstr "你需要双手才能手持%s，但你正在驾驶。"
 
 #: src/character.cpp:8441 src/game.cpp:6078
 msgid "Something you are wearing hinders the use of both hands."
-msgstr "你穿着的装备阻碍了手的使用。"
+msgstr "你穿戴的某件装备让你没法同时使用双手。"
 
 #: src/character.cpp:8443
 #, c-format
 msgid "You are too weak to wield the %s with only one good arm."
-msgstr ""
+msgstr "你只有一条胳膊能用，力气不够，没法单手使用%s。"
 
 #: src/character.cpp:8511 src/npctalk.cpp:2375
 msgid "fists"
@@ -386217,7 +386213,7 @@ msgstr "选择使用的材料（剩余 %d）"
 
 #: src/character.cpp:10273
 msgid "This power bank use needs updating.  Please report this bug."
-msgstr ""
+msgstr "这里使用移动电源的方式需要更新。请报告此问题。"
 
 #: src/character.cpp:10689
 msgid "You don't have the tools to crush frozen liquids."
@@ -386551,12 +386547,12 @@ msgstr "%s 是个文盲！"
 
 #: src/character.cpp:12961
 msgid "You are too busy playing an instrument."
-msgstr ""
+msgstr "你正忙着演奏乐器，没法读书。"
 
 #: src/character.cpp:12962
 #, c-format
 msgid "%s is too busy playing an instrument."
-msgstr ""
+msgstr "%s正忙着演奏乐器，没法读书。"
 
 #: src/character.cpp:12964
 msgid "Your eyes won't focus without reading glasses."
@@ -386574,7 +386570,7 @@ msgstr "他也许能读给你听，但是你失聪了！"
 #: src/character.cpp:13000
 #, c-format
 msgid "%s is busy playing an instrument."
-msgstr ""
+msgstr "%s正忙着演奏乐器。"
 
 #: src/character.cpp:13003
 #, c-format
@@ -387298,7 +387294,7 @@ msgstr "流血：%s"
 #: src/character_body.cpp:1395
 #, c-format
 msgid "%d%% improvement"
-msgstr ""
+msgstr "出血量减少 %d%%"
 
 #: src/character_body.cpp:1398 src/character_body.cpp:1410
 #: src/character_body.cpp:1426
@@ -387344,7 +387340,7 @@ msgstr "你不认为使用该物品有任何效果。"
 
 #: src/character_body.cpp:1484
 msgid "No body part would benefit from it."
-msgstr ""
+msgstr "你身上没有需要这样处理的部位。"
 
 #: src/character_escape.cpp:114
 msgid "You struggle to stand."
@@ -392953,7 +392949,7 @@ msgstr "改变主意了？"
 
 #: src/dialogue_chatbin.h:150
 msgid "No, that's dangerous!"
-msgstr ""
+msgstr "不行，那太危险了！"
 
 #: src/dialogue_chatbin.h:151
 msgid "Thanks, I'll wield that now."
@@ -392961,7 +392957,7 @@ msgstr "谢谢，我这就拿上它。"
 
 #: src/dialogue_chatbin.h:152
 msgid "I am unable to wield that."
-msgstr ""
+msgstr "我用不了那东西。"
 
 #: src/dialogue_chatbin.h:153
 msgid "My current weapon is better than this.\n"
@@ -396213,7 +396209,7 @@ msgstr "发现了有敌意的幸存者！"
 
 #: src/game.cpp:4917
 msgid "Hostiles spotted!"
-msgstr ""
+msgstr "发现敌人！"
 
 #: src/game.cpp:4930 src/handle_action.cpp:2843
 msgid "Safe mode ON!"
@@ -400899,7 +400895,7 @@ msgstr "这个电弧炉里的东西太少，无法收获任何电石。"
 msgid ""
 "This furnace is ready to be turned on, but you lack a power bank with "
 "sufficient power."
-msgstr ""
+msgstr "这座熔炉已经可以启动了，但你没有电量充足的移动电源。"
 
 #: src/iexamine.cpp:2964
 #, c-format
@@ -405393,7 +405389,7 @@ msgstr[0] "上限：<num> %s"
 msgid ""
 "* This tool has been modified to use a <info>power bank</info> and is "
 "<neutral>not compatible</neutral> with <info>standard batteries</info>."
-msgstr ""
+msgstr "* 这件工具已改用<info>移动电源</info>供电，<neutral>无法再使用</neutral><info>标准电池</info>。"
 
 #: src/item.cpp:4767
 msgid ""
@@ -405409,7 +405405,7 @@ msgid ""
 "in any <neutral>power bank-compatible recharging station</neutral>. You "
 "could charge it with <info>standard batteries</info>, but unloading it is "
 "impossible."
-msgstr ""
+msgstr "* 这件工具内置<info>可充电能量单元</info>，可在任何<neutral>兼容移动电源的充电站</neutral>充电。也可以用<info>标准电池</info>为它充电，但装进去就取不出来了。"
 
 #: src/item.cpp:4780
 msgid "* This tool <info>runs on bionic power</info>."
@@ -405631,7 +405627,7 @@ msgstr "包含具有以下功能的物品："
 
 #: src/item.cpp:5347
 msgid "Installs in:"
-msgstr ""
+msgstr "植入部位："
 
 #: src/item.cpp:5352
 msgid ""
@@ -405689,9 +405685,9 @@ msgid "less than "
 msgstr "少于 "
 
 #: src/item.cpp:5490
-#, fuzzy, c-format
+#, no-c-format
 msgid "% stamina to swing."
-msgstr "% 的耐力用于挥动。"
+msgstr "% 的耐力。"
 
 #: src/item.cpp:5503
 msgid "<bold>Techniques when worn</bold>: "
@@ -406192,7 +406188,7 @@ msgstr "%s 没有可扩展的空间。"
 #: src/item.cpp:13653
 #, c-format
 msgid "The %s can't hold the %s."
-msgstr ""
+msgstr "%s装不下%s。"
 
 #: src/item.cpp:13987
 #, c-format
@@ -406318,7 +406314,7 @@ msgstr "%s从太阳能背包上脱落了。"
 #: src/item.cpp:15064
 #, c-format
 msgid "The %s has come loose from the power bank."
-msgstr ""
+msgstr "%s从移动电源上松脱了。"
 
 #: src/item.cpp:15089
 #, c-format
@@ -406713,7 +406709,7 @@ msgstr "这个口袋是<info>硬质的</info>。"
 
 #: src/item_pocket.cpp:1072 src/item_pocket.cpp:1273
 msgid "This pocket only holds <info>one item at a time</info>."
-msgstr ""
+msgstr "这个口袋<info>一次只能装一件物品</info>。"
 
 #: src/item_pocket.cpp:1077 src/item_pocket.cpp:1278
 #, c-format
@@ -406799,7 +406795,7 @@ msgstr "这个口袋 <info>已密封</info>。"
 
 #: src/item_pocket.cpp:1361
 msgid "<bold>Coverage:</bold>"
-msgstr ""
+msgstr "<bold>覆盖率：</bold>"
 
 #: src/item_pocket.cpp:1370
 #, c-format
@@ -407210,7 +407206,7 @@ msgstr " （已包装）"
 
 #: src/item_tname.cpp:557
 msgid " (power bank)"
-msgstr ""
+msgstr " （移动电源）"
 
 #: src/item_tname.cpp:566
 msgid " (wet)"
@@ -407311,17 +407307,17 @@ msgstr "你需要手持 %s 才能使用它。"
 #: src/iuse.cpp:593
 #, c-format
 msgid "Your %s is out of battery."
-msgstr ""
+msgstr "你的%s没电了。"
 
 #: src/iuse.cpp:601
 #, c-format
 msgid "Your %s is out of nicotine liquid."
-msgstr ""
+msgstr "你的%s里已经没有尼古丁烟液了。"
 
 #: src/iuse.cpp:604
 #, c-format
 msgid "You take a puff from your %s."
-msgstr ""
+msgstr "你拿起%s吸了一口。"
 
 #: src/iuse.cpp:615
 msgid "You take some antibiotics."
@@ -409843,7 +409839,7 @@ msgstr "附近没有可以捕获的生物。"
 #: src/iuse.cpp:7402
 #, c-format
 msgid "%s is not a tame creature that you own."
-msgstr ""
+msgstr "%s不是你驯养的动物。"
 
 #: src/iuse.cpp:7414
 #, c-format
@@ -411072,11 +411068,11 @@ msgstr "伤口流血减缓了，但还没有完全止住。"
 msgid ""
 "You fumble with the wound, but can't manage to do anything about the "
 "bleeding."
-msgstr ""
+msgstr "你手忙脚乱地处理伤口，却怎么也止不住血。"
 
 #: src/iuse_actor.cpp:3714
 msgid "The wound continues to bleed."
-msgstr ""
+msgstr "伤口还在流血。"
 
 #: src/iuse_actor.cpp:3721
 msgid "The wound is cleaned."
@@ -411452,11 +411448,11 @@ msgstr ""
 
 #: src/iuse_actor.cpp:4790
 msgid "Attach to a dashboard, electronics control unit or appliance"
-msgstr ""
+msgstr "连接到仪表板、电子控制模块或电器"
 
 #: src/iuse_actor.cpp:4793
 msgid "Attach to a vehicle battery or appliance"
-msgstr ""
+msgstr "连接到载具用电池或电器"
 
 #: src/iuse_actor.cpp:4796
 msgid "Attach tow cable to towing vehicle"
@@ -411468,11 +411464,11 @@ msgstr "将牵引缆连接到被牵引载具上"
 
 #: src/iuse_actor.cpp:4800
 msgid "Attach to a power bank"
-msgstr ""
+msgstr "连接到移动电源"
 
 #: src/iuse_actor.cpp:4805
 msgid "Attach to a solar pack"
-msgstr ""
+msgstr "连接到太阳能背包"
 
 #: src/iuse_actor.cpp:4812 src/iuse_actor.cpp:4901
 msgid "Extend another cable"
@@ -411553,19 +411549,19 @@ msgstr "对 %s 做什么？%s%s"
 
 #: src/iuse_actor.cpp:4879
 msgid "Attach loose end to vehicle controls or an appliance"
-msgstr ""
+msgstr "将空闲的一端接到载具控制器或电器上"
 
 #: src/iuse_actor.cpp:4884
 msgid "Attach loose end to a vehicle battery or appliance"
-msgstr ""
+msgstr "将空闲的一端接到载具用电池或电器上"
 
 #: src/iuse_actor.cpp:4888
 msgid "Attach loose end to a power bank"
-msgstr ""
+msgstr "将空闲的一端接到移动电源上"
 
 #: src/iuse_actor.cpp:4895
 msgid "Attach loose end to a solar pack"
-msgstr ""
+msgstr "将空闲的一端接到太阳能背包上"
 
 #: src/iuse_actor.cpp:4945
 #, c-format
@@ -411579,27 +411575,27 @@ msgstr "你用它把 %s 卷起来。"
 
 #: src/iuse_actor.cpp:4972
 msgid "Choose power bank:"
-msgstr ""
+msgstr "选择移动电源："
 
 #: src/iuse_actor.cpp:4973
 msgid "You need a power bank."
-msgstr ""
+msgstr "你需要一个移动电源。"
 
 #: src/iuse_actor.cpp:4987
 msgid "You attach the cable to the power bank."
-msgstr ""
+msgstr "你把电缆接到了移动电源上。"
 
 #: src/iuse_actor.cpp:4989
 msgid "You are now plugged into the power bank."
-msgstr ""
+msgstr "你已接上移动电源。"
 
 #: src/iuse_actor.cpp:4991
 msgid "You link up the power bank and the solar backpack."
-msgstr ""
+msgstr "你把移动电源和太阳能背包连了起来。"
 
 #: src/iuse_actor.cpp:4994
 msgid "You link up the power bank and the vehicle."
-msgstr ""
+msgstr "你把移动电源和载具连了起来。"
 
 #: src/iuse_actor.cpp:5013
 msgid "Choose solar pack:"
@@ -411607,7 +411603,7 @@ msgstr "选择太阳能背包："
 
 #: src/iuse_actor.cpp:5014
 msgid "You need a deployed solar pack."
-msgstr ""
+msgstr "你需要一个已展开的太阳能背包。"
 
 #: src/iuse_actor.cpp:5028
 msgid "You attach the cable to the solar pack."
@@ -411619,7 +411615,7 @@ msgstr "你现在连接到了太阳能背包上。"
 
 #: src/iuse_actor.cpp:5032
 msgid "You link up the solar pack and the power bank."
-msgstr ""
+msgstr "你把太阳能背包和移动电源连了起来。"
 
 #: src/iuse_actor.cpp:5035
 msgid "You link up the solar pack and the vehicle."
@@ -419605,7 +419601,7 @@ msgstr "返回主菜单？"
 msgid ""
 "Stats: <color_%s>%d</color>  Traits: <color_%s>%d</color>  Skills: "
 "<color_%s>%d</color>"
-msgstr ""
+msgstr "属性：<color_%s>%d</color>  特性：<color_%s>%d</color>  技能：<color_%s>%d</color>"
 
 #: src/newcharacter.cpp:355
 #, c-format
@@ -419670,7 +419666,7 @@ msgstr "上个角色"
 #: src/newcharacter.cpp:1151
 #, c-format
 msgid "Total: <color_%s>%d</color>"
-msgstr ""
+msgstr "总计：<color_%s>%d</color>"
 
 #: src/newcharacter.cpp:1170
 msgid "sort"
@@ -420948,7 +420944,7 @@ msgstr "我无法阅读！"
 
 #: src/npc.cpp:1379
 msgid "I'm trying to play an instrument here."
-msgstr ""
+msgstr "我这儿正演奏着呢。"
 
 #: src/npc.cpp:1381
 msgid "I can't read without my glasses."
@@ -423017,14 +423013,14 @@ msgstr ""
 
 #: src/options.cpp:1654
 msgid "Re-alert when ignored monsters approach"
-msgstr ""
+msgstr "已忽略的怪物靠近时再次警告"
 
 #: src/options.cpp:1655
 msgid ""
 "If true, an ignored monster will trigger safe mode again once it closes to "
 "half the distance it was at when ignored.  If false, it stays ignored no "
 "matter how close it gets."
-msgstr ""
+msgstr "启用后，当怪物与你的距离缩短到你忽略它时的一半，安全模式就会再次触发。关闭后，无论它靠得多近，都会一直被忽略。"
 
 #: src/options.cpp:1663
 msgid "Autosave Options"
@@ -424492,14 +424488,14 @@ msgstr "选择所使用的渲染器。需要重启。"
 
 #: src/options.cpp:2626
 msgid "GPU backend"
-msgstr ""
+msgstr "GPU 渲染后端"
 
 #: src/options.cpp:2627
 msgid ""
 "Sets which graphics API the GPU renderer uses.  Try another one if the game "
 "crashes or draws wrongly.  An SDL_GPU_DRIVER environment variable overrides "
 "this.  Requires restart."
-msgstr ""
+msgstr "选择 GPU 渲染器使用的图形 API。如果游戏崩溃或画面显示异常，可以试试其他选项。环境变量 SDL_GPU_DRIVER 会覆盖此设置。重启游戏后生效。"
 
 #: src/options.cpp:2632
 msgid "Software rendering"
@@ -427941,9 +427937,9 @@ msgid "Cost: %s %s (Current: %s)"
 msgstr "消耗：%s%s（当前：%s）"
 
 #: src/ranged.cpp:4564
-#, fuzzy, c-format
+#, no-c-format
 msgid "0.0 % Failure Chance"
-msgstr "0.0% 失败率"
+msgstr "失败率 0.0%"
 
 #: src/ranged.cpp:4578
 #, c-format
