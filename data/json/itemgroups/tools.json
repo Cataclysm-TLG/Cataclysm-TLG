@@ -201,7 +201,6 @@
       [ "jerrycan", 10 ],
       [ "jerrycan_big", 10 ],
       [ "belt_grinder", 20 ],
-      { "item": "char_smoker", "prob": 5, "charges": [ 0, 300 ] },
       { "item": "dehydrator", "prob": 5 },
       [ "tongs", 1 ],
       [ "tourist_table", 1 ],
