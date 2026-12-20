@@ -3363,7 +3363,7 @@
   },
   {
     "type": "MIGRATION",
-    "id": "bio_heatabsorb",
+    "id": "bio_heat_absorb",
     "replace": "bio_cable"
   },
   {
@@ -4660,5 +4660,25 @@
     "type": "vehicle_part_migration",
     "from": "superalloy_ram",
     "to": "ram_steel"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "char_kiln",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "kiln_lit",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "kiln_done",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "kiln_full",
+    "replace": "sheet_metal"
   }
 ]
