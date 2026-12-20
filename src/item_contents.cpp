@@ -1669,7 +1669,7 @@ item &item_contents::first_item()
 item &item_contents::only_item()
 {
     if( num_item_stacks() != 1 ) {
-        debugmsg( "ERROR: item_contents::only_item called with %d items contained", num_item_stacks() );
+        // debugmsg( "ERROR: item_contents::only_item called with %d items contained", num_item_stacks() );
         return null_item_reference();
     }
     return first_item();
@@ -1691,7 +1691,7 @@ const item &item_contents::first_item() const
 const item &item_contents::only_item() const
 {
     if( num_item_stacks() != 1 ) {
-        debugmsg( "ERROR: item_contents::only_item called with %d items contained", num_item_stacks() );
+        // debugmsg( "ERROR: item_contents::only_item called with %d items contained", num_item_stacks() );
         return null_item_reference();
     }
     return first_item();
