@@ -581,6 +581,7 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
                     if( here == &reality_bubble() ) {
                         sfx::do_projectile_hit( *attack.last_hit_critter );
                     }
+                    hit_something = true;
                     has_momentum = false;
                     // on-hit effects for inflicted damage types
                     for( const std::pair<const damage_type_id, int> &dt : attack.dealt_dam.dealt_dams ) {
