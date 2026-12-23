@@ -108,7 +108,6 @@
       { "item": "caff_gum", "prob": 7, "count": [ 1, 10 ] },
       { "item": "nic_gum", "prob": 1, "count": [ 1, 10 ] },
       [ "improve_sights", 10 ],
-      [ "waterproof_gunmod", 4 ],
       [ "u_shotgun", 4 ],
       [ "RPG", 1 ],
       [ "RPG-7_ammo", 1 ],

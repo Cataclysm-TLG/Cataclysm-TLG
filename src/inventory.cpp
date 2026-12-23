@@ -881,9 +881,9 @@ void inventory::rust_iron_items()
                 !elem_stack_iter.has_flag( flag_WATERPROOF_GUN ) &&
                 !elem_stack_iter.has_flag( flag_WATERPROOF ) &&
                 elem_stack_iter.damage() < elem_stack_iter.max_damage() / 2 &&
-                //Passivation layer prevents further rusting
+                // Passivation layer prevents further rusting.
                 one_in( 500 ) &&
-                //Scale with volume, bigger = slower (see #24204)
+                // Scale with volume, bigger = slower (see DDA #24204)
                 one_in(
                     static_cast<int>(
                         14 * std::cbrt(
