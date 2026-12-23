@@ -23,6 +23,7 @@
     "damage": {
       "damage_type": "bullet",
       "amount": 16,
+      "armor_penetration": 2,
       "barrels": [
         { "barrel_length": "28 mm", "amount": 11 },
         { "barrel_length": "37 mm", "amount": 12 },
@@ -84,10 +85,27 @@
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
     "name": { "str_sp": ".32 ACP JHP" },
-    "description": "Jacketed .32 ACP ammunition with a 71gr hollow point bullet, intended for use in self-defense.  This caliber was once a popular handgun cartridge in the 20th century, though it lacks power compared to .380 Auto and 9x19mm.",
+    "description": "Jacketed .32 ACP ammunition intended for use in self-defense.  This small cartridge is ideal for pocket pistols, but its hollow-point rounds are unlikely to perform well in a short barrel.",
     "price": "36 USD 80 cent",
     "price_postapoc": "10 USD",
-    "relative": { "damage": { "damage_type": "bullet", "amount": 1 } }
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 17,
+      "barrels": [
+        { "barrel_length": "28 mm", "amount": 11 },
+        { "barrel_length": "37 mm", "amount": 12 },
+        { "barrel_length": "49 mm", "amount": 13 },
+        { "barrel_length": "64 mm", "amount": 14 },
+        { "barrel_length": "86 mm", "amount": 15 },
+        { "barrel_length": "123 mm", "amount": 17 },
+        { "barrel_length": "171 mm", "amount": 18 },
+        { "barrel_length": "246 mm", "amount": 19 },
+        { "barrel_length": "366 mm", "amount": 20 },
+        { "barrel_length": "570 mm", "amount": 21 },
+        { "barrel_length": "1019 mm", "amount": 22 },
+        { "barrel_length": "1259 mm", "amount": 23 }
+      ]
+    },
   },
   {
     "id": "bp_32_acp_jhp",
