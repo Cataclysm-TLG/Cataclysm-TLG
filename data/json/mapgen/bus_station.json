@@ -78,7 +78,7 @@
         "r": { "item": "trash", "chance": 60, "repeat": [ 1, 2 ] },
         "B": [ { "item": "novels", "chance": 10 }, { "item": "jackets", "chance": 5 } ],
         "F": { "item": "SUS_office_filing_cabinet", "chance": 70, "repeat": [ 1, 3 ] },
-        "T": { "item": "SUS_toilet", "chance": 50 }
+        "T": { "item": "SUS_toilet", "chance": 70 }
       },
       "place_monster": [ { "group": "GROUP_ZOMBIE", "x": [ 3, 17 ], "y": [ 13, 15 ], "repeat": [ 1, 4 ] } ],
       "place_vehicles": [

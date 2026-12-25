@@ -62,7 +62,7 @@
     "toilets": { "x": {  } },
     "item": { "g": { "item": "pail_plastic", "chance": 5 } },
     "items": {
-      "x": { "item": "SUS_toilet", "chance": 50 },
+      "x": { "item": "SUS_toilet", "chance": 70 },
       "&": { "item": "trash", "chance": 70, "repeat": [ 2, 7 ] },
       "L": [ { "item": "dining", "chance": 10, "repeat": [ 1, 2 ] } ],
       "T": [ { "item": "dining", "chance": 10, "repeat": [ 1, 2 ] } ],
