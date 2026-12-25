@@ -273,7 +273,6 @@ bool string_id<Item_spawn_data>::is_valid() const
 }
 
 static item_category_id calc_category( const itype &obj );
-static void hflesh_to_flesh( itype &item_template );
 
 bool item_is_blacklisted( const itype_id &id )
 {
@@ -797,8 +796,6 @@ void Item_factory::finalize_pre( itype &obj )
         }
     }
 
-    set_allergy_flags( obj );
-    hflesh_to_flesh( obj );
     npc_implied_flags( obj );
 
     if( obj.comestible ) {
@@ -3601,78 +3598,6 @@ void islot_bionic::deserialize( const JsonObject &jo )
     optional( jo, was_loaded, "difficulty", difficulty, numeric_bound_reader{0} );
     optional( jo, was_loaded, "is_upgrade", is_upgrade );
     optional( jo, was_loaded, "installation_data", installation_data );
-}
-
-// Adds allergy flags to items with allergenic materials
-// Set for all items (not just food and clothing) to avoid edge cases
-void Item_factory::set_allergy_flags( itype &item_template )
-{
-    static const std::array<std::pair<material_id, flag_id>, 29> all_pairs = { {
-            // First allergens:
-            // An item is an allergen even if it has trace amounts of allergenic material
-            { material_hflesh, flag_ALLERGEN_MEAT },
-            { material_iflesh, flag_ALLERGEN_MEAT },
-            { material_bread, flag_ALLERGEN_BREAD },
-            { material_flesh, flag_ALLERGEN_MEAT },
-            { material_cheese, flag_ALLERGEN_CHEESE},
-            { material_blood, flag_ALLERGEN_MEAT },
-            { material_hblood, flag_ALLERGEN_MEAT },
-            { material_bone, flag_ALLERGEN_MEAT },
-            { material_wheat, flag_ALLERGEN_WHEAT },
-            { material_fruit, flag_ALLERGEN_FRUIT },
-            { material_vegetable, flag_ALLERGEN_VEGETABLE },
-            { material_dried_vegetable, flag_ALLERGEN_DRIED_VEGETABLE },
-            { material_bean, flag_ALLERGEN_VEGETABLE },
-            { material_tomato, flag_ALLERGEN_FRUIT },
-            { material_garlic, flag_ALLERGEN_VEGETABLE },
-            { material_nut, flag_ALLERGEN_NUT },
-            { material_mushroom, flag_ALLERGEN_VEGETABLE },
-            { material_milk, flag_ALLERGEN_MILK },
-            { material_egg, flag_ALLERGEN_EGG },
-            { material_junk, flag_ALLERGEN_JUNK },
-            // Not food, but we can keep it here
-            { material_wool, flag_ALLERGEN_WOOL },
-            // Now "made of". Those flags should not be passed
-            { material_flesh, flag_CARNIVORE_OK },
-            { material_hflesh, flag_CARNIVORE_OK },
-            { material_iflesh, flag_CARNIVORE_OK },
-            { material_blood, flag_CARNIVORE_OK },
-            { material_hblood, flag_CARNIVORE_OK },
-            { material_honey, flag_URSINE_HONEY },
-            { material_blood, flag_HEMOVORE_FUN },
-            { material_hblood, flag_HEMOVORE_FUN }
-        }
-    };
-
-    const auto &mats = item_template.materials;
-    for( const auto &pr : all_pairs ) {
-        if( mats.find( pr.first ) != mats.end() ) {
-            item_template.item_tags.insert( pr.second );
-        }
-    }
-}
-
-// Migration helper: turns human flesh into generic flesh
-// Don't call before making sure that the cannibalism flag is set
-// Cannibalism is vitamin based now but how old is this? Is it still useful?
-void hflesh_to_flesh( itype &item_template )
-{
-    auto &mats = item_template.materials;
-    const size_t old_size = mats.size();
-    int ports = 0;
-    for( auto mat = mats.begin(); mat != mats.end(); ) {
-        if( mat->first == material_hflesh ) {
-            ports += mat->second;
-            mat = mats.erase( mat );
-        } else {
-            mat++;
-        }
-    }
-    // Only add "flesh" material if not already present
-    if( old_size != mats.size() &&
-        mats.find( material_flesh ) == mats.end() ) {
-        mats.emplace( "flesh", ports );
-    }
 }
 
 void Item_factory::npc_implied_flags( itype &item_template )

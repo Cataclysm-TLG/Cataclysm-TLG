@@ -2982,7 +2982,8 @@ double Character::melee_value( const item &weap ) const
         if( !martial_arts_data->enumerate_known_styles( weap.type->get_id() ).empty() ) {
             my_value *= 1.2;
         }
-        add_msg_debug( debugmode::DF_NPC_ITEMAI, "%s melee value: %.1f", weap.type->get_id().str(), my_value );
+        add_msg_debug( debugmode::DF_NPC_ITEMAI, "%s melee value: %.1f", weap.type->get_id().str(),
+                       my_value );
         return std::max( 0.0, my_value );
     } else {
         return 0.0;
@@ -3003,7 +3004,7 @@ double Character::unarmed_value() const
     // Look for the best worn item and count that, then add a small amount for every additional item.
     // This is not nearly as comprehensive as it could be, but at present we don't have any reasonable way
     // to guess at what percentage of attacks would use which attack vectors.
-    
+
     // TODO: Add flags to venom-delivering integrated items and bonus those if we have venom to deliver.
 
     int worn_value = 0;

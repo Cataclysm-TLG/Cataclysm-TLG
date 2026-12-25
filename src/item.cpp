@@ -193,17 +193,19 @@ static const json_character_flag json_flag_IMMUNE_SPOIL( "IMMUNE_SPOIL" );
 static const json_character_flag json_flag_PSYCHOPATH( "PSYCHOPATH" );
 static const json_character_flag json_flag_SAPIOVORE( "SAPIOVORE" );
 
-static const matec_id RAPID( "RAPID" );
-
+static const material_id material_acidchitin( "acidchitin" );
+static const material_id material_bone( "bone" );
+static const material_id material_hbone( "hbone" );
+static const material_id material_chitin( "chitin" );
+static const material_id material_gutskin( "gutskin" );
+static const material_id material_leather( "leather" );
 static const material_id material_migo_flesh( "migo_flesh" );
+static const material_id material_fur( "fur" );
 static const material_id material_wool( "wool" );
 
 static const mod_id MOD_INFORMATION_tlg( "tlg" );
 
 static const mtype_id mon_human( "mon_human" );
-static const mtype_id mon_zombie_smoker( "mon_zombie_smoker" );
-static const mtype_id mon_zombie_soldier( "mon_zombie_soldier" );
-static const mtype_id mon_zombie_survivor( "mon_zombie_survivor" );
 static const mtype_id pseudo_debug_mon( "pseudo_debug_mon" );
 
 static const quality_id qual_BOIL( "BOIL" );
@@ -225,6 +227,7 @@ static const trait_id trait_CARNIVORE( "CARNIVORE" );
 static const trait_id trait_JITTERY( "JITTERY" );
 static const trait_id trait_LIGHTWEIGHT( "LIGHTWEIGHT" );
 static const trait_id trait_TOLERANCE( "TOLERANCE" );
+static const trait_id trait_VEGAN( "VEGAN" );
 static const trait_id trait_WOOLALLERGY( "WOOLALLERGY" );
 
 static const vitamin_id vitamin_human_flesh_vitamin( "human_flesh_vitamin" );
@@ -6305,8 +6308,13 @@ nc_color item::color_in_inventory( const Character *const ch ) const
     } else if( has_flag( flag_LITCIG ) ) { // NOLINT(bugprone-branch-clone)
         ret = c_red;
     } else if( is_armor() && player_character.has_trait( trait_WOOLALLERGY ) &&
-               ( made_of( material_wool ) || has_own_flag( flag_wooled ) ) ) {
-        ret = c_red;
+               made_of( material_wool ) ) {
+        ret = c_dark_gray;
+    } else if( is_armor() && player_character.has_trait( trait_VEGAN ) &&
+               ( made_of( material_wool ) || made_of( material_leather ) || made_of( material_chitin ) ||
+                 made_of( material_acidchitin ) || made_of( material_bone ) || made_of( material_hbone ) ||
+                 made_of( material_gutskin ) || made_of( material_fur ) ) ) {
+        ret = c_dark_gray;
     } else if( is_filthy() ) {
         ret = c_brown;
     } else if( is_relic() && !has_flag( flag_MUNDANE ) ) {
@@ -6331,7 +6339,6 @@ nc_color item::color_in_inventory( const Character *const ch ) const
         if( player_character.allergy_type( *this ) != morale_type::NULL_ID() ) {
             return c_red;
         }
-
         // Default: permafood, drugs
         // Brown: rotten (for non-saprophages) or non-rotten (for saprophages)
         // Dark gray: inedible
@@ -15051,7 +15058,8 @@ bool item::process_link( map &here, Character *carrier, const tripoint_bub_ms &p
     };
     if( link().source == link_state::ups ) {
         if( carrier == nullptr || !carrier->cache_has_item_with( flag_IS_UPS, used_ups ) ) {
-            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the power bank." ), link_name() );
+            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the power bank." ),
+                                    link_name() );
             reset_link( true, carrier );
             return false;
         }

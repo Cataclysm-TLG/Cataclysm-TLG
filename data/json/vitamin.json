@@ -641,6 +641,7 @@
     "name": { "str": "Meat" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -651,6 +652,7 @@
     "name": { "str": "Vegetable" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -661,6 +663,7 @@
     "name": { "str": "Wheat" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -671,6 +674,7 @@
     "name": { "str": "Egg" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -681,6 +685,7 @@
     "name": { "str": "Fruit" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -691,6 +696,7 @@
     "name": { "str": "Junk Food" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -701,6 +707,7 @@
     "name": { "str": "Nut" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -711,6 +718,7 @@
     "name": { "str": "Bread" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {
@@ -721,6 +729,7 @@
     "name": { "str": "Milk" },
     "min": 0,
     "max": 1,
+    "flags": [ "NO_DISPLAY" ],
     "rate": "1 h"
   },
   {

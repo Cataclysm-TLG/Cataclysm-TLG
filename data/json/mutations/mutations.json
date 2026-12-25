@@ -1816,7 +1816,7 @@
     "id": "VEGAN",
     "name": { "str": "Vegan" },
     "points": -4,
-    "description": "You're very strictly vegan, eating animal products is out of the question, even if it means death.  You also can't bear to wear clothing made of animal products, such as leather or fur.",
+    "description": "You're very strictly vegan, eating animal products is out of the question unless you're starving.  You also can't bear to wear clothing made of animal products, such as leather or fur.",
     "starting_trait": true,
     "types": [ "DIET" ],
     "cancels": [ "CANNIBAL", "CARNIVORE" ]
@@ -7333,7 +7333,7 @@
     "cancels": [ "VEGAN" ],
     "category": [ "CHIROPTERAN" ],
     "changes_to": [ "BLOODFEEDER" ],
-    "vitamin_rates": [ [ "iron", -450 ], [ "vitC", 450 ] ]
+    "vitamin_rates": [ [ "iron", -100 ], [ "vitC", 450 ] ]
   },
   {
     "type": "mutation",
@@ -7349,7 +7349,7 @@
     "vitamins_absorb_multi": [ [ "blood", [ [ "mutant_toxin", 0.25 ] ] ], [ "flesh", [ [ "mutant_toxin", 0.75 ] ] ] ],
     "category": [ "CHIROPTERAN" ],
     "threshreq": [ "THRESH_CHIROPTERAN" ],
-    "vitamin_rates": [ [ "iron", -600 ], [ "vitC", 600 ] ]
+    "vitamin_rates": [ [ "iron", -150 ], [ "vitC", 600 ] ]
   },
   {
     "type": "mutation",
@@ -9295,7 +9295,6 @@
       "LUPINE",
       "URSINE",
       "CATTLE",
-      "FELINE",
       "RABBIT",
       "MOUSE",
       "BEAST",
@@ -9314,15 +9313,13 @@
     "points": 3,
     "description": "You are now even less bothered by the cold and it is harder for you to freeze or to even get chilly.  When you do though, it'll hit just as hard as it did before.",
     "prereqs": [ "RESISTCHILL" ],
-    "category": [ "LUPINE", "URSINE", "CATTLE", "FELINE", "RABBIT", "MOUSE", "BEAST", "FISH", "CEPHALOPOD" ],
+    "category": [ "LUPINE", "URSINE", "CATTLE", "RABBIT", "BEAST", "FISH", "CEPHALOPOD" ],
     "types": [ "ACCLIMATIZATION" ],
     "threshreq": [
       "THRESH_LUPINE",
       "THRESH_URSINE",
       "THRESH_CATTLE",
-      "THRESH_FELINE",
       "THRESH_RABBIT",
-      "THRESH_MOUSE",
       "THRESH_BEAST",
       "THRESH_FISH",
       "THRESH_CEPHALOPOD"
