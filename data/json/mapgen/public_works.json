@@ -99,7 +99,7 @@
       "items": {
         "P": { "item": "pool_table", "chance": 80 },
         "e": { "item": "SUS_fridge_breakroom", "chance": 80 },
-        "T": { "item": "SUS_toilet", "chance": 50 }
+        "T": { "item": "SUS_toilet", "chance": 70 }
       },
       "place_items": [
         { "item": "hardware", "x": [ 2, 2 ], "y": [ 39, 44 ], "chance": 85, "repeat": 2 },
