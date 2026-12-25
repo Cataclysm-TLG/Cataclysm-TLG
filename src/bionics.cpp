@@ -1236,30 +1236,32 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
             // This shouldn't happen currently, but if it does, uninstalling and reinstalling will fix it.
             add_msg_if_player( m_info, _( "Your bionic cable charger is damaged and must be replaced." ) );
         } else {
-                for( item *cable : cables ) {
-                    if( cable->has_no_links() || cable->link_has_states( link_state::solarpack, link_state::automatic ) ||
-                            cable->link_has_states( link_state::ups, link_state::automatic ) || cable->link_has_states( link_state::automatic, link_state::vehicle_battery ) ||
-                            cable->link_has_states( link_state::automatic, link_state::vehicle_port ) ) {
-                        cable->link().source = link_state::bio_cable;
-                        cable->update_link_traits();
-                    }
-                    if( cable->link_has_states( link_state::bio_cable, link_state::solarpack ) ) {
-                        add_msg_activate();
-                        success = true;
-                        add_msg_if_player( m_info,
-                                        _( "You are attached to a solar pack.  It will charge you if it's unfolded and in sunlight." ) );
-                    } else if( cable->link_has_states( link_state::bio_cable, link_state::ups ) ) {
-                        add_msg_activate();
-                        success = true;
-                        add_msg_if_player( m_info,
-                                        _( "You are attached to a power bank.  It will charge you if it has some juice in it." ) );
-                    } else if( cable->link_has_states( link_state::bio_cable, link_state::vehicle_battery ) ||
-                            cable->link_has_states( link_state::bio_cable, link_state::vehicle_port ) ) {
-                        add_msg_activate();
-                        success = true;
-                        add_msg_if_player( m_info,
-                                        _( "You are plugged in and will draw charge so long as it remains available." ) );
-                    }
+            for( item *cable : cables ) {
+                if( cable->has_no_links() ||
+                    cable->link_has_states( link_state::solarpack, link_state::automatic ) ||
+                    cable->link_has_states( link_state::ups, link_state::automatic ) ||
+                    cable->link_has_states( link_state::automatic, link_state::vehicle_battery ) ||
+                    cable->link_has_states( link_state::automatic, link_state::vehicle_port ) ) {
+                    cable->link().source = link_state::bio_cable;
+                    cable->update_link_traits();
+                }
+                if( cable->link_has_states( link_state::bio_cable, link_state::solarpack ) ) {
+                    add_msg_activate();
+                    success = true;
+                    add_msg_if_player( m_info,
+                                       _( "You are attached to a solar pack.  It will charge you if it's unfolded and in sunlight." ) );
+                } else if( cable->link_has_states( link_state::bio_cable, link_state::ups ) ) {
+                    add_msg_activate();
+                    success = true;
+                    add_msg_if_player( m_info,
+                                       _( "You are attached to a power bank.  It will charge you if it has some juice in it." ) );
+                } else if( cable->link_has_states( link_state::bio_cable, link_state::vehicle_battery ) ||
+                           cable->link_has_states( link_state::bio_cable, link_state::vehicle_port ) ) {
+                    add_msg_activate();
+                    success = true;
+                    add_msg_if_player( m_info,
+                                       _( "You are plugged in and will draw charge so long as it remains available." ) );
+                }
             }
         }
         if( !success && bio.auto_shutdown ) {

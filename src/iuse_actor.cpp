@@ -3646,8 +3646,9 @@ int heal_actor::get_stopbleed_level( const Character &healer ) const
 {
     if( bleed > 0 ) {
         /** @EFFECT_FIRSTAID and int_cur make it easier to stop bleeding */
-        float total_bonus = bleed * ( std::max( 0.1f, healer.get_skill_level( skill_firstaid ) / 2.0f ) ) + std::clamp( ( (
-                                healer.int_cur - 10.0f ) / 3.0f ), 0.0f, healer.get_skill_level( skill_firstaid ) / 2.66f );
+        float total_bonus = bleed * ( std::max( 0.1f,
+                                                healer.get_skill_level( skill_firstaid ) / 2.0f ) ) + std::clamp( ( (
+                                                        healer.int_cur - 10.0f ) / 3.0f ), 0.0f, healer.get_skill_level( skill_firstaid ) / 2.66f );
         total_bonus = healer.enchantment_cache->modify_value( enchant_vals::mod::BLEED_STOP_BONUS,
                       total_bonus );
         return round( total_bonus );
@@ -5108,7 +5109,7 @@ std::optional<int> link_up_actor::link_to_veh_app( Character *p, item &it,
         if( had_bio_link ) {
             p->add_msg_if_player( m_good, _( "You are now plugged into the %s." ), sel_vp_name );
             it.link().target = to_ports ? link_state::vehicle_port :
-                            link_state::vehicle_battery;
+                               link_state::vehicle_battery;
             it.link().source = link_state::bio_cable;
         } else {
             p->add_msg_if_player( _( "You connect the %1$s to the %2$s." ), it.type_name(), sel_vp_name );

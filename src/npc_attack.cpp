@@ -460,10 +460,10 @@ npc_attack_rating npc_attack_melee::evaluate_critter( const npc &source,
         }
         const float skill = source.get_skill_level( skill_unarmed );
         const float skill_mult = skill < 5 ?
-                                0.8f + 0.08f * skill :
-                                0.96f + 0.04f * skill;
+                                 0.8f + 0.08f * skill :
+                                 0.96f + 0.04f * skill;
         const float stat_bonus = source.bonus_damage( false ) +
-                                source.mabuff_damage_bonus( damage_bash );
+                                 source.mabuff_damage_bonus( damage_bash );
 
         const float low_cap = std::min( 1.0f, source.get_arm_str() / 20.0f );
 

@@ -514,7 +514,7 @@ bool Character::move_effects( bool attacking, tripoint_bub_ms dest_loc )
                 return false;
             } else {
                 add_msg_player_or_npc( m_good, _( "You escape the pit!" ),
-                                    _( "<npcname> escapes the pit!" ) );
+                                       _( "<npcname> escapes the pit!" ) );
                 remove_effect( effect_in_pit );
             }
         }

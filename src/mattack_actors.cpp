@@ -675,7 +675,8 @@ int melee_actor::do_grab( monster &z, Creature *target, bodypart_id bp_id ) cons
         target->gravity_check();
         target_pos = target->pos_bub( here );
         here.creature_on_trap( *target );
-        if( target->has_effect( effect_in_pit ) && here.ter( target_pos ) != ter_t_pit && here.ter( target_pos ) != ter_t_pit_glass && here.ter( target_pos ) != ter_t_pit_spiked ) {
+        if( target->has_effect( effect_in_pit ) && here.ter( target_pos ) != ter_t_pit &&
+            here.ter( target_pos ) != ter_t_pit_glass && here.ter( target_pos ) != ter_t_pit_spiked ) {
 
         }
         target->add_msg_player_or_npc( msg_type, grab_data.pull_msg_u, grab_data.pull_msg_npc, mon_name,

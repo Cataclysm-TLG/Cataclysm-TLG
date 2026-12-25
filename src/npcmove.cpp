@@ -756,7 +756,7 @@ float npc::evaluate_self( bool my_gun )
                    "<color_light_green>evaluate_self </color><color_light_gray>%s assesses own defense value as %1.2f.</color>",
                    name, threat );
 
-    double my_best_val = std::max(my_weap_val, my_unarmed_val);
+    double my_best_val = std::max( my_weap_val, my_unarmed_val );
     threat += my_best_val;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
                    "<color_light_gray>%s assesses own melee value as %1.2f.",
