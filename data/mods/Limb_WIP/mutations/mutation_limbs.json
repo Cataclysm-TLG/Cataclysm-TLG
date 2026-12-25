@@ -166,7 +166,7 @@
     "opposite": "eyes_left",
     "name_multiple": "eyes",
     "name": "right eye",
-    "similar_bodyparts": [ "eyes_bulging_r", "eyes_compound_l", "eyes_dragonfly_mono_r" ]
+    "similar_bodyparts": [ "eyes_bulging_r", "eyes_compound_r", "eyes_dragonfly_mono_r" ]
   },
   {
     "id": "head_forehead",
@@ -804,6 +804,7 @@
     "drench_capacity": 700,
     "bionic_slots": 58,
     "flags": [ "LIMB_LOWER" ],
+    "//": "sub_parts only list leg parts of one side, not sure if this is intended",
     "sub_parts": [ "leg_hip_l", "leg_upper_l", "leg_knee_l", "leg_lower_l", "leg_draped_l" ],
     "encumbrance_per_weight": [
       { "weight": "1 mg", "encumbrance": 1 },
