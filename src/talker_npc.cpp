@@ -228,9 +228,6 @@ int talker_npc_const::parse_mod( const std::string &attribute, const int factor 
     } else if( attribute == "BRAVERY" ) {
         // NOLINTNEXTLINE(bugprone-signed-char-misuse,cert-str34-c)
         modifier = me_npc->personality.bravery;
-    } else if( attribute == "COLLECTOR" ) {
-        // NOLINTNEXTLINE(bugprone-signed-char-misuse,cert-str34-c)
-        modifier = me_npc->personality.collector;
     } else if( attribute == "MISSIONS" ) {
         modifier = me_npc->assigned_missions_value() / OWED_VAL;
     } else if( attribute == "NPC_INTIMIDATE" ) {
@@ -427,9 +424,12 @@ std::string talker_npc::give_item_to( const bool to_use )
             }
         } // Wield it if it is a weapon.
         else if( new_weapon_value > cur_weapon_value ) {
-            me_npc->wield( given );
-            reason = me_npc->chat_snippets().snip_give_wield.translated();
-            taken = true;
+            if( me_npc->wield( given ) ) {
+                reason = me_npc->chat_snippets().snip_give_wield.translated();
+                taken = true;
+            } else {
+                reason = me_npc->chat_snippets().snip_give_wield_cant.translated();
+            }
         } // HACK: is_gun here is a hack to prevent NPCs wearing guns if they don't want to use them
         else if( !given.is_gun() && given.is_armor() ) {
             // If it is impossible to wear, return why.

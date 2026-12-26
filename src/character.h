@@ -492,7 +492,8 @@ enum class read_condition_result {
     NEED_GLASSES = 1 << 5,
     TOO_DARK = 1 << 6,
     MORALE_LOW = 1 << 7,
-    BLIND = 1 << 8
+    BLIND = 1 << 8,
+    PLAYING_INSTRUMENT = 1 << 9
 };
 
 template<>
@@ -702,12 +703,14 @@ class Character : public Creature, public visitable
         std::vector<speed_bonus_effect> get_speed_bonus_effects() const;
         int get_speed() const override;
         int get_enchantment_speed_bonus() const;
-        // Strength modified by limb lifting score
+        // Strength modified by limb lifting score.
         int get_arm_str() const;
         // Perception modified by vision score (or NV, if it's dark).
         int get_vision_per() const;
-        // Defines distance from which CAMOUFLAGE mobs are visible
+        // Defines distance from which CAMOUFLAGE mobs are visible.
         int spot_check() const override;
+        // Gets throwing skill modified by posture,
+        float throwing_skill_adjusted() const;
 
         // Penalty modifiers applied for ranged attacks due to low stats
         int ranged_dex_mod() const;
@@ -813,7 +816,7 @@ class Character : public Creature, public visitable
 
         /** Displays character name with a npc_class/profession suffix
         **/
-        std::string disp_name( bool capitalize_first = false ) const override;
+        std::string disp_name( bool possessive = false, bool capitalize_first = false ) const override;
         /** Returns the player's profession or an NPC's suffix if they have one
         * @param npc_override for now, professions don't display by default as suffixes. Set to true to get the profession name if it exists.
         **/
@@ -1080,8 +1083,7 @@ class Character : public Creature, public visitable
         std::pair<int, int> climate_control_strength() const;
 
         /** Returns wind resistance provided by armor, etc **/
-        std::map<bodypart_id, int> get_wind_resistance( const
-                std::map<bodypart_id, std::vector<const item *>> &clothing_map ) const;
+        std::map<bodypart_id, int> get_wind_resistance() const;
 
         /** Returns true if the player isn't able to see */
         bool is_blind() const;
@@ -2279,7 +2281,7 @@ class Character : public Creature, public visitable
          */
         std::vector<item_location> find_reloadables();
         /**
-         * Counts ammo and UPS charges (lower of) for a given gun on the character.
+         * Counts ammo and power bank charges (lower of) for a given gun on the character.
          */
         int ammo_count_for( const item_location &gun ) const;
 
@@ -2319,9 +2321,10 @@ class Character : public Creature, public visitable
         int item_reload_cost( const item &it, const item &ammo, int qty ) const;
 
         projectile thrown_item_projectile( const item &thrown ) const;
-        int thrown_item_adjusted_damage( const item &thrown ) const;
-        // calculates the total damage possible from a thrown item, without resistances and such.
-        int thrown_item_total_damage_raw( const item &thrown ) const;
+
+        /** Returns bonus bash damage on an item thrown by this character. */
+        float thrown_item_bonus_damage( const item &thrown, bool railgun = false ) const;
+
         /** Maximum thrown range with a given item, taking all active effects into account. */
         int throw_range( const item & ) const;
         /** Maximum thrown range with a given item, taking all active effects into account. */
@@ -2405,6 +2408,9 @@ class Character : public Creature, public visitable
          * @param volume threshold for pockets to be considered
         */
         units::volume small_pocket_volume( const units::volume &threshold = 1000_ml ) const;
+
+        /** The time it takes to chop down a tree or cut up a trunk. **/
+        int chop_moves( item &it ) const;
 
         /** Note that we've read a book at least once. **/
         virtual bool has_identified( const itype_id &item_id ) const = 0;
@@ -2508,6 +2514,8 @@ class Character : public Creature, public visitable
         void invalidate_inventory_validity_cache();
 
         void invalidate_weight_carried_cache();
+
+        void invalidate_flag_caches();
         /** Returns all items that must be taken off before taking off this item */
         std::list<item *> get_dependent_worn_items( const item &it );
         /** Drops an item to the specified location */
@@ -3092,15 +3100,15 @@ class Character : public Creature, public visitable
         bool use_charges_if_avail( const itype_id &it, int quantity );
 
         /**
-        * Available ups from all sources
-        * Sum of mech, bionic UPS and UPS
-        * @return amount of UPS available
+        * Available power banks from all sources
+        * Sum of mech, bionic, and power banks
+        * @return amount of power banks available
         */
         units::energy available_ups() const;
 
         /**
-        * Consume UPS charges.
-        * Consume order: mech, Bionic UPS, UPS.
+        * Consume power bank charges.
+        * Consume order: mech, Bionics, power bank.
         * @param qty amount of energy to consume. Is rounded down to kJ precision. Do not use negative values.
         * @return Actual amount of energy consumed
         */
@@ -3221,8 +3229,7 @@ class Character : public Creature, public visitable
         int get_env_resist( bodypart_id bp ) const override;
         /** Returns overall resistance to given type on the bod part */
         int get_armor_type( const damage_type_id &dt, bodypart_id bp ) const override;
-        std::map<bodypart_id, int> get_all_armor_type( const damage_type_id &dt,
-                const std::map<bodypart_id, std::vector<const item *>> &clothing_map ) const;
+        std::map<bodypart_id, int> get_all_armor_type( const damage_type_id &dt ) const;
 
         int get_rad() const;
         void set_rad( int new_rad );
@@ -3302,6 +3309,7 @@ class Character : public Creature, public visitable
          *  @param target where the first shot is aimed at (may vary for later shots)
          *  @param shots maximum number of shots to fire (less may be fired in some circumstances)
          *  @param gun item to fire (which does not necessary have to be in the players possession)
+         *  @param ammo item_location of ammunition for RAS (reload after shot) weapon like arrows
          *  @return number of shots actually fired
          */
         int fire_gun( map &here, const tripoint_bub_ms &target, int shots, item &gun,
@@ -3405,9 +3413,9 @@ class Character : public Creature, public visitable
         float speed_rating() const override;
 
         // Put corpse+inventory on map at the place where this is.
-        void place_corpse( map *here );
+        void place_corpse( map *here, const faction_id faction );
         // Put corpse+inventory on defined om tile
-        void place_corpse( const tripoint_abs_omt &om_target );
+        void place_corpse( const tripoint_abs_omt &om_target, const faction_id faction );
 
         /** Modifies the movement cost and returns a list of effects */
         std::vector<run_cost_effect> run_cost_effects( float &movecost ) const;

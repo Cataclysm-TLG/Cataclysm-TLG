@@ -1467,8 +1467,21 @@ std::optional<int> reveal_map_actor::use( Character *p, item &it, map *,
         p->add_msg_if_player( _( "It's too dark to read." ) );
         return std::nullopt;
     }
-    const tripoint_abs_omt center( coords::project_to<coords::omt>( it.get_var( "reveal_map_center",
-                                   p->pos_abs() ) ) );
+
+    const tripoint_abs_ms map_pos_ms = it.get_var( "spawn_location", tripoint_abs_ms::invalid );
+    city_reference closest_city = city_reference::invalid;
+    if( !map_pos_ms.is_invalid() ) {
+        const tripoint_abs_omt map_pos_omt = project_to<coords::omt>( map_pos_ms );
+        const tripoint_abs_sm map_pos = project_to<coords::sm>( map_pos_omt );
+        closest_city = overmap_buffer.closest_city( map_pos );
+    }
+    if( closest_city.city == nullptr ) {
+        p->add_msg_if_player( _( "The %s is unreadable." ), it.tname() );
+        return std::nullopt;
+    }
+
+    const tripoint_abs_omt center( project_to<coords::omt>( closest_city.abs_sm_pos ) );
+
     // Clear highlight on previously revealed OMTs before revealing new ones
     p->map_revealed_omts.clear();
     for( const auto &omt : omt_types ) {
@@ -1476,13 +1489,14 @@ std::optional<int> reveal_map_actor::use( Character *p, item &it, map *,
             reveal_targets( tripoint_abs_omt( center.xy(), z ), omt, 0 );
         }
     }
-    if( !message.empty() ) {
-        p->add_msg_if_player( m_good, "%s", message );
-    }
+
     if( p->map_revealed_omts.empty() ) {
         p->add_msg_if_player( _( "You didn't learn anything new from the %s." ), it.tname() );
+    } else if( !message.empty() ) {
+        p->add_msg_if_player( m_good, "%s", message );
     }
     it.mark_as_used_by_player( *p );
+
     return 0;
 }
 
@@ -1767,12 +1781,6 @@ static void visit_salvage_products( const item &it,
     }
 }
 
-static units::mass proportional_weight( const item &it, int material_portions )
-{
-    int total_portions = std::max( 1, it.type->mat_portion_total );
-    return it.weight() * material_portions / total_portions;
-}
-
 // Helper to determine if there's enough of any material to even produce a result when cut up.
 static bool can_produce_results( const item &it )
 {
@@ -1782,7 +1790,7 @@ static bool can_produce_results( const item &it )
             if( material.count_by_charges() ) {
                 material.charges = 1;
             }
-            if( material.weight() <= proportional_weight( it, mat.second ) ) {
+            if( material.weight() <= material.proportional_weight( mat.second ) ) {
                 return true;
             }
         }
@@ -1847,31 +1855,6 @@ bool salvage_actor::valid_to_cut_up( const Character *const p, const item &it ) 
     return true;
 }
 
-// Find a recipe that can be used to craft item x. Searches craft and uncraft recipes
-// Used only by salvage_actor::cut_up
-static std::optional<recipe> find_uncraft_recipe( const item &x )
-{
-    auto is_valid_uncraft = [&x]( const recipe & curr ) -> bool {
-        return !( curr.obsolete || curr.result() != x.typeId()
-                  || curr.makes_amount() > 1 || curr.is_null() );
-    };
-
-    // Check uncraft first, then crafting recipes if none was found
-    recipe uncraft = recipe_dictionary::get_uncraft( x.typeId() );
-    if( is_valid_uncraft( uncraft ) ) {
-        return uncraft;
-    }
-
-    auto iter = std::find_if( recipe_dict.begin(), recipe_dict.end(),
-    [&]( const std::pair<const recipe_id, recipe> &curr ) {
-        return is_valid_uncraft( curr.second );
-    } );
-    if( iter != recipe_dict.end() ) {
-        return iter->second;
-    }
-    return std::nullopt;
-}
-
 void salvage_actor::cut_up( Character &p, item_location &cut ) const
 {
     map &here = get_map();
@@ -1906,7 +1889,7 @@ void salvage_actor::cut_up( Character &p, item_location &cut ) const
     auto distribute_uniformly = [&mat_to_weight]( const item & x, float num_adjusted ) -> void {
         for( const auto &type : x.made_of() )
         {
-            mat_to_weight[type.first] += proportional_weight( x, type.second ) * num_adjusted;
+            mat_to_weight[type.first] += x.proportional_weight( type.second ) * num_adjusted;
         }
     };
 
@@ -1951,7 +1934,7 @@ void salvage_actor::cut_up( Character &p, item_location &cut ) const
         }
 
         // Try to find an available recipe and "restore" its components
-        std::optional<recipe> uncraft = find_uncraft_recipe( curr );
+        std::optional<recipe> uncraft = curr.find_uncraft_recipe();
         if( uncraft )
         {
             const requirement_data requirements = uncraft->simple_requirements();
@@ -3663,8 +3646,9 @@ int heal_actor::get_stopbleed_level( const Character &healer ) const
 {
     if( bleed > 0 ) {
         /** @EFFECT_FIRSTAID and int_cur make it easier to stop bleeding */
-        float total_bonus = bleed * ( healer.get_skill_level( skill_firstaid ) / 2.0f ) + std::clamp( ( (
-                                healer.int_cur - 10.0f ) / 3.0f ), 0.0f, healer.get_skill_level( skill_firstaid ) / 2.66f );
+        float total_bonus = bleed * ( std::max( 0.1f,
+                                                healer.get_skill_level( skill_firstaid ) / 2.0f ) ) + std::clamp( ( (
+                                                        healer.int_cur - 10.0f ) / 3.0f ), 0.0f, healer.get_skill_level( skill_firstaid ) / 2.66f );
         total_bonus = healer.enchantment_cache->modify_value( enchant_vals::mod::BLEED_STOP_BONUS,
                       total_bonus );
         return round( total_bonus );
@@ -3708,9 +3692,9 @@ int heal_actor::finish_using( Character &healer, Character &patient, item &it,
     };
 
     if( patient.has_effect( effect_bleed, healed ) ) {
-        // small band-aids won't stop big arterial bleeding, but with tourniquet they just might
+        // Small bandaids won't stop big arterial bleeding, but with a tourniquet they just might.
         int pwr = 3 * get_stopbleed_level( healer );
-        if( patient.worn_with_flag( flag_TOURNIQUET,  healed ) ) {
+        if( patient.worn_with_flag( flag_TOURNIQUET, healed ) ) {
             pwr *= 2;
         }
         if( pwr > patient.get_effect_int( effect_bleed, healed ) ) {
@@ -3727,8 +3711,8 @@ int heal_actor::finish_using( Character &healer, Character &patient, item &it,
             }
         } else {
             heal_msg( m_warning,
-                      _( "Your dressing is too ineffective for a bleeding of this extent, and you fail to stop it." ),
-                      _( "The wound still bleeds." ) );
+                      _( "You fumble with the wound, but can't manage to do anything about the bleeding." ),
+                      _( "The wound continues to bleed." ) );
         }
         practice_amount += bleed / 3.0f;
     }
@@ -3737,7 +3721,7 @@ int heal_actor::finish_using( Character &healer, Character &patient, item &it,
             patient.remove_effect( effect_bite, healed );
             heal_msg( m_good, _( "You clean the wound." ), _( "The wound is cleaned." ) );
         } else {
-            heal_msg( m_warning, _( "Your wound still aches." ), _( "The wound still looks bad." ) );
+            heal_msg( m_warning, _( "The wound still looks bad." ), _( "The wound still looks bad." ) );
         }
 
         practice_amount += bite * 3.0f;
@@ -4724,7 +4708,7 @@ void link_up_actor::info( const item &it, std::vector<iteminfo> &dump ) const
         targets_strings.emplace_back( _( "bionic" ) );
     }
     if( targets.count( link_state::ups ) > 0 ) {
-        targets_strings.emplace_back( _( "UPS" ) );
+        targets_strings.emplace_back( _( "power bank" ) );
     }
     if( targets.count( link_state::solarpack ) > 0 ) {
         targets_strings.emplace_back( _( "solar pack" ) );
@@ -4781,6 +4765,11 @@ std::optional<int> link_up_actor::use( Character *p, item &it, map *here,
     }
 
     const bool is_cable_item = it.has_flag( flag_CABLE_SPOOL );
+    if( is_cable_item && targets.count( link_state::bio_cable ) > 0 &&
+        it.has_no_links() ) {
+        it.link().source = link_state::bio_cable;
+        it.update_link_traits();
+    }
     const bool unspooled = it.link_length() == -1;
     const bool has_loose_end = !unspooled && is_cable_item ?
                                it.link_has_state( link_state::no_link ) : it.has_no_links();
@@ -4799,27 +4788,22 @@ std::optional<int> link_up_actor::use( Character *p, item &it, map *here,
                                         string_format( _( "\nAttached to: %s" ), t_veh->name ) : "" );
         if( targets.count( link_state::vehicle_port ) > 0 ) {
             link_menu.addentry( 0, has_loose_end, -1,
-                                _( "Attach to dashboard, electronics control unit or appliance" ) );
+                                _( "Attach to a dashboard, electronics control unit or appliance" ) );
         }
         if( targets.count( link_state::vehicle_battery ) > 0 ) {
-            link_menu.addentry( 1, has_loose_end, -1, _( "Attach to vehicle battery or appliance" ) );
+            link_menu.addentry( 1, has_loose_end, -1, _( "Attach to a vehicle battery or appliance" ) );
         }
         if( targets.count( link_state::vehicle_tow ) > 0 ) {
             link_menu.addentry( 10, has_loose_end, -1, _( "Attach tow cable to towing vehicle" ) );
             link_menu.addentry( 11, has_loose_end, -1, _( "Attach tow cable to towed vehicle" ) );
         }
-        if( targets.count( link_state::bio_cable ) > 0 ) {
-            if( !p->get_remote_fueled_bionic().is_empty() ) {
-                link_menu.addentry( 20, has_loose_end, -1, _( "Attach to Cable Charger System CBM" ) );
-            }
-        }
         if( targets.count( link_state::ups ) > 0 && p->cache_has_item_with( flag_IS_UPS ) ) {
-            link_menu.addentry( 21, has_loose_end, -1, _( "Attach to UPS" ) );
+            link_menu.addentry( 20, has_loose_end, -1, _( "Attach to a power bank" ) );
         }
         if( targets.count( link_state::solarpack ) > 0 ) {
             const bool has_solar_pack_on = p->worn_with_flag( flag_SOLARPACK_ON );
             if( has_solar_pack_on || p->worn_with_flag( flag_SOLARPACK ) ) {
-                link_menu.addentry( 22, has_loose_end && has_solar_pack_on, -1, _( "Attach to solar pack" ) );
+                link_menu.addentry( 21, has_loose_end && has_solar_pack_on, -1, _( "Attach to a solar pack" ) );
             }
         }
         if( !is_cable_item || !can_extend.empty() ) {
@@ -4893,27 +4877,23 @@ std::optional<int> link_up_actor::use( Character *p, item &it, map *here,
         if( targets.count( link_state::vehicle_port ) > 0 ) {
             link_menu.addentry( 0, has_loose_end && !it.link_has_state( link_state::ups ) &&
                                 !it.link_has_state( link_state::solarpack ),
-                                -1, _( "Attach loose end to vehicle controls or appliance" ) );
+                                -1, _( "Attach loose end to vehicle controls or an appliance" ) );
         }
         if( targets.count( link_state::vehicle_battery ) > 0 ) {
             link_menu.addentry( 1, has_loose_end && !it.link_has_state( link_state::ups ) &&
                                 !it.link_has_state( link_state::solarpack ),
-                                -1, _( "Attach loose end to vehicle battery or appliance" ) );
-        }
-        if( targets.count( link_state::bio_cable ) > 0 && !p->get_remote_fueled_bionic().is_empty() ) {
-            link_menu.addentry( 20, has_loose_end && !it.link_has_state( link_state::bio_cable ),
-                                -1, _( "Attach loose end to Cable Charger System CBM" ) );
+                                -1, _( "Attach loose end to a vehicle battery or appliance" ) );
         }
         if( targets.count( link_state::ups ) > 0 && p->cache_has_item_with( flag_IS_UPS ) ) {
-            link_menu.addentry( 21, has_loose_end && it.link_has_state( link_state::bio_cable ),
-                                -1, _( "Attach loose end to UPS" ) );
+            link_menu.addentry( 20, has_loose_end && it.link_has_state( link_state::bio_cable ),
+                                -1, _( "Attach loose end to a power bank" ) );
         }
         if( targets.count( link_state::solarpack ) > 0 ) {
             const bool has_solar_pack_on = p->worn_with_flag( flag_SOLARPACK_ON );
             if( has_solar_pack_on || p->worn_with_flag( flag_SOLARPACK ) ) {
-                link_menu.addentry( 22, has_loose_end && has_solar_pack_on &&
+                link_menu.addentry( 21, has_loose_end && has_solar_pack_on &&
                                     it.link_has_state( link_state::bio_cable ),
-                                    -1, _( "Attach loose end to solar pack" ) );
+                                    -1, _( "Attach loose end to a solar pack" ) );
             }
         }
         if( !can_extend.empty() ) {
@@ -4987,33 +4967,11 @@ std::optional<int> link_up_actor::use( Character *p, item &it, map *here,
     }
 
     if( choice == 20 ) {
-        // Selection: Attach electrical cable to Cable Charger System CBM.
-        if( it.has_no_links() ) {
-            it.link().target = link_state::bio_cable;
-            p->add_msg_if_player( m_info, _( "You attach the cable to your Cable Charger System." ) );
-        } else if( it.link().source == link_state::ups ) {
-            it.link().target = link_state::bio_cable;
-            p->add_msg_if_player( m_good, _( "You are now plugged into the UPS." ) );
-        } else if( it.link().source == link_state::solarpack ) {
-            it.link().target = link_state::bio_cable;
-            p->add_msg_if_player( m_good, _( "You are now plugged into the solar backpack." ) );
-        } else if( it.link().target == link_state::vehicle_port ||
-                   it.link().target == link_state::vehicle_battery ) {
-            it.link().source = link_state::bio_cable;
-            p->add_msg_if_player( m_good, _( "You are now plugged into the vehicle." ) );
-        }
-
-        it.update_link_traits();
-        it.process( *here, p, p->pos_bub( *here ) );
-        p->mod_moves( -move_cost );
-        return 0;
-
-    } else if( choice == 21 ) {
-        // Selection: Attach electrical cable to ups.
+        // Selection: Attach electrical cable to a power bank.
         item_location loc;
         avatar *you = p->as_avatar();
-        const std::string choose_ups = _( "Choose UPS:" );
-        const std::string dont_have_ups = _( "You need an active UPS." );
+        const std::string choose_ups = _( "Choose power bank:" );
+        const std::string dont_have_ups = _( "You need a power bank." );
         auto ups_filter = [&]( const item & itm ) {
             return itm.has_flag( flag_IS_UPS );
         };
@@ -5027,29 +4985,34 @@ std::optional<int> link_up_actor::use( Character *p, item &it, map *here,
         }
 
         if( it.has_no_links() ) {
-            p->add_msg_if_player( m_info, _( "You attach the cable to the UPS." ) );
-        } else if( it.link().target == link_state::bio_cable ) {
-            p->add_msg_if_player( m_good, _( "You are now plugged into the UPS." ) );
+            p->add_msg_if_player( m_info, _( "You attach the cable to the power bank." ) );
+        } else if( it.link().source == link_state::bio_cable ) {
+            p->add_msg_if_player( m_good, _( "You are now plugged into the power bank." ) );
         } else if( it.link().source == link_state::solarpack ) {
-            p->add_msg_if_player( m_good, _( "You link up the UPS and the solar backpack." ) );
+            p->add_msg_if_player( m_good, _( "You link up the power bank and the solar backpack." ) );
         } else if( it.link().target == link_state::vehicle_port ||
                    it.link().target == link_state::vehicle_battery ) {
-            p->add_msg_if_player( m_good, _( "You link up the UPS and the vehicle." ) );
+            p->add_msg_if_player( m_good, _( "You link up the power bank and the vehicle." ) );
         }
 
-        it.link().source = link_state::ups;
+        if( it.link_has_state( link_state::bio_cable ) ) {
+            it.link().target = link_state::ups;
+        } else {
+            it.link().source = link_state::ups;
+        }
         loc->set_var( "cable", "plugged_in" );
         it.update_link_traits();
         it.process( *here, p, p->pos_bub( *here ) );
         p->mod_moves( -move_cost );
         return 0;
+    }
 
-    } else if( choice == 22 ) {
-        // Selection: Attach electrical cable to solar pack.
+    if( choice == 21 ) {
+        // Selection: Attach electrical cable to a solar pack.
         item_location loc;
         avatar *you = p->as_avatar();
         const std::string choose_solar = _( "Choose solar pack:" );
-        const std::string dont_have_solar = _( "You need an unfolded solar pack." );
+        const std::string dont_have_solar = _( "You need a deployed solar pack." );
         auto solar_filter = [&]( const item & itm ) {
             return itm.has_flag( flag_SOLARPACK_ON );
         };
@@ -5064,16 +5027,20 @@ std::optional<int> link_up_actor::use( Character *p, item &it, map *here,
 
         if( it.has_no_links() ) {
             p->add_msg_if_player( m_info, _( "You attach the cable to the solar pack." ) );
-        } else if( it.link().target == link_state::bio_cable ) {
+        } else if( it.link().source == link_state::bio_cable ) {
             p->add_msg_if_player( m_good, _( "You are now plugged into the solar pack." ) );
         } else if( it.link().source == link_state::ups ) {
-            p->add_msg_if_player( m_good, _( "You link up the solar pack and the UPS." ) );
+            p->add_msg_if_player( m_good, _( "You link up the solar pack and the power bank." ) );
         } else if( it.link().target == link_state::vehicle_port ||
                    it.link().target == link_state::vehicle_battery ) {
             p->add_msg_if_player( m_good, _( "You link up the solar pack and the vehicle." ) );
         }
 
-        it.link().source = link_state::solarpack;
+        if( it.link_has_state( link_state::bio_cable ) ) {
+            it.link().target = link_state::solarpack;
+        } else {
+            it.link().source = link_state::solarpack;
+        }
         loc->set_var( "cable", "plugged_in" );
         it.update_link_traits();
         it.process( *here, p, p->pos_bub( *here ) );
@@ -5141,6 +5108,8 @@ std::optional<int> link_up_actor::link_to_veh_app( Character *p, item &it,
 
         if( had_bio_link ) {
             p->add_msg_if_player( m_good, _( "You are now plugged into the %s." ), sel_vp_name );
+            it.link().target = to_ports ? link_state::vehicle_port :
+                               link_state::vehicle_battery;
             it.link().source = link_state::bio_cable;
         } else {
             p->add_msg_if_player( _( "You connect the %1$s to the %2$s." ), it.type_name(), sel_vp_name );
@@ -5466,7 +5435,7 @@ std::optional<int> deploy_tent_actor::use( Character *p, item &it, map *here,
         }
     }
 
-    //checks done start activity:
+    // Checks done start activity:
     tent_placement_activity_actor actor( to_moves<int>( 20_minutes ), direction, radius, it, wall,
                                          floor, floor_center, door_closed );
     get_player_character().assign_activity( actor );

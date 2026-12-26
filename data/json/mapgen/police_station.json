@@ -580,7 +580,9 @@
           "x": [ 2, 8 ],
           "y": [ 14, 19 ]
         }
-      ]
+      ],
+    "items": { "T": { "item": "SUS_toilet", "chance": 70 } },
+    "toilets": { "T": {  } }
     }
   },
   {

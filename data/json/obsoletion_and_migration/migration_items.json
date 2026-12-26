@@ -2689,7 +2689,12 @@
   {
     "type": "MIGRATION",
     "id": "backpack_giant",
-    "replace": "bigback"
+    "replace": "backpack_hiking"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bigback",
+    "replace": "backpack_hiking"
   },
   {
     "type": "MIGRATION",
@@ -3288,6 +3293,11 @@
   },
   {
     "type": "bionic_migration",
+    "from": "bio_membrane",
+    "to": "bio_cable"
+  },
+  {
+    "type": "bionic_migration",
     "from": "bio_fuel_cell_gasoline",
     "to": "bio_cable"
   },
@@ -3305,6 +3315,61 @@
     "type": "bionic_migration",
     "from": "bio_armor_legs",
     "to": "bio_weight"
+  },
+  {
+    "type": "bionic_migration",
+    "from": "bio_emp_armgun",
+    "to": "bio_emp"
+  },
+  {
+    "type": "bionic_migration",
+    "from": "bio_heat_absorb",
+    "to": "bio_cable"
+  },
+  {
+    "type": "bionic_migration",
+    "from": "bio_earplugs",
+    "to": "bio_ears"
+  },
+  {
+    "type": "bionic_migration",
+    "from": "bio_heatsink",
+    "to": "bio_carbon"
+  },
+  {
+    "type": "bionic_migration",
+    "from": "bio_ads",
+    "to": "bio_carbon"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bio_emp_armgun",
+    "replace": "bio_emp"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bio_earplugs",
+    "replace": "bio_ears"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bio_membrane",
+    "replace": "bio_cable"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bio_heatsink",
+    "replace": "bio_carbon"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bio_heat_absorb",
+    "replace": "bio_cable"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bio_ads",
+    "replace": "bio_carbon"
   },
   {
     "type": "MIGRATION",
@@ -4400,5 +4465,220 @@
     "id": "harmonica_holder",
     "type": "MIGRATION",
     "replace": "harmonica"
+  },
+  {
+    "id": "rope_loop",
+    "type": "MIGRATION",
+    "replace": "rope_30"
+  },
+  {
+    "id": "egg_roach_plague",
+    "type": "MIGRATION",
+    "replace": "egg_roach"
+  },
+  {
+    "id": "bolt_wood",
+    "type": "MIGRATION",
+    "replace": "bolt_wood_broadhead"
+  },
+  {
+    "id": "ar_glasses_basic",
+    "type": "MIGRATION",
+    "replace": "smart_glasses"
+  },
+  {
+    "id": "ar_glasses_advanced",
+    "type": "MIGRATION",
+    "replace": "smart_glasses"
+  },
+  {
+    "id": "survivor_dry_duffelbag",
+    "type": "MIGRATION",
+    "replace": "dry_duffelbag"
+  },
+  {
+    "id": "survivor_duffel_bag",
+    "type": "MIGRATION",
+    "replace": "long_duffelbag"
+  },
+  {
+    "id": "survivor_dry_bag",
+    "type": "MIGRATION",
+    "replace": "dry_bag_large"
+  },
+  {
+    "id": "survivor_rig",
+    "type": "MIGRATION",
+    "replace": "chestrig"
+  },
+  {
+    "id": "survivor_runner_pack",
+    "type": "MIGRATION",
+    "replace": "runner_bag"
+  },
+  {
+    "id": "survivor_pack",
+    "type": "MIGRATION",
+    "replace": "backpack"
+  },
+  {
+    "id": "survivor_rucksack",
+    "type": "MIGRATION",
+    "replace": "backpack"
+  },
+  {
+    "id": "survivor_belt_notools",
+    "type": "MIGRATION",
+    "replace": "webbing_belt"
+  },
+  {
+    "id": "survivor_vest",
+    "type": "MIGRATION",
+    "replace": "chestrig"
+  },
+  {
+    "id": "xs_survivor_vest",
+    "type": "MIGRATION",
+    "replace": "xs_chestrig"
+  },
+  {
+    "id": "xl_survivor_vest",
+    "type": "MIGRATION",
+    "replace": "xl_chestrig"
+  },
+  {
+    "id": "survivor_scope",
+    "type": "MIGRATION",
+    "replace": "binoculars"
+  },
+  {
+    "id": "spring_plate",
+    "type": "MIGRATION",
+    "replace": "spring"
+  },
+  {
+    "id": "egg_spider_jumping",
+    "type": "MIGRATION",
+    "replace": "egg_spider_wolf"
+  },
+  {
+    "id": "laptop_screen_lit",
+    "type": "MIGRATION",
+    "replace": "laptop_on"
+  },
+  {
+    "id": "kevlar_shears",
+    "type": "MIGRATION",
+    "replace": "scissors"
+  },
+  {
+    "id": "bundle_rag",
+    "type": "MIGRATION",
+    "replace": "cotton_sheet"
+  },
+  {
+    "id": "bundle_cotton",
+    "type": "MIGRATION",
+    "replace": "cotton_sheet"
+  },
+  {
+    "id": "bundle_leather",
+    "type": "MIGRATION",
+    "replace": "leather_sheet"
+  },
+  {
+    "id": "bundle_nylon",
+    "type": "MIGRATION",
+    "replace": "nylon_sheet"
+  },
+  {
+    "id": "bundle_wool",
+    "type": "MIGRATION",
+    "replace": "felt_sheet"
+  },
+  {
+    "id": "bundle_plank",
+    "type": "MIGRATION",
+    "replace": "2x4"
+  },
+  {
+    "id": "bundle_rebar",
+    "type": "MIGRATION",
+    "replace": "rebar"
+  },
+  {
+    "id": "bundle_pipe",
+    "type": "MIGRATION",
+    "replace": "pipe"
+  },
+  {
+    "id": "bundle_copper_pipe",
+    "type": "MIGRATION",
+    "replace": "cu_pipe"
+  },
+  {
+    "id": "bundle_branch",
+    "type": "MIGRATION",
+    "replace": "stick"
+  },
+  {
+    "id": "bundle_branch_long",
+    "type": "MIGRATION",
+    "replace": "stick_long"
+  },
+  {
+    "id": "bundle_javelin",
+    "type": "MIGRATION",
+    "replace": "javelin"
+  },
+  {
+    "id": "gatling_mech_laser",
+    "type": "MIGRATION",
+    "replace": "recon_mech_laser"
+  },
+  {
+    "id": "gatling_mech_laser_single",
+    "type": "MIGRATION",
+    "replace": "recon_mech_laser_single"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "alloy_plate",
+    "replace": "steel_plate"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "alloy_sheet",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "vehicle_part_migration",
+    "from": "plating_superalloy",
+    "to": "plating_steel"
+  },
+  {
+    "type": "vehicle_part_migration",
+    "from": "superalloy_ram",
+    "to": "ram_steel"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "char_kiln",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "kiln_lit",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "kiln_done",
+    "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "kiln_full",
+    "replace": "sheet_metal"
   }
 ]

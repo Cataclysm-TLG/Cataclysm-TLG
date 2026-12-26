@@ -585,7 +585,7 @@
     "power": "484705 W",
     "energy_consumption": "200000 W",
     "breaks_into": [
-      { "item": "alloy_plate", "count": [ 1, 2 ] },
+      { "item": "steel_plate", "count": [ 1, 2 ] },
       { "item": "steel_chunk", "count": [ 45, 58 ] },
       { "item": "steel_fragment", "count": [ 45, 58 ] },
       { "item": "scrap", "count": [ 45, 58 ] }
@@ -612,7 +612,7 @@
     "power": "1416830 W",
     "energy_consumption": "3740431 W",
     "breaks_into": [
-      { "item": "alloy_plate", "count": [ 2, 4 ] },
+      { "item": "steel_plate", "count": [ 2, 4 ] },
       { "item": "steel_chunk", "count": [ 50, 65 ] },
       { "item": "steel_fragment", "count": [ 50, 65 ] },
       { "item": "scrap", "count": [ 50, 65 ] }
@@ -639,7 +639,7 @@
     "power": "4474199 W",
     "energy_consumption": "17896796 W",
     "breaks_into": [
-      { "item": "alloy_plate", "count": [ 4, 6 ] },
+      { "item": "steel_plate", "count": [ 4, 6 ] },
       { "item": "steel_chunk", "count": [ 100, 120 ] },
       { "item": "steel_fragment", "count": [ 100, 120 ] },
       { "item": "scrap", "count": [ 100, 120 ] }

@@ -451,7 +451,7 @@
       },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "6 m", "using": [ [ "repair_welding_standard", 5 ] ] }
     },
-    "flags": [ "ROOF" ],
+    "flags": [ "ROOF", "SIMPLE_PART" ],
     "breaks_into": "ig_vp_sheet_metal",
     "damage_reduction": { "all": 20 },
     "variants": [ { "symbols": "#", "symbols_broken": "#" } ]
@@ -832,7 +832,7 @@
       "removal": { "skills": [ [ "fabrication", 1 ] ], "time": "15 m", "using": [ [ "vehicle_nail_removal", 1 ] ] },
       "repair": { "skills": [ [ "fabrication", 1 ] ], "time": "30 m", "using": [ [ "adhesive", 2 ] ] }
     },
-    "flags": [ "CARGO", "BOARDABLE", "COVERED", "LOCKABLE_CARGO", "CARGO_PASSABLE" ],
+    "flags": [ "CARGO", "BOARDABLE", "COVERED", "LOCKABLE_CARGO", "CARGO_PASSABLE", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "splinter", "count": [ 3, 5 ] }, { "item": "nail", "charges": [ 10, 15 ] } ],
     "damage_reduction": { "all": 5 },
     "variants": [ { "symbols": "o", "symbols_broken": "#" } ]
@@ -878,7 +878,7 @@
       "removal": { "skills": [ [ "fabrication", 2 ] ], "time": "15 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "repair": { "skills": [ [ "fabrication", 2 ] ], "time": "15 m", "using": [ [ "adhesive", 2 ] ] }
     },
-    "flags": [ "CARGO", "OBSTACLE", "FLAT_SURF", "WORKBENCH" ],
+    "flags": [ "CARGO", "OBSTACLE", "FLAT_SURF", "WORKBENCH", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "2x4", "prob": 5 }, { "item": "splinter", "count": [ 4, 8 ] }, { "item": "nail", "charges": [ 4, 7 ] } ],
     "workbench": { "multiplier": 1.1, "mass": "150000 g", "volume": "20 L" },
     "damage_reduction": { "all": 24 },
@@ -901,7 +901,7 @@
       "removal": { "skills": [ [ "fabrication", 2 ] ], "time": "15 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "repair": { "skills": [ [ "fabrication", 2 ] ], "time": "15 m", "using": [ [ "adhesive", 2 ] ] }
     },
-    "flags": [ "CARGO", "OBSTACLE", "FLAT_SURF", "WORKBENCH" ],
+    "flags": [ "CARGO", "OBSTACLE", "FLAT_SURF", "WORKBENCH", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "2x4", "prob": 5 }, { "item": "splinter", "count": [ 4, 8 ] }, { "item": "nail", "charges": [ 4, 7 ] } ],
     "workbench": { "multiplier": 1.1, "mass": "150000 g", "volume": "20 L" },
     "damage_reduction": { "all": 16 },
@@ -1229,7 +1229,7 @@
     "bonus": 10,
     "folded_volume": "2 L",
     "item": "pedal_extenders",
-    "flags": [ "IGNORE_HEIGHT_REQUIREMENT", "ON_CONTROLS", "NO_COVER" ],
+    "flags": [ "IGNORE_HEIGHT_REQUIREMENT", "ON_CONTROLS", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [
       { "item": "rubber_tire_chunk", "count": [ 0, 1 ] },
       { "item": "rubber_tire_chunk", "count": [ 0, 8 ] },
@@ -1249,7 +1249,7 @@
     "bonus": 10,
     "folded_volume": "2 L",
     "item": "pedal_extenders_makeshift",
-    "flags": [ "IGNORE_HEIGHT_REQUIREMENT", "ON_CONTROLS", "NO_COVER" ],
+    "flags": [ "IGNORE_HEIGHT_REQUIREMENT", "ON_CONTROLS", "NO_COVER", "SIMPLE_PART" ],
     "requirements": {
       "install": { "skills": [ [ "mechanics", 1 ] ], "time": "350 s", "components": [ [ [ "duct_tape", 25 ] ] ] },
       "repair": { "skills": [ [ "mechanics", 1 ] ], "time": "80 s", "using": [ [ "adhesive", 1 ] ] }
@@ -1446,7 +1446,7 @@
       },
       "repair": { "skills": [ [ "mechanics", 3 ] ], "time": "10 m", "using": [ [ "repair_welding_standard", 2 ] ] }
     },
-    "flags": [ "MUFFLER", "NO_COVER" ],
+    "flags": [ "MUFFLER", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [
       { "item": "steel_chunk", "count": [ 1, 3 ] },
       { "item": "steel_fragment", "count": [ 2, 4 ] },
@@ -1787,7 +1787,7 @@
       "removal": { "skills": [ [ "mechanics", 1 ] ], "time": "150 s", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 1 ] ], "time": "20 s", "using": [ [ "adhesive", 1 ] ] }
     },
-    "flags": [ "HORN", "NO_COVER" ],
+    "flags": [ "HORN", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "scrap_aluminum", "prob": 10 }, { "item": "plastic_chunk", "prob": 35 } ],
     "variants": [ { "symbols": "*", "symbols_broken": "*" } ]
   },
@@ -1807,7 +1807,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "150 s", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "20 s", "using": [ [ "adhesive", 1 ], [ "soldering_standard", 1 ] ] }
     },
-    "flags": [ "HORN", "NO_COVER" ],
+    "flags": [ "HORN", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "scrap", "count": [ 0, 2 ] }, { "item": "plastic_chunk", "count": [ 1, 2 ] } ],
     "variants": [ { "symbols": "*", "symbols_broken": "*" } ]
   },
@@ -1827,7 +1827,7 @@
       "removal": { "skills": [ [ "mechanics", 1 ] ], "time": "150 s", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 1 ] ], "time": "20 s", "using": [ [ "adhesive", 1 ], [ "soldering_standard", 2 ] ] }
     },
-    "flags": [ "HORN", "NO_COVER" ],
+    "flags": [ "HORN", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [
       { "item": "steel_fragment", "prob": 50 },
       { "item": "scrap", "count": [ 0, 2 ] },
@@ -1852,7 +1852,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "150 s", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "20 s", "using": [ [ "adhesive", 1 ], [ "soldering_standard", 1 ] ] }
     },
-    "flags": [ "BEEPER", "ODDTURN", "NO_COVER" ],
+    "flags": [ "BEEPER", "ODDTURN", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": "ig_vp_device",
     "variants": [ { "symbols": "*", "symbols_broken": "*" } ]
   },
@@ -1961,7 +1961,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "30 m", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 4 ] ], "time": "30 m", "using": [ [ "adhesive", 1 ], [ "soldering_standard", 8 ] ] }
     },
-    "flags": [ "INTERNAL", "RECHARGE", "NO_COVER" ],
+    "flags": [ "INTERNAL", "RECHARGE", "NO_COVER", "SIMPLE_PART" ],
     "folded_volume": "2 L",
     "breaks_into": [
       { "item": "steel_fragment", "count": [ 0, 2 ] },
@@ -2027,7 +2027,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "30 m", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 3 ] ], "time": "30 m", "using": [ [ "adhesive", 1 ], [ "soldering_standard", 1 ] ] }
     },
-    "flags": [ "CHIMES", "ENABLED_DRAINS_EPOWER", "NO_COVER" ],
+    "flags": [ "CHIMES", "ENABLED_DRAINS_EPOWER", "NO_COVER", "SIMPLE_PART" ],
     "location": "on_roof",
     "breaks_into": [
       { "item": "scrap", "count": [ 3, 5 ] },
@@ -2052,7 +2052,7 @@
     "description": "Thick copper cable with leads on either end.  Attach one end to one vehicle and the other to another, and you can transfer electrical power between the two.",
     "item": "jumper_cable",
     "requirements": { "removal": { "time": "5 s" } },
-    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER" ],
+    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "cable", "charges": [ 10, 30 ] }, { "item": "plastic_chunk", "count": [ 1, 2 ] } ],
     "variants": [ { "symbols": "{", "symbols_broken": "*" } ]
   },
@@ -2070,7 +2070,7 @@
     "description": "A long orange extension cord for connecting appliances.  Currently plugged in.",
     "item": "extension_cable",
     "requirements": { "removal": { "time": "5 s" } },
-    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER" ],
+    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "cable", "charges": [ 45, 90 ] }, { "item": "plastic_chunk", "count": [ 2, 3 ] } ],
     "variants": [ { "symbols": "{", "symbols_broken": "*" } ]
   },
@@ -2088,7 +2088,7 @@
     "description": "An extra long 30 m orange extension cord for connecting outdoor appliances.  Currently plugged in.",
     "item": "long_extension_cable",
     "requirements": { "removal": { "time": "5 s" } },
-    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER" ],
+    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "cable", "charges": [ 135, 270 ] }, { "item": "plastic_chunk", "count": [ 4, 6 ] } ],
     "variants": [ { "symbols": "{", "symbols_broken": "*" } ]
   },
@@ -2122,7 +2122,7 @@
     "description": "A heavy-duty tow cable, if the other end was attached to another vehicle, it could pull it.",
     "item": "hd_tow_cable",
     "requirements": { "removal": { "time": "5 s" } },
-    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "TOW_CABLE", "NO_COVER" ],
+    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "TOW_CABLE", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [
       { "item": "steel_chunk", "count": [ 5, 10 ] },
       { "item": "steel_fragment", "count": [ 7, 14 ] },
@@ -2144,7 +2144,7 @@
     "durability": 120,
     "item": "jumper_cable_debug",
     "requirements": { "removal": { "time": "5 s" } },
-    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER" ],
+    "flags": [ "NO_INSTALL_HIDDEN", "UNMOUNT_ON_DAMAGE", "POWER_TRANSFER", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "jumper_cable_debug" } ],
     "variants": [ { "symbols": "{", "symbols_broken": "*" } ]
   },
@@ -2410,7 +2410,7 @@
   {
     "type": "vehicle_part",
     "id": "vehicle_clock",
-    "name": { "str": "makeshift clock" },
+    "name": { "str": "clock" },
     "categories": [ "other" ],
     "broken_color": "dark_gray",
     "durability": 20,
@@ -2422,7 +2422,7 @@
       "removal": { "skills": [ [ "mechanics", 1 ] ], "time": "150 s", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 1 ] ], "time": "20 s", "using": [ [ "adhesive", 1 ] ] }
     },
-    "flags": [ "WATCH", "ALARMCLOCK", "SIMPLE_PART", "NO_COVER" ],
+    "flags": [ "WATCH", "ALARMCLOCK", "SIMPLE_PART", "NO_COVER", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "scrap", "prob": 50 } ],
     "damage_reduction": { "bash": 5 },
     "variants": [ { "symbols": ":", "symbols_broken": ";" } ]
@@ -2446,7 +2446,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "3 m", "using": [ [ "vehicle_nail_removal", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "6 m", "using": [ [ "adhesive", 2 ] ] }
     },
-    "flags": [ "FUNNEL" ],
+    "flags": [ "FUNNEL", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "leather_patch", "count": [ 1, 2 ] } ],
     "variants": [ { "symbols": "V", "symbols_broken": "*" } ]
   },
@@ -2469,7 +2469,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "3 m", "using": [ [ "vehicle_nail_removal", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 3 ] ], "time": "6 m", "using": [ [ "adhesive", 2 ] ] }
     },
-    "flags": [ "FUNNEL" ],
+    "flags": [ "FUNNEL", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "birchbark", "count": [ 1, 2 ] } ],
     "variants": [ { "symbols": "V", "symbols_broken": "*" } ]
   },
@@ -2492,7 +2492,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "3 m", "using": [ [ "vehicle_nail_removal", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "6 m", "using": [ [ "adhesive", 2 ] ] }
     },
-    "flags": [ "FUNNEL" ],
+    "flags": [ "FUNNEL", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "plastic_chunk", "count": [ 1, 2 ] } ],
     "variants": [ { "symbols": "V", "symbols_broken": "*" } ]
   },
@@ -2513,7 +2513,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "3 m", "using": [ [ "vehicle_screw", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "6 m", "using": [ [ "adhesive", 1 ] ] }
     },
-    "flags": [ "FUNNEL" ],
+    "flags": [ "FUNNEL", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "plastic_chunk", "count": [ 1, 2 ] } ],
     "variants": [ { "symbols": "V", "symbols_broken": "*" } ]
   },
@@ -2534,7 +2534,7 @@
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "2 m", "using": [ [ "vehicle_weld_removal", 1 ] ] },
       "repair": { "skills": [ [ "mechanics", 2 ] ], "time": "1 m", "using": [ [ "repair_welding_standard", 1 ] ] }
     },
-    "flags": [ "FUNNEL" ],
+    "flags": [ "FUNNEL", "SIMPLE_PART" ],
     "breaks_into": [ { "item": "scrap", "count": [ 8, 12 ] } ],
     "damage_reduction": { "all": 12 },
     "variants": [ { "symbols": "V", "symbols_broken": "*" } ]

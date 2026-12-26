@@ -121,7 +121,7 @@
         { "item": "SUS_bathroom_medicine", "chance": 20 },
         { "item": "harddrugs", "chance": 2 }
       ],
-      "t": { "item": "SUS_toilet", "chance": 50 }
+      "t": { "item": "SUS_toilet", "chance": 70 }
     }
   },
   {

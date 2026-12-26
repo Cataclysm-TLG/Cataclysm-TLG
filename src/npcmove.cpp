@@ -81,6 +81,7 @@
 #include "player_activity.h"
 #include "projectile.h"
 #include "ranged.h"
+#include "regional_settings.h"
 #include "ret_val.h"
 #include "rng.h"
 #include "sleep.h"
@@ -168,6 +169,7 @@ static const itype_id itype_water_clean( "water_clean" );
 
 static const json_character_flag json_flag_CANNIBAL( "CANNIBAL" );
 static const json_character_flag json_flag_BLOODFEEDER( "BLOODFEEDER" );
+static const json_character_flag json_flag_IMMUNE_SPOIL( "IMMUNE_SPOIL" );
 static const json_character_flag json_flag_PARAIMMUNE( "PARAIMMUNE" );
 
 static const npc_class_id NC_EVAC_SHOPKEEP( "NC_EVAC_SHOPKEEP" );
@@ -179,9 +181,12 @@ static const string_id<behavior::node_t> behavior_node_t_npc_decision( "npc_deci
 static const string_id<behavior::node_t> behavior_node_t_npc_needs( "npc_needs" );
 
 static const trait_id trait_ALCMET( "ALCMET" );
+static const trait_id trait_EATDEAD( "EATDEAD" );
 static const trait_id trait_GOURMAND( "GOURMAND" );
 static const trait_id trait_IGNORE_SOUND( "IGNORE_SOUND" );
 static const trait_id trait_RETURN_TO_START_POS( "RETURN_TO_START_POS" );
+static const trait_id trait_SAPROPHAGE( "SAPROPHAGE" );
+static const trait_id trait_SAPROVORE( "SAPROVORE" );
 
 static const vitamin_id vitamin_ethanol( "ethanol" );
 static const vitamin_id vitamin_human_flesh_vitamin( "human_flesh_vitamin" );
@@ -333,11 +338,11 @@ const std::vector<bionic_id> weapon_cbms = { {
 
 const int avoidance_vehicles_radius = 5;
 
-bool good_for_pickup( const item &it, npc &who, const tripoint_bub_ms &there )
+bool good_for_pickup( const item &it, npc &who )
 {
     return who.can_take_that( it ) &&
            who.wants_take_that( it ) &&
-           who.would_take_that( it, there );
+           who.would_take_that( it );
 }
 
 } // namespace
@@ -609,7 +614,12 @@ float npc::evaluate_character( const Character &candidate, bool my_gun, bool ene
     bool candidate_gun = candidate.get_wielded_item() && candidate.get_wielded_item()->is_gun();
     const item &candidate_weap = candidate.get_wielded_item() ? *candidate.get_wielded_item() :
                                  null_item_reference();
-    double candidate_weap_val = candidate.weapon_value( candidate_weap );
+    double candidate_weap_val;
+    if( candidate_weap.is_null() ) {
+        candidate_weap_val = candidate.unarmed_value();
+    } else {
+        candidate_weap_val = candidate.weapon_value( candidate_weap );
+    }
     float candidate_health =  candidate.hp_percentage() / 100.0f;
     float armour = estimate_armour( candidate );
     float speed = std::max( 0.25f, candidate.get_speed() / 100.0f );
@@ -645,8 +655,8 @@ float npc::evaluate_character( const Character &candidate, bool my_gun, bool ene
     threat += my_gun && enemy ? candidate.get_dodge() / 2.0f : candidate.get_dodge();
     threat += armour;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_cyan>evaluate_character </color><color_light_gray>%s assesses %s's defense value as %1.2f.</color>",
-                   name, candidate.disp_name(), threat );
+                   "<color_cyan>evaluate_character </color><color_light_gray>%s assesses %s defense value as %1.2f.</color>",
+                   name, candidate.disp_name( true ), threat );
 
     if( enemy && candidate_gun && !my_gun ) {
         add_msg_debug( debugmode::DF_NPC_COMBATAI,
@@ -656,12 +666,12 @@ float npc::evaluate_character( const Character &candidate, bool my_gun, bool ene
     }
     threat += candidate_weap_val;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s assesses %s's weapon value as %1.2f.</color>",
-                   name, candidate.disp_name(), candidate_weap_val );
+                   "<color_light_gray>%s assesses %s weapon value as %1.2f.</color>",
+                   name, candidate.disp_name( true ), candidate_weap_val );
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s assesses</color> %s's threat: %1.2f <color_light_gray>before personality and situation changes.</color>",
+                   "<color_light_gray>%s assesses</color> %s threat: %1.2f <color_light_gray>before personality and situation changes.</color>",
                    name,
-                   candidate.disp_name(), threat );
+                   candidate.disp_name( true ), threat );
     if( enemy ) {
         threat -= static_cast<float>( personality.aggression );
     } else {
@@ -670,23 +680,23 @@ float npc::evaluate_character( const Character &candidate, bool my_gun, bool ene
 
     threat *= speed;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s scales %s's threat by %1.0f%% based on speed.</color>",
-                   name, candidate.disp_name(), speed * 100.0f );
+                   "<color_light_gray>%s scales %s threat by %1.0f%% based on speed.</color>",
+                   name, candidate.disp_name( true ), speed * 100.0f );
     threat *= candidate_health;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s scales %s's threat by %1.0f%% based on remaining health.</color>", name,
-                   candidate.disp_name(), candidate_health * 100.0f );
+                   "<color_light_gray>%s scales %s threat by %1.0f%% based on remaining health.</color>", name,
+                   candidate.disp_name( true ), candidate_health * 100.0f );
 
     if( is_fleeing ) {
         threat *= 0.5f;
         add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                       "<color_light_gray>%s scales %s's threat by 50%% because they're running away.</color>", name,
-                       candidate.disp_name() );
+                       "<color_light_gray>%s scales %s threat by 50%% because they're running away.</color>", name,
+                       candidate.disp_name( true ) );
     }
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s sets </color>%s's threat: %1.2f <color_light_gray>before perception randomization.</color>",
+                   "<color_light_gray>%s sets </color>%s threat: %1.2f <color_light_gray>before perception randomization.</color>",
                    name,
-                   candidate.disp_name(), threat );
+                   candidate.disp_name( true ), threat );
     // the math for perception fuzz is this way to make it more human readable because I kept making silly errors.
     // I hope this helps you too. If not, well, sorry bud.
     // Anyway the higher your perception gets the more accurate and predictable your rating is.
@@ -695,14 +705,14 @@ float npc::evaluate_character( const Character &candidate, bool my_gun, bool ene
     int perception_factor = rng( -10, 10 ) * perception_inverted;
 
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s randomizes %s's threat by %1.1f%% based on perception factor %i.</color>  Final threat %1.2f",
-                   name, candidate.disp_name(), threat * perception_factor / 1000.0f, perception_factor,
+                   "<color_light_gray>%s randomizes %s threat by %1.1f%% based on perception factor %i.</color>  Final threat %1.2f",
+                   name, candidate.disp_name( true ), threat * perception_factor / 1000.0f, perception_factor,
                    threat +  threat * perception_factor / 1000.0f );
     threat += threat * perception_factor / 1000.0f;
 
-    add_msg_debug( debugmode::DF_NPC, "<color_light_gray>%s assesses </color>%s's final threat: %1.2f",
+    add_msg_debug( debugmode::DF_NPC, "<color_light_gray>%s assesses </color>%s final threat: %1.2f",
                    name,
-                   candidate.disp_name(),
+                   candidate.disp_name( true ),
                    threat );
     return std::min( threat, NPC_CHARACTER_DANGER_MAX );
 }
@@ -711,6 +721,7 @@ float npc::evaluate_self( bool my_gun )
 {
     float threat = 0.0f;
     const double &my_weap_val = ai_cache.my_weapon_value;
+    const double &my_unarmed_val = ai_cache.my_unarmed_value;
     // the worse pain the NPC is in, the more likely they are to overestimate the severity of their injuries.
     // the more perceptive they are, the more they're able to see how bad it really is.
     // Randomize it such that it becomes more swingy as their emotions and pain grow higher.
@@ -745,10 +756,11 @@ float npc::evaluate_self( bool my_gun )
                    "<color_light_green>evaluate_self </color><color_light_gray>%s assesses own defense value as %1.2f.</color>",
                    name, threat );
 
-    threat += my_weap_val;
+    double my_best_val = std::max( my_weap_val, my_unarmed_val );
+    threat += my_best_val;
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
-                   "<color_light_gray>%s assesses own weapon value as %1.2f.",
-                   name, my_weap_val );
+                   "<color_light_gray>%s assesses own melee value as %1.2f.",
+                   name, my_best_val );
 
     threat += static_cast<float>( personality.bravery + personality.aggression );
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
@@ -782,8 +794,8 @@ float npc::estimate_armour( const Character &candidate ) const
         armour_step += candidate.get_armor_type( damage_stab, part_id );
         armour_step += candidate.get_armor_type( damage_bullet, part_id );
         add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                       "<color_light_gray>%s: %s's armour value for %s rated as %i.</color>", name,
-                       candidate.disp_name(), body_part_name( part_id ), armour_step );
+                       "<color_light_gray>%s: %s armour value for %s rated as %i.</color>", name,
+                       candidate.disp_name( true ), body_part_name( part_id ), armour_step );
         if( part_id == bodypart_id( "head" ) || part_id == bodypart_id( "torso" ) ) {
             armour_step *= 4;
             number_of_parts += 3;
@@ -794,8 +806,8 @@ float npc::estimate_armour( const Character &candidate ) const
     armour /= number_of_parts;
 
     add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                   "<color_light_gray>%s rates </color>%s's total armour value: %1.2f.", name,
-                   candidate.disp_name(), armour );
+                   "<color_light_gray>%s rates </color>%s total armour value: %1.2f.", name,
+                   candidate.disp_name( true ), armour );
     // this is a value we could easily cache.
     // I don't know how to do that, I'm supposed to be a writer.
     return armour;
@@ -1384,6 +1396,7 @@ void npc::regen_ai_cache()
     ai_cache.total_danger = 0.0f;
     item &weapon = get_wielded_item() ? *get_wielded_item() : null_item_reference();
     ai_cache.my_weapon_value = weapon_value( weapon );
+    ai_cache.my_unarmed_value = unarmed_value();
     ai_cache.dangerous_explosives = find_dangerous_explosives();
     mem_combat.formation_distance = -1;
 
@@ -1478,7 +1491,7 @@ void npc::move()
     }
 
     Character &player_character = get_player_character();
-    //faction opinion determines if it should consider you hostile
+    // Faction opinion determines if it should consider you hostile.
     if( !is_enemy() && guaranteed_hostile() && sees( here, player_character ) ) {
         if( is_player_ally() ) {
             mutiny();
@@ -3389,9 +3402,13 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
             return;
         }
 
+        // FIXME: Unify avatar/npc behavior, filter "I want to go attack a monster
+        // but I'm following avatar at 2/4 paces and am not allowed to do my own pathing"
         if( critter->is_avatar() ) {
             if( sees( here, *critter ) ) {
-                say( chat_snippets().snip_let_me_pass.translated() );
+                if( one_in( 10 ) ) {
+                    say( chat_snippets().snip_let_me_pass.translated() );
+                }
             } else {
                 stumble_invis( *critter );
             }
@@ -3413,7 +3430,9 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
             // other npcs should not try to move into this npc anymore,
             // so infinite loop can be avoided.
             realnomove->insert( pos );
-            say( chat_snippets().snip_let_me_pass.translated() );
+            if( one_in( 10 ) ) {
+                say( chat_snippets().snip_let_me_pass.translated() );
+            }
             np->move_away_from( pos, true, realnomove );
             // if we moved NPC, readjust their path, so NPCs don't jostle each other out of their activity paths.
             if( np->attitude == NPCATT_ACTIVITY ) {
@@ -3614,8 +3633,7 @@ void npc::avoid_friendly_fire()
 
     tripoint_bub_ms center = midpoint_round_to_nearest( fr_pts );
 
-    std::vector<tripoint_bub_ms> candidates = closest_points_first( pos_bub(), 1 );
-    candidates.erase( candidates.begin() );
+    std::vector<tripoint_bub_ms> candidates = closest_points_first( pos_bub(), 1, 1 );
     std::sort( candidates.begin(), candidates.end(),
     [&tar, &center]( const tripoint_bub_ms & l, const tripoint_bub_ms & r ) {
         return ( trig_dist( l, tar ) - trig_dist( l, center ) ) <
@@ -3935,10 +3953,10 @@ void npc::find_item()
     fetching_item = false;
     wanted_item = {};
     int best_value = minimum_item_value();
-    // Not perfect, but has to mirror pickup code
+    // Not perfect, but has to mirror pickup code.
     units::volume volume_allowed = volume_capacity() - volume_carried();
     units::mass   weight_allowed = weight_capacity() - weight_carried();
-    // For some reason range limiting by vision doesn't work properly
+    // For some reason range limiting by vision doesn't work properly.
     const int range = 6;
     //int range = sight_range( g->light_level( posz() ) );
     //range = std::max( 1, std::min( 12, range ) );
@@ -3952,7 +3970,7 @@ void npc::find_item()
     const auto consider_item =
         [&best_value, this]
     ( const item & it, const tripoint_bub_ms & p ) {
-        if( ::good_for_pickup( it, *this, p ) ) {
+        if( ::good_for_pickup( it, *this ) ) {
             wanted_item_pos = p;
             best_value = has_item_whitelist() ? 1000 : value( it );
             return true;
@@ -3962,11 +3980,11 @@ void npc::find_item()
     };
 
     map &here = get_map();
-    // Harvest item doesn't exist, so we'll be checking by its name
+    // Harvest item doesn't exist, so we'll be checking by its name.
     std::string wanted_name;
     const auto consider_terrain =
     [ this, volume_allowed, &wanted_name, &here ]( const tripoint_bub_ms & p ) {
-        // We only want to pick plants when there are no items to pick
+        // We only want to pick plants when there are no items to pick.
         if( !has_item_whitelist() || wanted_item.get_item() != nullptr || !wanted_name.empty() ||
             volume_allowed < 250_ml ) {
             return;
@@ -3983,8 +4001,8 @@ void npc::find_item()
     };
 
     for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), range ) ) {
-        // TODO: Make this sight check not overdraw nearby tiles
-        // TODO: Optimize that zone check
+        // TODO: Make this sight check not overdraw nearby tiles.
+        // TODO: Optimize that zone check.
         if( is_player_ally() && g->check_zone( zone_type_NO_NPC_PICKUP, p ) ) {
             add_msg_debug( debugmode::DF_NPC_ITEMAI,
                            "%s didn't pick up an item because it's in a no-pickup zone.", name );
@@ -4114,7 +4132,7 @@ void npc::pick_up_item()
     // Check: Is the item owned? Has the situation changed since we last moved? Am 'I' now
     // standing in front of the shopkeeper/player that I am about to steal from?
     if( wanted_item ) {
-        if( !::good_for_pickup( *wanted_item, *this, wanted_item_pos ) ) {
+        if( !::good_for_pickup( *wanted_item, *this ) ) {
             add_msg_debug( debugmode::DF_NPC_ITEMAI,
                            "%s canceling pickup - situation changed since they decided to take item", get_name() );
             fetching_item = false;
@@ -4218,9 +4236,7 @@ std::list<item> npc_pickup_from_stack( npc &who, T &items )
 bool npc::can_take_that( const item &it )
 {
     bool good = false;
-
     auto weight_allowed = weight_capacity() - weight_carried();
-
     if( !it.made_of_from_type( phase_id::LIQUID ) && ( it.weight() <= weight_allowed ) &&
         can_stash( it ) ) {
         good = true;
@@ -4232,40 +4248,31 @@ bool npc::can_take_that( const item &it )
 bool npc::wants_take_that( const item &it )
 {
     bool good = false;
-    int min_value = minimum_item_value();
-    const bool whitelisting = has_item_whitelist();
-
     item &weap = get_wielded_item() ? *get_wielded_item() : null_item_reference();
-    if( ( ( !whitelisting && value( it ) > min_value ) || item_whitelisted( it ) ) ||
-        weapon_value( it ) > weapon_value( weap ) ) {
+    double melee_value = 0.0;
+    // TODO: Add a rule about fighting barehanded always, never, or according to what the NPC thinks best.
+    if( weap.is_null() ) {
+        melee_value = unarmed_value();
+    } else {
+        melee_value = weapon_value( weap );
+    }
+    if( item_whitelisted( it ) || weapon_value( it ) > melee_value ) {
         good = true;
     }
-
     return good;
 }
 
-bool npc::would_take_that( const item &it, const tripoint_bub_ms &p )
+bool npc::would_take_that( const item &it )
 {
-    const map &here = get_map();
-
     const bool is_stealing = !it.is_owned_by( *this, true );
     if( !is_stealing ) {
         return true;
     }
     Character &player = get_player_character();
-    // Actual numeric relations are only relative to player faction
+    // Actual numeric relations are only relative to player faction.
     if( it.is_owned_by( player ) ) {
         bool would_always_steal = false;
-        int stealing_threshold = 10;
-        // Trust = less likely to steal. Distrust? more likely!
-        stealing_threshold += ( get_faction()->trusts_u / 5 );
-        // We've already decided we want the item. So the primary motivator for stealing is aggression, not hoarding.
-        stealing_threshold -= personality.aggression;
-        stealing_threshold -= static_cast<int>( personality.collector / 3 );
-        if( stealing_threshold < 0 ) {
-            would_always_steal = true;
-        }
-        // Anyone willing to kill you no longer cares for your property rights
+        // Anyone willing to kill you no longer cares for your property rights.
         if( has_faction_relationship( player, npc_factions::relationship::kill_on_sight ) ) {
             would_always_steal = true;
         }
@@ -4274,36 +4281,8 @@ bool npc::would_take_that( const item &it, const tripoint_bub_ms &p )
                            it.tname() );
             return true;
         }
-
-        /*Handle player and follower vision*/
-        viewer &player_view = get_player_view();
-        if( player_view.sees( here, this->pos_bub( here ) ) || player_view.sees( here,  p ) ) {
-            return false;
-        }
-        std::vector<npc *> followers;
-        for( const character_id &elem : g->get_follower_list() ) {
-            shared_ptr_fast<npc> npc_to_get = overmap_buffer.find_npc( elem );
-            if( !npc_to_get ) {
-                continue;
-            }
-            npc *npc_to_add = npc_to_get.get();
-            followers.push_back( npc_to_add );
-        }
-        for( npc *&elem : followers ) {
-            if( elem->sees( here, this->pos_bub( here ) ) || elem->sees( here,  p ) ) {
-                return false;
-            }
-        }
-        //Fallthrough, no consequences if you won't be caught!
-        add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                       "%s attempting to steal %s (owned by player) because it isn't guarded.",
-                       get_name(), it.tname() );
-        return true;
     }
-
-
-    // Currently always willing to steal from other NPCs
-    return true;
+    return false;
 }
 
 std::list<item> npc::pick_up_item_map( const tripoint_bub_ms &where )
@@ -4321,15 +4300,16 @@ std::list<item> npc::pick_up_item_vehicle( vehicle &veh, int part_index )
 bool npc::find_corpse_to_pulp()
 {
     map &here = get_map();
+    if( is_hallucination() ) {
+        return false;
+    }
 
-    Character &player_character = get_player_character();
     if( is_player_ally() ) {
         if( !rules.has_flag( ally_rule::allow_pulp ) ||
-            player_character.in_vehicle || is_hallucination() ) {
+            get_player_character().in_vehicle ) {
             return false;
         }
     }
-
     // Pathing with overdraw can get expensive, limit it
     int path_counter = 4;
     const auto check_tile = [this, &path_counter, &here]( const tripoint_bub_ms & p ) -> const item * {
@@ -4350,19 +4330,16 @@ bool npc::find_corpse_to_pulp()
                 if( is_dangerous_field( field_entry( it.get_mtype()->bloodType(), 1, 0_turns ) ) ) {
                     return nullptr;
                 }
-
                 found = &it;
                 break;
             }
         }
-
         if( found != nullptr )
         {
             path_counter--;
             // Only return corpses we can path to
             return update_path( p, false, false ) ? found : nullptr;
         }
-
         return nullptr;
     };
     // TODO: I'm not sure whether this should be farther.
@@ -4376,12 +4353,12 @@ bool npc::find_corpse_to_pulp()
         corpse = check_tile( here.get_bub( *pulp_location ) );
     }
 
-    // Find the old target to avoid spamming
+    // Find the old target to avoid spamming.
     const item *old_target = corpse;
 
     if( corpse == nullptr ) {
-        // If we're following the player, don't wander off to pulp corpses
-        const tripoint_bub_ms around = is_walking_with() ? player_character.pos_bub( here ) : pos_bub(
+        // If we're following the player, don't wander off to pulp corpses.
+        const tripoint_bub_ms around = is_walking_with() ? get_player_character().pos_bub( here ) : pos_bub(
                                            here );
         for( const item_location &location : here.get_active_items_in_radius( around, range,
                 special_item_type::corpse ) ) {
@@ -4506,12 +4483,12 @@ double npc::evaluate_weapon( item &maybe_weapon, bool can_use_gun, bool use_sile
     }
     double val_gun = allowed ? gun_value( maybe_weapon, shots ) : 0;
     add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                   "%s's %s valued at <color_light_cyan>%1.2f as a ranged weapon to wield</color>.",
-                   disp_name(), maybe_weapon.type->get_id().str(), val_gun );
+                   "%s %s valued at <color_light_cyan>%1.2f as a ranged weapon to wield</color>.",
+                   disp_name( true ), maybe_weapon.type->get_id().str(), val_gun );
     double val_melee = allowed ? melee_value( maybe_weapon ) : 0;
     add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                   "%s's %s valued at <color_light_cyan>%1.2f as a melee weapon to wield</color>.",
-                   disp_name(), maybe_weapon.type->get_id().str(), val_melee );
+                   "%s %s valued at <color_light_cyan>%1.2f as a melee weapon to wield</color>.",
+                   disp_name( true ), maybe_weapon.type->get_id().str(), val_melee );
     return std::max( val_gun, val_melee );
 }
 
@@ -4530,15 +4507,14 @@ item *npc::evaluate_best_weapon() const
     // To prevent changing to barely better stuff
     best_value *= std::max<float>( 1.0f, std::min<float>( 2.0, ai_cache.danger_assessment / 10.0f ) );
 
-    // Fists aren't checked below
-    double fist_value = evaluate_weapon( null_item_reference(), can_use_gun, use_silent );
-
+    // Checks unarmed skill and strength as well as worn/integrated weapons.
+    double fist_value = unarmed_value();
     if( fist_value > best_value ) {
         best = &null_item_reference();
         best_value = fist_value;
     }
 
-    //Now check through the NPC's inventory for melee weapons, guns, or holstered items
+    // Now check through the NPC's inventory for melee weapons, guns, or holstered items
     visit_items( [this, can_use_gun, use_silent, &weap, &best_value, &best]( item * node, item * ) {
         if( can_wield( *node ).success() ) {
             double weapon_value = 0.0;
@@ -4567,32 +4543,38 @@ item *npc::evaluate_best_weapon() const
 
 bool npc::wield_better_weapon()
 {
-    // These are also assigned here so npc::evaluate_best_weapon() can be called by itself.
     bool can_use_gun = !is_player_ally() || rules.has_flag( ally_rule::use_guns );
     bool use_silent = is_player_ally() && rules.has_flag( ally_rule::use_silent );
 
     item_location weapon = get_wielded_item();
     item &weap = weapon ? *weapon : null_item_reference();
-    item *best = &weap;
 
     item *better_weapon = evaluate_best_weapon();
 
-    if( best == better_weapon ) {
+    if( better_weapon == nullptr ) {
+        if( !weap.is_null() ) {
+            unwield();
+            return true;
+        }
+        return false;
+    }
+
+    if( &weap == better_weapon ) {
         add_msg_debug( debugmode::DF_NPC, "Wielded %s is best at %.1f, not switching",
-                       best->type->get_id().str(),
+                       weap.type->get_id().str(),
                        evaluate_weapon( *better_weapon, can_use_gun, use_silent ) );
         return false;
     }
 
-    add_msg_debug( debugmode::DF_NPC, "Wielding %s at value %.1f", better_weapon->type->get_id().str(),
+    add_msg_debug( debugmode::DF_NPC, "Wielding %s at value %.1f",
+                   better_weapon->type->get_id().str(),
                    evaluate_weapon( *better_weapon, can_use_gun, use_silent ) );
 
-    // Always returns true, but future proof.
-    bool wield_success = wield( *better_weapon );
-    if( !wield_success ) {
+    if( !wield( *better_weapon ) ) {
         debugmsg( "NPC failed to wield better weapon %s", better_weapon->tname() );
         return false;
     }
+
     return true;
 }
 
@@ -5018,19 +5000,23 @@ float npc::rate_food( const Character &who, const item &it, int want_nutr,
         return 0.0f;
     }
 
-    if( weight <= 0.f && !it.type->use_methods.empty() ) {
-        // TODO: Get a good method of telling apart:
-        // raw meat (parasites - don't eat unless mutant)
-        // zed meat (poison - don't eat unless mutant)
-        // caffeine (fine to consume, but expensive and prevents sleep)
-        // hallucination mushrooms (NPCs don't hallucinate, so don't eat those)
-        // honeycomb (harmless iuse)
-        // royal jelly (way too expensive to eat as food)
-        // mutagenic crap (don't eat, we want player to micromanage mutagens)
-        // marloss (NPCs don't turn fungal)
-        // seeds (too expensive)
+    // Don't eat medicine as food (NPC self-medication is handled in use_painkiller)
+    if( food->comesttype == "MED" ) {
+        return 0.0f;
+    }
 
-        // For now skip all of those
+    // Reject marloss/mycus items -- player should control the fungal path
+    if( it.has_flag( flag_MYCUS_OK ) ||
+        it.type->use_methods.count( "MARLOSS" ) ||
+        it.type->use_methods.count( "MARLOSS_SEED" ) ||
+        it.type->use_methods.count( "MARLOSS_GEL" ) ) {
+        return 0.0f;
+    }
+
+    // Reject tainted/poisonous items (saprophages/saprovores can handle it)
+    if( ( it.type->use_methods.count( "POISON" ) && ( !who.has_flag( json_flag_IMMUNE_SPOIL ) ||
+            !it.rotten() ) ) || ( it.type->use_methods.count( "POISON_TAINTED" ) &&
+                                  !who.has_trait( trait_EATDEAD ) ) ) {
         return 0.0f;
     }
 
@@ -5086,7 +5072,6 @@ float npc::rate_food( const Character &who, const item &it, int want_nutr,
     }
 
     if( nutr > want_nutr ) {
-
         // Discount fresh foods that are bigger than our hunger.
         if( relative_rot < 0.9f ) {
             weight /= nutr - want_nutr;
@@ -5095,7 +5080,12 @@ float npc::rate_food( const Character &who, const item &it, int want_nutr,
 
     // NPCs won't eat poison food unless it's only a little poisoned
     if( it.poison > 0 ) {
-        weight -= it.poison;
+        // Reject tainted/poisonous items (saprophages/saprovores can handle it)
+        if( !( it.type->use_methods.count( "POISON" ) && ( !who.has_flag( json_flag_IMMUNE_SPOIL ) ||
+                !it.rotten() ) ) && !( it.type->use_methods.count( "POISON_TAINTED" ) &&
+                                       !who.has_trait( trait_EATDEAD ) ) ) {
+            weight -= it.poison;
+        }
     }
 
     // Quench surplus and other penalties can make weight negative for
@@ -5185,12 +5175,10 @@ bool npc::consume_food()
     bool consumed = false;
     int want_hunger = std::max( 0, get_hunger() );
     int want_quench = std::max( 0, get_thirst() );
-
     // Add medication to our food list so we can eat vitamins.
     std::vector<item *> inv_food = cache_get_items_with( "is_medication", &item::is_medication );
     const auto food = cache_get_items_with( "is_food", &item::is_food );
     inv_food.insert( inv_food.end(), food.begin(), food.end() );
-
     if( inv_food.empty() ) {
         if( !needs_food() ) {
             // Silently reset hunger/thirst.
@@ -5200,14 +5188,13 @@ bool npc::consume_food()
     } else {
         for( item * const &food_item : inv_food ) {
             float cur_weight = rate_food( *this, *food_item, want_hunger, want_quench );
-            // Note: will_eat is expensive, avoid calling it if possible
+            // Note: will_eat is expensive, avoid calling it if possible.
             if( cur_weight > best_weight && will_eat( *food_item ).success() ) {
                 best_weight = cur_weight;
                 best_food = food_item;
             }
         }
-
-        // consume doesn't return a meaningful answer, we need to compare moves
+        // Consume doesn't return a meaningful answer, we need to compare moves.
         if( best_food != nullptr ) {
             const time_duration &consume_time = get_consume_time( *best_food );
             consumed = consume( item_location( *this, best_food ) ) != trinary::NONE;
@@ -5220,9 +5207,7 @@ bool npc::consume_food()
                 debugmsg( "%s failed to consume %s", get_name(), best_food->tname() );
             }
         }
-
     }
-
     return consumed;
 }
 
@@ -5263,8 +5248,8 @@ void npc::mug_player( Character &mark )
     // value_mod affects at what point we "take the money and run"
     // A lower value means we'll take more stuff
     double value_mod = 1 - ( ( 10 - personality.bravery ) * .05 ) -
-                       ( ( 10 - personality.aggression ) * .04 ) -
-                       ( ( 10 - personality.collector ) * .06 );
+                       ( ( 10 - personality.aggression ) * .04 ) +
+                       ( ( 10 - personality.altruism ) * .04 );
     if( !mark.is_npc() ) {
         value_mod += ( op_of_u.fear * .08 );
         value_mod -= ( ( 8 - op_of_u.value ) * .07 );
@@ -5445,8 +5430,9 @@ void npc::set_omt_destination()
     if( needs.empty() ) { // We don't need anything in particular.
         needs.push_back( need_none );
 
-        // also, don't bother looking if the CITY_SIZE is 0, just go somewhere at random
-        const int city_size = get_option<int>( "CITY_SIZE" );
+        // also, don't bother looking if the city_size is 0, just go somewhere at random
+        const int city_size = overmap_buffer.get_settings(
+                                  this->pos_abs_omt() ).get_settings_city().city_size;
         if( city_size == 0 ) {
             goal = surface_omt_loc + point( rng( -90, 90 ), rng( -90, 90 ) );
             return;
@@ -6048,12 +6034,12 @@ std::vector<npc::scored_item> npc::find_nearby_food()
 
     // No thirst-dominant filter: rate_food() already penalizes dry food when
     // thirsty via the quench-vs-hunger ratio, so hydrating items rank higher.
-    const auto score_item = [&]( item & it, const tripoint_bub_ms & p ) -> bool {
+    const auto score_item = [&]( item & it ) -> bool {
         if( !it.is_food() )
         {
             return false;
         }
-        if( !would_take_that( it, p ) )
+        if( !would_take_that( it ) )
         {
             return false;
         }
@@ -6075,7 +6061,7 @@ std::vector<npc::scored_item> npc::find_nearby_food()
         // Ground items (need sees_some_items for visibility gate).
         if( here.sees_some_items( p, *this ) ) {
             for( item &it : here.i_at( p ) ) {
-                if( score_item( it, p ) ) {
+                if( score_item( it ) ) {
                     float w = rate_food( *this, it, want_hunger, want_quench );
                     results.push_back( {
                         item_location( map_cursor( p ), &it ), w
@@ -6096,7 +6082,7 @@ std::vector<npc::scored_item> npc::find_nearby_food()
             continue;
         }
         for( item &it : cargo->items() ) {
-            if( score_item( it, p ) ) {
+            if( score_item( it ) ) {
                 float w = rate_food( *this, it, want_hunger, want_quench );
                 results.push_back( {
                     item_location{
@@ -6127,8 +6113,8 @@ std::vector<npc::scored_item> npc::find_nearby_warm_clothing()
     static const std::string locked_string( "LOCKED" );
     static const std::string cargo_locking_string( "CARGO_LOCKING" );
 
-    const auto score_clothing = [&]( item & it, const tripoint_bub_ms & p ) -> bool {
-        return it.get_warmth() > 0 && can_wear( it ).success() && would_take_that( it, p );
+    const auto score_clothing = [&]( item & it ) -> bool {
+        return it.get_warmth() > 0 && can_wear( it ).success() && would_take_that( it );
     };
 
     for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 6 ) ) {
@@ -6145,7 +6131,7 @@ std::vector<npc::scored_item> npc::find_nearby_warm_clothing()
         // Ground items.
         if( here.sees_some_items( p, *this ) ) {
             for( item &it : here.i_at( p ) ) {
-                if( score_clothing( it, p ) ) {
+                if( score_clothing( it ) ) {
                     results.push_back( {
                         item_location( map_cursor( p ), &it ),
                         static_cast<float>( it.get_warmth() )
@@ -6166,7 +6152,7 @@ std::vector<npc::scored_item> npc::find_nearby_warm_clothing()
             continue;
         }
         for( item &it : cargo->items() ) {
-            if( score_clothing( it, p ) ) {
+            if( score_clothing( it ) ) {
                 results.push_back( {
                     item_location{
                         vehicle_cursor{

@@ -645,12 +645,12 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
     std::string weapon_string;
     if( !cur_weap.is_null() ) {
         weapon_string = string_format(
-                            _( "<color_light_red>Attacking your %s will take a long time. Are you sure you want to continue?</color>" ),
+                            _( "<color_light_red>Attacking with your %s will take a long time.  Are you sure you want to continue?</color>" ),
                             cur_weap.display_name()
                         );
     } else {
         weapon_string =
-            _( "<color_light_red>Attacking unarmed will take a long time. Are you sure you want to continue?</color>" );
+            _( "<color_light_red>Attacking unarmed will take a long time.  Are you sure you want to continue?</color>" );
     }
 
     if( is_avatar() && move_cost >= 500 && calendar::turn > melee_warning_turn ) {
@@ -828,7 +828,7 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
             perform_technique( technique, t, d, move_cost, cur_weapon );
         }
 
-        // Player has a very small chance, based on their intelligence, to learn a style whilst using the CQB bionic
+        // Player has a very small chance, based on their intelligence, to learn a style while using the CQB bionic
         if( has_active_bionic( bio_cqb ) && !martial_arts_data->knows_selected_style() ) {
             /** @EFFECT_INT slightly increases chance to learn techniques when using CQB bionic */
             // Enhanced Memory Banks bionic doubles chance to learn martial art
@@ -1201,8 +1201,7 @@ void Character::reach_attack( const tripoint_bub_ms &p, int forced_movecost,
         mod_moves( forced_movecost >= 0 ? -forced_movecost : -move_cost );
         return;
     }
-
-    reach_attacking = true;
+    reach_attacking = !is_adjacent( this, critter );
     melee_attack_abstract( *critter, true, force_technique, false, forced_movecost );
     last_target_pos = std::nullopt;
     shared_ptr_fast<Creature> last_target = this->last_target.lock();
@@ -2912,8 +2911,8 @@ double Character::weapon_value( const item &weap, int ammo, bool prompt ) const
             auto cached_value = cached_info.find( "weapon_value" );
             if( cached_value != cached_info.end() ) {
                 add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                               "<color_magenta>weapon_value</color> for %s returned cached weapon value of <color_light_cyan>%1.2f</color>.",
-                               disp_name(), cached_value->second );
+                               "<color_magenta>weapon_value</color>%s returned cached weapon value of <color_light_cyan>%1.2f</color>.",
+                               disp_name( true ), cached_value->second );
                 return cached_value->second;
             }
         }
@@ -2922,11 +2921,11 @@ double Character::weapon_value( const item &weap, int ammo, bool prompt ) const
     val_gun = val_gun /
               4.0; // This is an emergency patch to get melee and ranged in approximate parity.
     add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                   "<color_magenta>weapon_value</color>%s's %s valued at <color_light_cyan>%1.2f as a ranged weapon</color>.",
-                   disp_name(), weap.type->get_id().str(), val_gun );
+                   "<color_magenta>weapon_value</color>%s %s valued at <color_light_cyan>%1.2f as a ranged weapon</color>.",
+                   disp_name( true ), weap.type->get_id().str(), val_gun );
     double val_melee = melee_value( weap );
     add_msg_debug( debugmode::DF_NPC_ITEMAI,
-                   "%s's %s valued at <color_light_cyan>%1.2f as a melee weapon</color>.", disp_name(),
+                   "%s %s valued at <color_light_cyan>%1.2f as a melee weapon</color>.", disp_name( true ),
                    weap.type->get_id().str(), val_melee );
     const double more = std::max( val_gun, val_melee );
     const double less = std::min( val_gun, val_melee );
@@ -2983,10 +2982,11 @@ double Character::melee_value( const item &weap ) const
         if( !martial_arts_data->enumerate_known_styles( weap.type->get_id() ).empty() ) {
             my_value *= 1.2;
         }
-        add_msg_debug( debugmode::DF_MELEE, "%s as melee: %.1f", weap.type->get_id().str(), my_value );
+        add_msg_debug( debugmode::DF_NPC_ITEMAI, "%s melee value: %.1f", weap.type->get_id().str(),
+                       my_value );
         return std::max( 0.0, my_value );
     } else {
-        return unarmed_value();
+        return 0.0;
     }
 }
 
@@ -2999,8 +2999,43 @@ double Character::unarmed_value() const
     int dmg = 1 + get_arm_str() / 2;
     total += dmg;
     my_value += total;
-    my_value += get_skill_level( skill_unarmed );
-    add_msg_debug( debugmode::DF_MELEE, "Unarmed as melee: %.1f", my_value );
+    double skill_level = get_skill_level( skill_unarmed );
+    my_value += skill_level < 5 ? 0.8f + 0.08f * skill_level : 0.96f + 0.04f * skill_level;
+    // Look for the best worn item and count that, then add a small amount for every additional item.
+    // This is not nearly as comprehensive as it could be, but at present we don't have any reasonable way
+    // to guess at what percentage of attacks would use which attack vectors.
+
+    // TODO: Add flags to venom-delivering integrated items and bonus those if we have venom to deliver.
+
+    int worn_value = 0;
+    std::vector<const item *> worn_items;
+    worn.inv_dump( worn_items );
+
+    for( const item *worn_item : worn_items ) {
+        if( !worn_item->has_flag( flag_NATURAL_WEAPON ) && !worn_item->has_flag( flag_WORN_WEAPON ) ) {
+            continue;
+        }
+        int total = 0;
+        std::map<damage_type_id, int> dmg_vals;
+        for( const damage_type &dt : damage_type::get_all() ) {
+            if( !dt.melee_only ) {
+                continue;
+            }
+            total += worn_item->damage_melee( dt.id );
+            dmg_vals[dt.id] = dmg;
+            total += dmg;
+        }
+        if( worn_item->weight() > 0_gram ) {
+            total *= 1.0 / ( 1.0 + ( worn_item->weight() / ( get_str() * 400_gram ) ) );
+        }
+        if( total > worn_value ) {
+            worn_value = total;
+        } else {
+            worn_value += 2;
+        }
+    }
+    my_value += worn_value;
+    add_msg_debug( debugmode::DF_NPC_ITEMAI, "%s unarmed value: %.1f", disp_name( true ), my_value );
     return std::max( 0.0, my_value );
 }
 

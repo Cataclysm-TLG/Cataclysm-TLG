@@ -677,15 +677,13 @@
     "symbol": "*",
     "color": "dark_gray",
     "name": { "str": "petrified eye" },
-    "description": "A fist-sized eyeball with a cross-shaped pupil.  It seems to be made of stone, but doesn't look like it was carved.",
+    "description": "A small eyeball with a cross-shaped pupil.  It seems to be made of stone, but doesn't look like it was carved.",
     "price": "2000 USD",
     "price_postapoc": "10 USD",
     "material": [ "stone" ],
-    "weight": "700 g",
-    "volume": "250 ml",
-    "to_hit": -1,
-    "qualities": [ [ "HAMMER", 1 ] ],
-    "melee_damage": { "bash": 6 }
+    "weight": "300 g",
+    "volume": "100 ml",
+    "to_hit": -1
   },
   {
     "type": "ITEM",
@@ -1469,43 +1467,11 @@
     "price": "10 USD",
     "price_postapoc": "10 cent",
     "to_hit": -3,
-    "material": [ "superalloy" ],
+    "material": [ "steel" ],
     "symbol": ";",
     "color": "light_green",
     "flags": [ "TRADER_AVOID", "NO_REPAIR" ],
     "melee_damage": { "bash": 7 }
-  },
-  {
-    "type": "ITEM",
-    "id": "broken_mech_lifter",
-    "name": { "str": "broken mech lifter" },
-    "description": "A broken mech exoskeleton suit, it looks beyond repair.",
-    "weight": "1280388 g",
-    "volume": "250 L",
-    "price": "10 USD",
-    "price_postapoc": "10 cent",
-    "to_hit": -3,
-    "material": [ "superalloy" ],
-    "symbol": ";",
-    "color": "light_green",
-    "flags": [ "TRADER_AVOID", "NO_REPAIR" ],
-    "melee_damage": { "bash": 8 }
-  },
-  {
-    "type": "ITEM",
-    "id": "broken_mech_combat",
-    "name": { "str": "broken combat mech" },
-    "description": "A broken mech exoskeleton suit, it looks beyond repair.",
-    "weight": "1480388 g",
-    "volume": "250 L",
-    "price": "10 USD",
-    "price_postapoc": "10 cent",
-    "to_hit": -3,
-    "material": [ "superalloy" ],
-    "symbol": ";",
-    "color": "light_green",
-    "flags": [ "TRADER_AVOID", "NO_REPAIR" ],
-    "melee_damage": { "bash": 8 }
   },
   {
     "type": "ITEM",
@@ -1967,11 +1933,11 @@
     "id": "e_scrap",
     "symbol": ",",
     "color": "green",
-    "name": { "str": "electronic scrap" },
+    "name": { "str_sp": "electronic components" },
     "category": "spare_parts",
-    "description": "A random collection of resistors, capacitors, and diodes which have been stripped from printed circuits.",
-    "price": "30 USD",
-    "price_postapoc": "10 cent",
+    "description": "An assortment of resistors, capacitors, and diodes, essential for assembling electronics.",
+    "price": "5 USD",
+    "price_postapoc": "5 cent",
     "material": [ "aluminum" ],
     "weight": "14 g",
     "volume": "5 ml"
@@ -2935,6 +2901,7 @@
     "symbol": "!",
     "description": "What was once a wonderfully addictive tube of dried tobacco leaf is now just a smelly piece of trash.  What a tragedy!\nThe leftover tobacco in a few of these could probably be used to roll another cigarette.  If you're willing to go that far…",
     "category": "other",
+    "material": [ "synthetic_fluff" ],
     "weight": "1 g",
     "volume": "1 ml",
     "flags": [ "TRADER_AVOID" ]
@@ -3194,7 +3161,7 @@
     "price_postapoc": "10 cent",
     "material": [ "steel" ],
     "symbol": "#",
-    "color": "black"
+    "color": "dark_gray"
   },
   {
     "id": "condensor_coil",
@@ -3208,7 +3175,7 @@
     "price_postapoc": "10 cent",
     "material": [ "steel" ],
     "symbol": "#",
-    "color": "black"
+    "color": "dark_gray"
   },
   {
     "id": "refrigerant_tank",
@@ -3856,6 +3823,7 @@
     "description": "A soft target for archery, consisting of tightly-packed cloth stuffed into a cardboard box, with a bullseye marked on the front.  Must be set up to use.",
     "price": "30 USD",
     "price_postapoc": "2 USD",
+    "use_action": { "type": "deploy_furn", "furn_type": "f_archery_target_box" },
     "material": [ { "type": "cotton", "portion": 9 }, { "type": "cardboard" } ],
     "weight": "16 kg",
     "volume": "50 L",

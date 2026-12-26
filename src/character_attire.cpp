@@ -145,13 +145,11 @@ ret_val<void> Character::can_wear( const item &it, bool with_equip_change ) cons
         }
     }
 
-    if( has_trait( trait_WOOLALLERGY ) && ( it.made_of( material_wool ) ||
-                                            it.has_own_flag( flag_wooled ) ) ) {
+    if( has_trait( trait_WOOLALLERGY ) && ( it.made_of( material_wool ) ) ) {
         return ret_val<void>::make_failure( _( "Can't wear that, it's made of wool!" ) );
     }
 
     if( has_trait( trait_VEGAN ) && ( it.made_of( material_leather ) ||
-                                      it.has_own_flag( flag_ANIMAL_PRODUCT ) ||
                                       it.made_of( material_fur ) ||
                                       it.made_of( material_wool ) ||
                                       it.made_of( material_chitin ) ||
@@ -835,11 +833,12 @@ bool Character::is_wearing_active_optcloak() const
 }
 
 static void layer_item( std::map<bodypart_id, encumbrance_data> &vals, const item &it,
-                        std::map<sub_bodypart_id, layer_level> &highest_layer_so_far, const Character &c )
+                        std::map<sub_bodypart_id, layer_level> &highest_layer_so_far, const Character &c,
+                        const body_part_set &skip_parts = body_part_set() )
 {
     body_part_set covered_parts = it.get_covered_body_parts();
     for( const bodypart_id &bp : c.get_all_body_parts() ) {
-        if( !covered_parts.test( bp.id() ) ) {
+        if( !covered_parts.test( bp.id() ) || skip_parts.test( bp.id() ) ) {
             continue;
         }
 
@@ -910,6 +909,24 @@ static void layer_item( std::map<bodypart_id, encumbrance_data> &vals, const ite
     }
 }
 
+static void layer_item_with_ablatives( std::map<bodypart_id, encumbrance_data> &vals,
+                                       const item &it, std::map<sub_bodypart_id, layer_level> &highest_layer_so_far,
+                                       const Character &c )
+{
+    layer_item( vals, it, highest_layer_so_far, c );
+    if( !it.is_ablative() ) {
+        return;
+    }
+    const body_part_set parent_parts = it.get_covered_body_parts();
+    for( const item_pocket *pocket : it.get_all_ablative_pockets() ) {
+        for( const item *pocketed : pocket->all_items_top() ) {
+            if( !pocketed->is_null() ) {
+                layer_item( vals, *pocketed, highest_layer_so_far, c, parent_parts );
+            }
+        }
+    }
+}
+
 /*
  * Encumbrance logic:
  * Some clothing is intrinsically encumbering, such as heavy jackets, backpacks, body armor, etc.
@@ -935,63 +952,15 @@ void outfit::item_encumb( std::map<bodypart_id, encumbrance_data> &vals,
     // Track highest layer observed so far to penalize out-of-order items.
     std::map<sub_bodypart_id, layer_level> highest_layer_so_far;
 
-    // First, handle normal worn items + new_item insertion.
+    // Handle worn items (and their ablative inserts) plus new_item insertion.
     for( auto w_it = worn.begin(); w_it != worn.end(); ++w_it ) {
         if( w_it == new_item_position ) {
-            layer_item( vals, new_item, highest_layer_so_far, guy );
+            layer_item_with_ablatives( vals, new_item, highest_layer_so_far, guy );
         }
-        layer_item( vals, *w_it, highest_layer_so_far, guy );
+        layer_item_with_ablatives( vals, *w_it, highest_layer_so_far, guy );
     }
     if( worn.end() == new_item_position && !new_item.is_null() ) {
-        layer_item( vals, new_item, highest_layer_so_far, guy );
-    }
-
-    // Handle ablative pockets.
-    for( const item &worn_item : worn ) {
-        if( !worn_item.is_ablative() ) {
-            continue; // Skip items without ablative pockets.
-        }
-
-        // Iterate over first-order ablative pockets.
-        for( const item_pocket *pocket_ptr : worn_item.get_all_ablative_pockets() ) {
-            const item_pocket &pocket = *pocket_ptr;
-
-            // Iterate over top-level items in pocket.
-            for( const item *pocketed_ptr : pocket.all_items_top() ) {
-                const item &pocketed = *pocketed_ptr;
-                if( pocketed.is_null() ) {
-                    continue;
-                }
-                // Compute encumbrance in a temporary map.
-                std::map<bodypart_id, encumbrance_data> temp_vals;
-                std::map<sub_bodypart_id, layer_level> dummy_highest_layer;
-                layer_item( temp_vals, pocketed, dummy_highest_layer, guy );
-                // Merge only to bodyparts NOT covered by the parent.
-                for( const auto &pair : temp_vals ) {
-                    const bodypart_id &bp = pair.first;
-                    // Check if parent covers this bodypart.
-                    bool overlaps = false;
-                    for( const string_id<body_part_type> &bpt : worn_item.get_covered_body_parts() ) {
-                        if( bpt == bp.id() ) {
-                            overlaps = true;
-                            break;
-                        }
-                    }
-                    // We don't need to special-case overlapping coverage, it works already.
-                    if( overlaps ) {
-                        continue;
-                    }
-                    encumbrance_data &elem = vals[bp];
-                    elem.armor_encumbrance += pair.second.armor_encumbrance;
-                    elem.layer_penalty += pair.second.layer_penalty;
-                    // Copy layer details.
-                    const auto &src = pair.second.layer_penalty_details;
-                    for( size_t i = 0; i < src.size(); i++ ) {
-                        elem.layer_penalty_details[i] = src[i];
-                    }
-                }
-            }
-        }
+        layer_item_with_ablatives( vals, new_item, highest_layer_so_far, guy );
     }
 
     // Final sanity check and aggregation.
@@ -1875,7 +1844,22 @@ void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
     for( auto iter = worn.rbegin(); iter != worn.rend(); ) {
         item &armor = *iter;
 
-        if( !armor.covers( bp ) ) {
+        bool is_ablative = armor.is_ablative();
+        bool ablative_covers_bp = false;
+        bool ablative_covers_sbp = false;
+        if( is_ablative ) {
+            for( const item_pocket *pocket : armor.get_all_ablative_pockets() ) {
+                if( !pocket->empty() && pocket->front().get_coverage( bp ) > 0 ) {
+                    ablative_covers_bp = true;
+                    if( pocket->front().get_coverage( sbp ) > 0 ) {
+                        ablative_covers_sbp = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if( !armor.covers( bp ) && !ablative_covers_bp ) {
             ++iter;
             continue;
         }
@@ -1899,13 +1883,13 @@ void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
         }
 
         if( !destroy ) {
-            // if the armor location has ablative armor apply that first
-            if( armor.is_ablative() ) {
+            // If the armor location has ablative armor, apply that first.
+            if( is_ablative && ablative_covers_sbp ) {
                 guy.ablative_armor_absorb( elem, armor, sbp, roll );
             }
-            // if not already destroyed to an armor absorb
+            // If not already destroyed to an armor absorb.
             destroy = guy.armor_absorb( elem, armor, bp, sbp, roll );
-            // for the torso we also need to consider if it hits anything hanging off the character or their neck
+            // We need to check if it hits a secondary SBP, these are usually "draped" or "hanging".
             if( secondary_sbp != sub_bodypart_id() && !destroy ) {
                 destroy = guy.armor_absorb( elem, armor, bp, secondary_sbp, roll );
             }
@@ -1988,11 +1972,7 @@ void outfit::splash_attack( Character &guy, const spell &sp, Creature &caster, b
     const int dur_moves = sp.duration( caster );
     const efftype_id spell_effect = efftype_id( sp.effect_data() );
     const time_duration dur_td = time_duration::from_moves( dur_moves );
-    std::string substance_name;
-    const std::optional<field_type_id> field = sp.field();
-    if( field && field->is_valid() ) {
-        substance_name = field->obj().substance_name.translated();
-    }
+    const std::string liquid_name = sp.field()->obj().substance_name;
     std::list<item> worn_remains;
     // Liquid will splash on the outermost items first.
     int liquid_remaining = liquid_amount;
@@ -2008,16 +1988,9 @@ void outfit::splash_attack( Character &guy, const spell &sp, Creature &caster, b
         if( rng( 1, 100 ) <= coverage && liquid_remaining > 0 ) {
             // The item has intercepted the splash to protect its wearer,
             // now we roll to see if it's affected.
-            if( substance_name.empty() ) {
-                guy.add_msg_player_or_npc( m_warning,
-                                           _( "Your %s gets splashed." ),
-                                           _( "<npcname>'s %s gets splashed." ), pre_damage_name );
-            } else {
-                guy.add_msg_player_or_npc( m_warning,
-                                           _( "%1$s %2$s gets on your %3$s." ),
-                                           _( "%1$s %2$s gets on <npcname>'s %3$s." ),
-                                           get_liquid_descriptor( liquid_remaining ), substance_name, pre_damage_name );
-            }
+            add_msg_if_player_sees( guy, m_warning, _( "%1s %2s gets on %3s %4s." ),
+                                    get_liquid_descriptor( liquid_remaining ), liquid_name, guy.disp_name( true ),
+                                    pre_damage_name );
             // A droplet of acid or bile are less likely to ruin a shirt than a whole bucket.
             // Breathability works against the item as it means the liquid is soaking in or getting through
             // gaps or holes.
@@ -2029,9 +2002,9 @@ void outfit::splash_attack( Character &guy, const spell &sp, Creature &caster, b
                     !armor.has_flag( flag_SEMITANGIBLE ) && !armor.has_flag( flag_PERSONAL ) &&
                     !armor.has_flag( flag_AURA ) && (
                         ( rng( 1, 2000 ) - ( ( 100 - breathability ) * 10 ) ) < liquid_remaining ) ) {
-                    guy.add_msg_player_or_npc( m_warning,
-                                               _( "Filth covers your %s!" ),
-                                               _( "Filth covers <npcname>'s %s!" ), pre_damage_name );
+                    add_msg_if_player_sees( guy, m_warning, _( "Filth covers %1s %2s!" ), guy.disp_name( true,
+                                            true ),
+                                            pre_damage_name );
                     armor.set_flag( json_flag_FILTHY );
                     guy.on_worn_item_soiled( armor );
                 }
@@ -2096,16 +2069,8 @@ void outfit::splash_attack( Character &guy, const spell &sp, Creature &caster, b
     }
     if( liquid_remaining == liquid_amount ) {
         // You took the whole attack without any being blocked!
-        if( substance_name.empty() ) {
-            guy.add_msg_player_or_npc( m_warning,
-                                       _( "You are splashed!" ),
-                                       _( "<npcname> is splashed!" ) );
-        } else {
-            guy.add_msg_player_or_npc( m_warning,
-                                       _( "%1$s %2$s splashes onto you!" ),
-                                       _( "%1$s %2$s splashes onto <npcname>!" ),
-                                       get_liquid_descriptor( liquid_remaining ), substance_name );
-        }
+        add_msg_if_player_sees( guy, m_warning, _( "%1s %2s splashes onto %3s!" ),
+                                get_liquid_descriptor( liquid_remaining ), liquid_name, guy.disp_name() );
     }
     // If any containers were destroyed, dump the contents on the ground
     guy.drop_invalid_inventory();
@@ -2117,8 +2082,8 @@ void outfit::splash_attack( Character &guy, const spell &sp, Creature &caster, b
     if( sp.damage( caster ) < 0 ) {
         map &here = get_map();
         sp.heal( guy.pos_bub( here ), caster );
-        guy.add_msg_player_or_npc( m_good, _( "Your wounds are closing up!" ),
-                                   _( "<npcname> begins to heal!" ) );
+        add_msg_if_player_sees( guy, m_good, _( "%s wounds are closing up!" ),
+                                guy.disp_name( true ) );
     }
     // Acid uses the corroding effect, but damage_over_time exists so we may as well run it here.
     guy.add_damage_over_time( sp.damage_over_time( { bp.id() }, caster ) );
@@ -2149,28 +2114,54 @@ int outfit::get_env_resist( bodypart_id bp ) const
 
 std::map<bodypart_id, int> outfit::warmth( const Character &guy ) const
 {
+    const std::vector<bodypart_id> bodyparts = guy.get_all_body_parts();
     std::map<bodypart_id, int> total_warmth;
-    for( const bodypart_id &bp : guy.get_all_body_parts() ) {
-        double warmth_val = 0.0;
-        const float wetness_pct = guy.get_part_wetness_percentage( bp );
-        for( const item &clothing : worn ) {
-            if( !clothing.covers( bp ) ) {
+    std::vector<std::pair<bodypart_id, int>> item_warmth_by_bodypart;
+    item_warmth_by_bodypart.reserve( bodyparts.size() );
+    for( const item &clothing : worn ) {
+        clothing.get_warmth_by_bodypart( item_warmth_by_bodypart );
+        for( const auto &[bp, item_warmth] : item_warmth_by_bodypart ) {
+            if( !guy.has_part( bp ) ) {
                 continue;
             }
-            warmth_val = clothing.get_warmth( bp );
+            double warmth_val = item_warmth;
             // Wool items do not lose their warmth due to being wet.
             // Warmth is reduced by 0 - 66% based on wetness.
             if( !clothing.made_of( material_wool ) ) {
-                warmth_val *= 1.0 - 0.66 * wetness_pct;
+                warmth_val *= 1.0 - 0.66 * guy.get_part_wetness_percentage( bp );
             }
 
-            total_warmth[bp] += warmth_val;
+            total_warmth[bp] += static_cast<int>( warmth_val );
         }
+    }
+    for( const bodypart_id &bp : bodyparts ) {
         total_warmth[bp] += guy.get_effect_int( effect_heating_bionic, bp );
     }
     return total_warmth;
 }
 
+std::map<bodypart_id, int> outfit::wind_resistance( const Character &guy ) const
+{
+    const std::vector<bodypart_id> bodyparts = guy.get_all_body_parts();
+    std::vector<float> exposed_by_bodypart( bodyparts.size(), 1.0f );
+    for( const item &clothing : worn ) {
+        const body_part_set covered_bodyparts = clothing.get_covered_body_parts();
+        const int penalty = 100 - clothing.wind_resist();
+        for( std::size_t i = 0; i < bodyparts.size(); ++i ) {
+            const bodypart_id &bp = bodyparts[i];
+            if( !covered_bodyparts.test( bp.id() ) ) {
+                continue;
+            }
+            const int coverage = std::max( 0, clothing.get_coverage( bp ) - penalty );
+            exposed_by_bodypart[i] *= 1.0f - static_cast<float>( coverage ) / 100.0f;
+        }
+    }
+    std::map<bodypart_id, int> ret;
+    for( std::size_t i = 0; i < bodyparts.size(); ++i ) {
+        ret[bodyparts[i]] = static_cast<int>( 100 - exposed_by_bodypart[i] * 100 );
+    }
+    return ret;
+}
 std::unordered_set<bodypart_id> outfit::where_discomfort( const Character &guy ) const
 {
     // get all rigid body parts to begin with

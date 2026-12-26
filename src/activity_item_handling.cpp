@@ -107,6 +107,7 @@ static const itype_id itype_battery( "battery" );
 static const itype_id itype_disassembly( "disassembly" );
 static const itype_id itype_log( "log" );
 static const itype_id itype_soldering_iron( "soldering_iron" );
+static const itype_id itype_water_faucet( "water_faucet" );
 static const itype_id itype_welder( "welder" );
 
 static const json_character_flag json_flag_BLOODFEEDER( "BLOODFEEDER" );
@@ -124,8 +125,6 @@ static const quality_id qual_SAW_W( "SAW_W" );
 static const quality_id qual_WELD( "WELD" );
 
 static const requirement_id requirement_data_mining_standard( "mining_standard" );
-
-static const skill_id skill_survival( "survival" );
 
 static const species_id species_FERAL( "FERAL" );
 static const species_id species_HUMAN( "HUMAN" );
@@ -2623,35 +2622,12 @@ void activity_on_turn_move_loot( player_activity &act, Character &you )
     }
 
     // If we got here without restarting the activity, it means we're done
-    add_msg( m_info, _( "%s sorted out every item possible." ), you.disp_name( true ) );
+    add_msg( m_info, _( "%s sorted out every item possible." ), you.disp_name( false, true ) );
     if( you.is_npc() ) {
         npc *guy = dynamic_cast<npc *>( &you );
         guy->revert_after_activity();
     }
     you.activity.set_to_null();
-}
-
-static int chop_moves( Character &you, item &it )
-{
-    // Quality of tool.
-    const int quality = it.get_quality( qual_AXE );
-
-    // Attribute; regular tools - based on STR, powered tools - based on DEX.
-    const int attr = it.has_flag( flag_POWERED ) ? you.dex_cur : you.get_arm_str();
-
-    // Ecology skill cuts chopping time.
-    int skill_modifier = 450 - std::clamp( static_cast<int>( ( you.get_skill_level(
-            skill_survival ) * 40.f ) ), 0, 400 );
-
-    if( it.has_flag( flag_POWERED ) ) {
-        skill_modifier = 50 + ( skill_modifier - 50 ) * 0.5f;
-    }
-
-    int moves = to_moves<int>( time_duration::from_minutes( 60 - attr + skill_modifier ) / std::pow( 2,
-                               quality - 1 ) );
-    const int helpersize = you.get_num_crafting_helpers( 3 );
-    moves *= ( 1.0f - ( helpersize / 10.0f ) );
-    return moves;
 }
 
 static bool mine_activity( Character &you, const tripoint_bub_ms &src_loc )
@@ -2716,7 +2692,7 @@ static bool chop_tree_activity( Character &you, const tripoint_bub_ms &src_loc )
     if( best_qual.is_null() ) {
         return false;
     }
-    int moves = chop_moves( you, best_qual );
+    int moves = you.chop_moves( best_qual );
     if( best_qual.type->can_have_charges() ) {
         you.consume_charges( best_qual, best_qual.type->charges_to_use() );
     }
@@ -3232,13 +3208,14 @@ static requirement_check_result generic_multi_activity_check_requirement(
                                       act_id, tool_pickup, src_loc ) ) {
             if( zone ) {
                 you.add_msg_player_or_npc( m_info,
-                                           _( "The required items are not available to complete the task at zone %s." ),
-                                           _( "The required items are not available to complete the task at zone %s." ),
+                                           _( "The required items are not available to complete the %s task at zone %s." ), act_id.c_str(),
+                                           zone->get_name(),
+                                           _( "The required items are not available to complete the %s task at zone %s." ), act_id.c_str(),
                                            zone->get_name() );
             } else {
                 you.add_msg_player_or_npc( m_info,
-                                           _( "The required items are not available to complete the task." ),
-                                           _( "The required items are not available to complete the task." ) );
+                                           _( "The required items are not available to complete the %s task." ), act_id.c_str(),
+                                           _( "The required items are not available to complete the %s task." ), act_id.c_str() );
             }
             if( reason == do_activity_reason::NEEDS_VEH_DECONST ||
                 reason == do_activity_reason::NEEDS_VEH_REPAIR ) {
@@ -3316,9 +3293,11 @@ static bool generic_multi_activity_do(
           ( reason == do_activity_reason::NEEDS_CUT_HARVESTING ) ) &&
         here.has_flag_furn( ter_furn_flag::TFLAG_GROWTH_HARVEST, src_loc ) ) {
         iexamine::harvest_plant( you, src_loc, true );
+        return false;
     } else if( ( reason == do_activity_reason::NEEDS_CLEARING ) &&
                here.has_flag_furn( ter_furn_flag::TFLAG_GROWTH_OVERGROWN, src_loc ) ) {
         iexamine::clear_overgrown( you, src_loc );
+        return false;
     } else if( reason == do_activity_reason::NEEDS_TILLING &&
                here.has_flag( ter_furn_flag::TFLAG_PLOWABLE, src_loc ) &&
                you.has_quality( qual_DIG, 1 ) && !here.has_furn( src_loc ) ) {
@@ -3986,6 +3965,18 @@ int get_auto_consume_moves( Character &you, const bool food )
                     visit_item_contents( i_loc, visit );
                 }
             }
+
+            // checks if we have a faucet we can drink from on the tile
+            if( vp.part_with_tool( here, itype_water_faucet ) ) {
+
+                // checks for any installed fluid tanks on the whole car with liquid in them
+                for( const vpart_reference &vp_fluid_tank :
+                     vp->vehicle().get_avail_parts( "FLUIDTANK" ) ) {
+                    item_location i_loc =
+                        vp->vehicle().part_base( vp_fluid_tank.part_index() );
+                    visit_item_contents( i_loc, visit );
+                }
+            }
         } else {
             for( item &it : here.i_at( here.get_bub( loc ) ) ) {
                 item_location i_loc( map_cursor( loc ), &it );
@@ -4015,8 +4006,7 @@ int get_auto_consume_moves( Character &you, const bool food )
 bool try_fuel_fire( player_activity &act, Character &you, const bool starting_fire )
 {
     const tripoint_bub_ms pos = you.pos_bub();
-    std::vector<tripoint_bub_ms> adjacent = closest_points_first( pos, PICKUP_RANGE );
-    adjacent.erase( adjacent.begin() );
+    std::vector<tripoint_bub_ms> adjacent = closest_points_first( pos, 1, PICKUP_RANGE );
 
     map &here = get_map();
     std::optional<tripoint_bub_ms> best_fire =

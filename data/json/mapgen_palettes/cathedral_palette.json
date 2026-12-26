@@ -88,7 +88,7 @@
       "b": { "item": "church", "chance": 10 },
       "a": { "item": "trash", "chance": 80, "repeat": [ 1, 3 ] },
       "l": { "item": "SUS_janitors_closet", "chance": 100 },
-      "T": { "item": "SUS_toilet", "chance": 50 }
+      "T": { "item": "SUS_toilet", "chance": 70 }
     },
     "toilets": { "T": {  } }
   }

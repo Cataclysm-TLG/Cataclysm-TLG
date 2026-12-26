@@ -1351,7 +1351,7 @@
       { "item": "arrow_wood_bodkin", "prob": 20, "count": [ 1, 6 ], "damage": [ -1, 5 ] },
       { "item": "arrow_wood_stone", "prob": 20, "count": [ 1, 6 ], "damage": [ -1, 5 ] },
       { "item": "arrow_wood_horn", "prob": 20, "count": [ 1, 6 ], "damage": [ -1, 5 ] },
-      { "item": "bolt_wood", "prob": 30, "count": [ 1, 6 ], "damage": [ -1, 5 ] },
+      { "item": "bolt_wood_broadhead", "prob": 30, "count": [ 1, 6 ], "damage": [ -1, 5 ] },
       { "item": "bolt_wood_bodkin", "prob": 30, "count": [ 1, 6 ], "damage": [ -1, 5 ] },
       { "item": "colt_army", "prob": 50, "damage": [ -1, 5 ] },
       { "item": "colt_navy", "prob": 50, "damage": [ -1, 5 ] },
@@ -1675,7 +1675,7 @@
   {
     "type": "item_group",
     "id": "bridge",
-    "items": [ { "group": "road", "prob": 198 }, [ "survivor_scope", 1 ], [ "binoculars", 1 ] ]
+    "items": [ { "group": "road", "prob": 198 }, [ "binoculars", 1 ] ]
   },
   {
     "type": "item_group",
@@ -2075,7 +2075,6 @@
       { "item": "bio_lighter", "prob": 2 },
       { "item": "bio_magnet", "prob": 2 },
       { "item": "bio_purifier", "prob": 2 },
-      { "item": "bio_heatsink", "prob": 2 },
       { "item": "bio_blood_filter", "prob": 2 },
       { "item": "bio_meteorologist", "prob": 2 }
     ]

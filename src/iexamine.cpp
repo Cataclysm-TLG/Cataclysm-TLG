@@ -2958,7 +2958,7 @@ void iexamine::arcfurnace_empty( Character &you, const tripoint_bub_ms &examp )
     }
     //arc furnaces require a huge amount of current, so 1 full storage battery would work as a stand in
     if( you.available_ups() < 1250_kJ ) {
-        add_msg( _( "This furnace is ready to be turned on, but you lack a UPS with sufficient power." ) );
+        add_msg( _( "This furnace is ready to be turned on, but you lack a power bank with sufficient power." ) );
         return;
     } else {
         add_msg( _( "This furnace contains %s %s of material, and is ready to be turned on." ),
@@ -6234,9 +6234,8 @@ static void smoker_activate( Character &you, const tripoint_bub_ms &examp )
     }
 }
 
-void iexamine::mill_finalize( Character &, const tripoint_bub_ms &examp )
+void iexamine::mill_finalize( Character &, map &here, const tripoint_bub_ms &examp )
 {
-    map &here = get_map();
     const furn_id &cur_mill_type = here.furn( examp );
     furn_id next_mill_type = furn_str_id::NULL_ID();
     if( cur_mill_type == furn_f_wind_mill_active ) {
@@ -6350,10 +6349,9 @@ void iexamine::mill_finalize( Character &, const tripoint_bub_ms &examp )
     here.furn_set( examp, next_mill_type );
 }
 
-static void smoker_finalize( Character &, const tripoint_bub_ms &examp,
+static void smoker_finalize( map &here, Character &, const tripoint_bub_ms &examp,
                              const time_point &start_time )
 {
-    map &here = get_map();
     const furn_id &cur_smoker_type = here.furn( examp );
     furn_id next_smoker_type = furn_str_id::NULL_ID();
     if( cur_smoker_type == furn_f_smoking_rack_active ) {
@@ -6588,12 +6586,12 @@ static void mill_load_food( Character &you, const tripoint_bub_ms &examp,
     you.invalidate_inventory();
 }
 
-void iexamine::on_smoke_out( const tripoint_bub_ms &examp, const time_point &start_time )
+void iexamine::on_smoke_out( map &here, const tripoint_bub_ms &examp, const time_point &start_time )
 {
-    const furn_id &f = get_map().furn( examp );
+    const furn_id &f = here.furn( examp );
     if( f == furn_f_smoking_rack_active ||
         f == furn_f_metal_smoking_rack_active ) {
-        smoker_finalize( get_avatar(), examp, start_time );
+        smoker_finalize( here, get_avatar(), examp, start_time );
     }
 }
 
@@ -7146,6 +7144,10 @@ void iexamine::workbench_internal( Character &you, const tripoint_bub_ms &examp,
                     break;
                 }
                 selected_craft = crafts[amenu2.ret].get_item();
+                if( selected_craft->is_awaiting_collection() ) {
+                    craft_collect_finalized( crafts[amenu2.ret] );
+                    break;
+                }
                 const recipe &rec = selected_craft->get_making();
                 std::optional<std::vector<attention_plan>> chosen;
                 if( rec.has_remaining_attention_steps( selected_craft->get_current_step() )

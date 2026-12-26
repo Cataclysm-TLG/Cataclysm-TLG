@@ -222,27 +222,7 @@
     "pocket_data": [ { "pocket_type": "MAGAZINE", "ammo_restriction": { "gasoline": 450 }, "watertight": true, "rigid": true } ],
     "charges_per_use": 5,
     "techniques": [ "SWEEP" ],
-    "use_action": {
-      "type": "effect_on_conditions",
-      "menu_text": "Turn on",
-      "effect_on_conditions": [
-        {
-          "id": "EOC_toolweapon_activate_heavy_masonrysaw",
-          "condition": { "math": [ "rng(0, 10) - n_damage_level() > 5" ] },
-          "effect": {
-            "run_eocs": "EOC_toolweapon_activate",
-            "variables": {
-              "turn_cost": "0.8",
-              "transform_target": "heavy_masonrysaw_on",
-              "success_message": { "i18n": true, "str": "With a roar, the <npc_name> screams to life!" },
-              "volume": 60,
-              "failure_message": { "i18n": true, "str": "You yank the cord, but nothing happens." }
-            }
-          },
-          "false_effect": { "u_message": "You yank the cord, but nothing happens." }
-        }
-      ]
-    },
+    "use_action": { "target": "heavy_masonrysaw_on", "msg": "The %s roars to life.", "menu_text": "Turn on", "type": "transform" },
     "flags": [ "NONCONDUCTIVE", "FRAGILE_MELEE" ],
     "melee_damage": { "bash": 6 },
     "tool_ammo": [ "gasoline" ]

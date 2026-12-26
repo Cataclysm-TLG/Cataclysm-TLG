@@ -46,6 +46,7 @@
 #include "event.h"
 #include "event_bus.h"
 #include "explosion.h"
+#include "faction.h"
 #include "field.h"
 #include "field_type.h"
 #include "flag.h"
@@ -244,6 +245,8 @@ static const efftype_id effect_weak_antibiotic_visible( "weak_antibiotic_visible
 static const efftype_id effect_webbed( "webbed" );
 static const efftype_id effect_zapped( "zapped" );
 
+static const faction_id faction_your_followers( "your_followers" );
+
 static const flag_id json_flag_GRAB_FILTER( "GRAB_FILTER" );
 static const flag_id json_flag_NUMB( "NUMB" );
 static const flag_id json_flag_VERMINOUS( "VERMINOUS" );
@@ -254,7 +257,6 @@ static const furn_str_id furn_f_translocator_buoy( "f_translocator_buoy" );
 
 static const harvest_drop_type_id harvest_drop_blood( "blood" );
 
-static const itype_id itype_advanced_ecig( "advanced_ecig" );
 static const itype_id itype_apparatus( "apparatus" );
 static const itype_id itype_arcade_machine( "arcade_machine" );
 static const itype_id itype_atomic_coffeepot( "atomic_coffeepot" );
@@ -270,7 +272,6 @@ static const itype_id itype_cigar( "cigar" );
 static const itype_id itype_cigar_lit( "cigar_lit" );
 static const itype_id itype_cow_bell( "cow_bell" );
 static const itype_id itype_detergent( "detergent" );
-static const itype_id itype_ecig( "ecig" );
 static const itype_id itype_efile_photos( "efile_photos" );
 static const itype_id itype_fire( "fire" );
 static const itype_id itype_geiger_on( "geiger_on" );
@@ -317,6 +318,7 @@ static const itype_id itype_water_purifying_active( "water_purifying_active" );
 static const itype_id itype_wax( "wax" );
 static const itype_id itype_weather_reader( "weather_reader" );
 
+static const json_character_flag json_flag_CANNOT_USE_COMPUTERS( "CANNOT_USE_COMPUTERS" );
 static const json_character_flag json_flag_ENHANCED_VISION( "ENHANCED_VISION" );
 static const json_character_flag json_flag_HYPEROPIC( "HYPEROPIC" );
 static const json_character_flag json_flag_GLARE_RESIST( "GLARE_RESIST" );
@@ -583,21 +585,27 @@ std::optional<int> iuse::smoking( Character *p, item *it, const tripoint_bub_ms 
 
 std::optional<int> iuse::ecig( Character *p, item *it, const tripoint_bub_ms & )
 {
-    if( it->typeId() == itype_ecig ) {
-        p->add_msg_if_player( m_neutral, _( "You take a puff from your electronic cigarette." ) );
-    } else if( it->typeId() == itype_advanced_ecig ) {
-        if( p->has_charges( itype_nicotine_liquid, 1 ) ) {
-            p->add_msg_if_player( m_neutral,
-                                  _( "You inhale some vapor from your advanced electronic cigarette." ) );
-            p->use_charges( itype_nicotine_liquid, 1 );
-            item dummy_ecig = item( itype_ecig, calendar::turn );
-            p->consume_effects( dummy_ecig );
-        } else {
-            p->add_msg_if_player( m_info, _( "You don't have any nicotine liquid!" ) );
-            return std::nullopt;
-        }
+    if( !p->is_wielding( *it ) && !p->is_worn( *it ) ) {
+        p->add_msg_if_player( _( "You need to be wielding the %s to use it." ), it->tname() );
+        return std::nullopt;
     }
+    if( !it->ammo_sufficient( p ) ) {
+        p->add_msg_if_player( m_bad, _( "Your %s is out of battery." ), it->tname() );
+        return std::nullopt;
+    }
+    item *liquid = it->get_contents().get_item_with( []( const item & contained ) {
+        return contained.typeId() == itype_nicotine_liquid;
+    } );
+
+    if( liquid == nullptr || liquid->charges < 1 ) {
+        p->add_msg_if_player( m_bad, _( "Your %s is out of nicotine liquid." ), it->tname() );
+        return std::nullopt;
+    }
+    p->add_msg_if_player( m_neutral, _( "You take a puff from your %s." ), it->tname() );
+    p->reduce_charges( liquid, 1 );
     p->vitamin_mod( vitamin_nicotine, 2 );
+    p->add_addiction( addiction_nicotine, 25 );
+    p->mod_moves( 2 );
     return 1;
 }
 
@@ -1476,6 +1484,7 @@ std::optional<int> iuse::petfood( Character *p, item *it, const tripoint_bub_ms 
 
     creature_tracker &creatures = get_creature_tracker();
     if( monster *const mon = creatures.creature_at<monster>( *pnt, true ) ) {
+
         p->mod_moves( -to_moves<int>( 1_seconds ) );
 
         bool can_feed = false;
@@ -1488,10 +1497,18 @@ std::optional<int> iuse::petfood( Character *p, item *it, const tripoint_bub_ms 
                 break;
             }
         }
-
         if( !can_feed ) {
             p->add_msg_if_player( _( "The %s doesn't want that kind of food." ), mon->get_name() );
             return std::nullopt;
+        }
+
+        std::optional<basecamp *> bcp = overmap_buffer.find_camp( p->pos_abs_omt().xy() );
+        if( bcp ) {
+            basecamp *actual_camp = *bcp;
+            if( actual_camp->get_owner() != faction_your_followers ) {
+                p->add_msg_if_player( _( "That animal belongs to %s." ), actual_camp->get_owner()->name );
+                return std::nullopt;
+            }
         }
 
         bool halluc = mon->is_hallucination();
@@ -3286,9 +3303,9 @@ std::optional<int> iuse::tazer( Character *p, item *it, const tripoint_bub_ms &p
             // Remove orphan grabs by running try_remove_grab() with attacking set to true.
             p->try_remove_grab( true );
             p->add_msg_player_or_npc( m_good,
-                                      _( "You escape the grasp of %s!" ),
-                                      _( "<npcname> escapes the grasp of %s!" ),
-                                      target->disp_name() );
+                                      _( "You are released from %s grasp!" ),
+                                      _( "<npcname> is released from %s grasp!" ),
+                                      target->disp_name( true ) );
         }
         if( target_size < 4 && one_in( target_size ) ) {
             target->add_effect( effect_downed, 1_turns );
@@ -4168,13 +4185,12 @@ std::optional<int> iuse::blood_draw( Character *p, item *it, const tripoint_bub_
     item blood( itype_blood, calendar::turn );
     bool drew_blood = false;
     bool acid_blood = false;
-    bool vampire = false;
-    units::temperature blood_temp = units::from_kelvin( -1.0f ); //kelvins
+    units::temperature blood_temp = units::from_kelvin( -1.0f );
     for( item &map_it : here.i_at( pos.xy() ) ) {
         if( map_it.is_corpse() &&
             query_yn( _( "Draw blood from %s?" ),
                       colorize( map_it.tname(), map_it.color_in_inventory() ) ) ) {
-            p->add_msg_if_player( m_info, _( "You drew blood from the %s…" ), map_it.tname() );
+            p->add_msg_if_player( m_info, _( "You draw blood from the %s…" ), map_it.tname() );
             drew_blood = true;
             blood_temp = map_it.temperature;
 
@@ -4194,43 +4210,11 @@ std::optional<int> iuse::blood_draw( Character *p, item *it, const tripoint_bub_
         }
     }
 
-    if( !drew_blood && query_yn( _( "Draw your own blood?" ) ) ) {
-        p->add_msg_if_player( m_info, _( "You drew your own blood…" ) );
-        drew_blood = true;
-        blood_temp = units::from_celsius( 37 );
-        if( p->has_trait( trait_ACIDBLOOD ) ) {
-            acid_blood = true;
-        }
-        if( p->has_trait( trait_VAMPIRE ) ) {
-            vampire = true;
-        }
-        // From wikipedia,
-        // "To compare, this (volume of blood loss that causes death) is five to eight times
-        // as much blood as people usually give in a blood donation.[2]"
-        // This is half a TU, hence I'm setting it to 1/10th of a lethal exsanguination.
-        p->vitamin_mod( vitamin_redcells, vitamin_redcells->min() / 10 );
-        p->vitamin_mod( vitamin_blood, vitamin_blood->min() / 10 );
-        p->mod_pain( 3 );
-    }
-
     if( acid_blood ) {
-        item acid( itype_blood_acid, calendar::turn );
-        acid.set_item_temperature( blood_temp );
-        it->put_in( acid, pocket_type::CONTAINER );
-        if( one_in( 3 ) ) {
-            if( it->inc_damage() ) {
-                p->add_msg_if_player( m_info, _( "…but acidic blood melts the %s, destroying it!" ),
-                                      it->tname() );
-                p->i_rem( it );
-                return 0;
-            }
-            p->add_msg_if_player( m_info, _( "…but acidic blood damages the %s!" ), it->tname() );
-        }
-        return 1;
-    }
-
-    if( vampire ) {
-        p->vitamin_mod( vitamin_human_blood_vitamin, -500 );
+        p->add_msg_if_player( m_info, _( "…but the acidic blood melts the %s, destroying it!" ),
+                              it->tname() );
+        p->i_rem( it );
+        return 0;
     }
 
     if( !drew_blood ) {
@@ -4296,20 +4280,6 @@ std::optional<int> iuse::lumber( Character *p, item *it, const tripoint_bub_ms &
     return 1;
 }
 
-static int chop_moves( Character *p, item *it )
-{
-    // quality of tool
-    const int quality = it->get_quality( qual_AXE );
-
-    // attribute; regular tools - based on STR, powered tools - based on DEX
-    const int attr = it->has_flag( flag_POWERED ) ? p->dex_cur : p->get_arm_str();
-
-    int moves = to_moves<int>( time_duration::from_minutes( 60 - attr ) / std::pow( 2, quality - 1 ) );
-    const int helpersize = p->get_num_crafting_helpers( 3 );
-    moves *= ( 1.0f - ( helpersize / 10.0f ) );
-    return moves;
-}
-
 std::optional<int> iuse::chop_tree( Character *p, item *it, const tripoint_bub_ms & )
 {
     if( !p ) {
@@ -4336,16 +4306,16 @@ std::optional<int> iuse::chop_tree( Character *p, item *it, const tripoint_bub_m
     const tripoint_bub_ms &pnt = *pnt_;
     if( !f( pnt ) ) {
         if( pnt == p->pos_bub( here ) ) {
-            p->add_msg_if_player( m_info, _( "You're not stern enough to shave yourself with THIS." ) );
+            p->add_msg_if_player( m_info, _( "You cannot chop yourself down." ) );
         } else {
-            p->add_msg_if_player( m_info, _( "You can't chop down that." ) );
+            p->add_msg_if_player( m_info, _( "You can't chop that down." ) );
         }
         return std::nullopt;
     }
     if( p->is_avatar() && !g->warn_player_maybe_anger_local_faction( true ) ) {
         return std::nullopt; // player declined to anger locals
     }
-    int moves = chop_moves( p, it );
+    int moves = p->chop_moves( *it );
     const std::vector<Character *> helpers = p->get_crafting_helpers();
     for( std::size_t i = 0; i < helpers.size() && i < 3; i++ ) {
         add_msg( m_info, _( "%s helps with this task…" ), helpers[i]->get_name() );
@@ -4389,8 +4359,8 @@ std::optional<int> iuse::chop_logs( Character *p, item *it, const tripoint_bub_m
         p->add_msg_if_player( m_info, _( "You can't chop that." ) );
         return std::nullopt;
     }
-
-    int moves = chop_moves( p, it );
+    // It's a bit easier than cutting down a whole ass tree.
+    int moves = static_cast<int>( std::round( p->chop_moves( *it ) * 0.8 ) );
     const std::vector<Character *> helpers = p->get_crafting_helpers();
     for( std::size_t i = 0; i < helpers.size() && i < 3; i++ ) {
         add_msg( m_info, _( "%s helps with this task…" ), helpers[i]->get_name() );
@@ -4516,7 +4486,8 @@ std::optional<int> iuse::hacksaw( Character *p, item *it, const tripoint_bub_ms 
     query += "\n";
     query += _( "Time to complete: " );
     int required_moves = p->activity.moves_left;
-    add_msg_debug( debugmode::DF_ACTIVITY, "iuse hacksaw required_moves: %d.", required_moves );
+    add_msg_debug( debugmode::DF_ACTIVITY,
+                   "iuse hacksaw required_moves before exertion and speed adjustment: %d.", required_moves );
 
     // We must exceed 15x the number of minutes required for the terrain/furniture.
     if( it->has_quality( qual_SAW_M ) && it->get_quality( qual_SAW_M ) * 90000 < required_moves ) {
@@ -4527,7 +4498,7 @@ std::optional<int> iuse::hacksaw( Character *p, item *it, const tripoint_bub_ms 
 
     const float weary_mult = p->exertion_adjusted_move_multiplier( p->activity.exertion_level() );
     time_duration required_time = time_duration::from_turns( required_moves * weary_mult /
-                                  p->get_speed() );
+                                  ( p->get_speed() / 100.f ) );
     const std::string time_string = colorize( to_string( required_time, true ), c_light_gray );
     query += time_string;
 
@@ -5206,6 +5177,11 @@ std::optional<int> iuse::robotcontrol( Character *p, item *it, const tripoint_bu
             return std::nullopt;
         }
 
+        if( p->has_flag( json_flag_CANNOT_USE_COMPUTERS ) ) {
+            p->add_msg_if_player( m_info, _( "You don't have any idea how to operate that." ) );
+            return std::nullopt;
+        }
+
         if( p->has_flag( json_flag_HYPEROPIC ) && !p->worn_with_flag( flag_FIX_FARSIGHT ) &&
             !p->has_effect( effect_contacts ) && !p->has_effect( effect_transition_contacts ) &&
             !p->has_flag( json_flag_ENHANCED_VISION ) ) {
@@ -5377,6 +5353,11 @@ std::optional<int> iuse::efiledevice( Character *p, item *it, const tripoint_bub
         return std::nullopt;
     }
     if( p->cant_do_underwater() ) {
+        return std::nullopt;
+    }
+    if( p->has_flag( json_flag_CANNOT_USE_COMPUTERS ) ) {
+        p->add_msg_if_player( m_info,
+                              _( "You push some buttons but have no idea how to get it to work." ) );
         return std::nullopt;
     }
     if( p->has_trait( trait_ILLITERATE ) ) {
@@ -6322,6 +6303,7 @@ static bool show_photo_selection( Character &p, item &it, const std::string &var
 
 std::optional<int> iuse::camera( Character *p, item *it, const tripoint_bub_ms & )
 {
+
     enum {c_shot, c_view};
 
     // From item processing
@@ -7415,7 +7397,19 @@ std::optional<int> iuse::capture_monster_act( Character *p, item *it, const trip
 
         // Capture the thing, if it's on the target square.
         if( const monster *const mon_ptr = get_creature_tracker().creature_at<monster>( target ) ) {
+            // std::optional<basecamp *> bcp = overmap_buffer.find_camp( p->pos_abs_omt().xy() );
             const monster &f = *mon_ptr;
+            if( !f.is_pet() ) {
+                p->add_msg_if_player( _( "%s is not a tame creature that you own." ), f.disp_name( false, true ) );
+                return std::nullopt;
+            }
+            // if( bcp && !f.is_pet() ) {
+            //     basecamp *actual_camp = *bcp;
+            //     if( actual_camp->get_owner() != faction_your_followers ) {
+            //         p->add_msg_if_player( _( "That belongs to %s." ), actual_camp->get_owner()->name );
+            //         return std::nullopt;
+            //     }
+            // }
 
             if( f.get_size() > Creature::size_map.find( capacity )->second ) {
                 p->add_msg_if_player( m_info, _( "The %1$s is too big to put in your %2$s." ),
@@ -7442,7 +7436,7 @@ std::optional<int> iuse::capture_monster_act( Character *p, item *it, const trip
             }
             p->mod_moves( -to_moves<int>( 1_seconds ) );
         } else {
-            add_msg( _( "The %s can't capture nothing" ), it->tname() );
+            add_msg( _( "The %s can't capture something if it isn't there." ), it->tname() );
             return std::nullopt;
         }
     }
@@ -8095,6 +8089,9 @@ static item *wield_before_use( Character *const p, item *const it, const std::st
 
 std::optional<int> iuse::craft( Character *p, item *it, const tripoint_bub_ms & )
 {
+    if( p->controlling_vehicle ) {
+        return std::nullopt;
+    }
     if( p->cant_do_mounted() ) {
         return std::nullopt;
     }
@@ -8116,6 +8113,10 @@ std::optional<int> iuse::craft( Character *p, item *it, const tripoint_bub_ms & 
         return std::nullopt;
     }
     it = craft_loc.get_item();
+    if( it->is_awaiting_collection() ) {
+        craft_collect_finalized( craft_loc );
+        return 0;
+    }
     const recipe &rec = it->get_making();
     std::optional<std::vector<attention_plan>> chosen;
     if( rec.has_remaining_attention_steps( it->get_current_step() ) && p->is_avatar() ) {
@@ -8350,6 +8351,10 @@ std::optional<int> iuse::measure_resonance( Character *p, item *it, const tripoi
 
 std::optional<int> iuse::ebooksave( Character *p, item *it, const tripoint_bub_ms & )
 {
+    if( p->has_flag( json_flag_CANNOT_USE_COMPUTERS ) ) {
+        p->add_msg_if_player( m_info, _( "You push some buttons but it's all meaningless to you." ) );
+        return std::nullopt;
+    }
     if( !p ) {
         debugmsg( "%s called action ebooksave that requires character but no character is present",
                   it->typeId().str() );

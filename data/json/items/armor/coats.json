@@ -466,13 +466,13 @@
       {
         "covers": [ "arm_l", "arm_r" ],
         "specifically_covers": [ "arm_shoulder_l", "arm_shoulder_r", "arm_upper_r", "arm_upper_l", "arm_elbow_r", "arm_elbow_l" ],
-        "coverage": 100,
+        "coverage": 98,
         "encumbrance": 14
       },
       { "covers": [ "arm_l", "arm_r" ], "specifically_covers": [ "arm_lower_l", "arm_lower_r" ], "coverage": 98 },
       {
         "covers": [ "cephalopod_tentacle_l", "cephalopod_tentacle_r" ],
-        "coverage": 100,
+        "coverage": 98,
         "specifically_covers": [ "cephalopod_tentacle_l_base", "cephalopod_tentacle_r_base" ],
         "encumbrance": 14
       },
@@ -1667,12 +1667,12 @@
         "//": "min. length really just a hack to avoid adding a flag.",
         "moves": 800,
         "description": "Pockets for deltoid ballistic plates.",
-        "item_restriction": [ "iotv_shoulder_plate" ]
+        "item_restriction": [ "deltoid_plates" ]
       }
     ],
     "warmth": 15,
     "material_thickness": 0.4,
-    "flags": [ "VARSIZE", "POCKETS", "OUTER" ]
+    "flags": [ "VARSIZE", "POCKETS" ]
   },
   {
     "id": "jacket_chef",

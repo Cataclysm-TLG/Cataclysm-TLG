@@ -59,7 +59,7 @@
       "}": "f_rubble",
       "~": "f_shower"
     },
-    "items": { "t": { "item": "SUS_toilet", "chance": 50 } },
+    "items": { "t": { "item": "SUS_toilet", "chance": 70 } },
     "toilets": { "t": {  } }
   },
   {

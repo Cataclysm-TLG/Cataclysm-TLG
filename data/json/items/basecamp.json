@@ -1,19 +1,5 @@
 [
   {
-    "id": "fake_char_kiln",
-    "//": "The stationary object needs a larger capacity than the portable base object",
-    "type": "ITEM",
-    "subtypes": [ "TOOL" ],
-    "copy-from": "fake_crafting_tool",
-    "name": { "str": "basecamp kiln" },
-    "description": "A fake kiln used for basecamps.",
-    "sub": "char_kiln",
-    "//1": "250 liters of materials can produce 100 liters of charcoal.",
-    "//3": "50000 charges of charcoal is 250 liters, the size of the largest charcoal kiln.",
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "charcoal": 50000 } } ],
-    "tool_ammo": [ "charcoal" ]
-  },
-  {
     "id": "fake_char_smoker",
     "//": "The stationary object needs a larger capacity than the portable base object",
     "type": "ITEM",

@@ -864,7 +864,7 @@ class item : public visitable
         bool allow_crafting_component() const;
 
         // seal the item's pockets. used for crafting and spawning items.
-        bool seal();
+        bool seal( bool force = false );
 
         bool all_pockets_sealed() const;
         bool any_pockets_sealed() const;
@@ -1016,7 +1016,7 @@ class item : public visitable
          */
         item in_its_container( int qty = 0 ) const;
         item in_container( const itype_id &container_type, int qty = 0, bool sealed = true,
-                           const std::string &container_variant = "" ) const;
+                           const std::string &container_variant = "", bool force_sealed = false ) const;
         void add_automatic_whitelist();
         void clear_automatic_whitelist();
 
@@ -1083,6 +1083,12 @@ class item : public visitable
          * @param mod How many charges should be removed.
          */
         void mod_charges( int mod );
+
+        /**
+         * Store items current location into spawn_location, if flag PRESERVE_SPAWN_LOC is present. Works
+         * recursively.
+         */
+        void preserve_location( const tripoint_abs_ms &location );
 
         /**
          * Returns rate of rot (rot/h) at the given temperature
@@ -2295,6 +2301,8 @@ class item : public visitable
         int get_warmth() const;
         /** Returns the warmth on the body part of the item on a specific bp. */
         int get_warmth( const bodypart_id &bp ) const;
+        /** Clears and fills @p result with the warmth provided by this item for each covered body part. */
+        void get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &result ) const;
         /**
          * Returns the @ref islot_armor::thickness value, or 0 for non-armor. Thickness is are
          * relative value that affects the items resistance against bash / cutting / bullet damage.
@@ -3093,6 +3101,9 @@ class item : public visitable
         int get_passive_end_counter() const;
         void set_passive_end_counter( int c );
 
+        bool is_awaiting_collection() const;
+        void set_awaiting_collection( bool v );
+
         std::vector<enchant_cache> get_proc_enchantments() const;
         std::vector<enchantment> get_defined_enchantments() const;
         // calculates the enchantment value as if this item were wielded.
@@ -3189,6 +3200,10 @@ class item : public visitable
         item *get_item_with( const std::function<bool( const item & )> &filter );
         const item *get_item_with( const std::function<bool( const item & )> &filter ) const;
 
+
+        /** Used by cut_up() and item::salvage_on_break() **/
+        std::optional<recipe> find_uncraft_recipe() const;
+
         /**
          * returns the number of items stacks in contents
          * each item that is not count_by_charges,
@@ -3211,6 +3226,8 @@ class item : public visitable
         void combine( const item_contents &read_input, bool convert = false );
 
         bool is_collapsed() const;
+
+        units::mass proportional_weight( int material_portions ) const;
 
     private:
         /** migrates an item into this item. */
@@ -3386,6 +3403,10 @@ class item : public visitable
                 int passive_start_counter = 0;
                 int passive_end_counter = 0;
 
+                // Terminal unattended liquid step finished; held at full progress
+                // until the player explicitly collects (pours) it.
+                bool awaiting_collection = false;
+
                 // Original crafter (for env-check fallback when craft is on
                 // map/vehicle and the crafter is no longer on top of it).
                 character_id crafter_id;
@@ -3476,7 +3497,7 @@ class item : public visitable
         mutable cat_cache cached_category;
 
         /** Is this item electronically browsed? */
-        bool browsed;
+        bool browsed = false;
         /** Additional encumbrance this item (not itype) has. */
         units::volume additional_encumbrance = 0_ml;
 

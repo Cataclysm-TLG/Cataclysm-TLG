@@ -144,7 +144,6 @@
     "color": "green",
     "required_level": 2,
     "max_level": 5,
-    "proficiencies": [ { "proficiency": "prof_furriery", "time_factor": 0.2, "fail_factor": 0.2, "include_prereqs": false } ],
     "intelligence": 7,
     "time": "20 m",
     "melee_damage": { "bash": 5 },

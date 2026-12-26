@@ -385,7 +385,7 @@
     "activity_level": "MODERATE_EXERCISE",
     "time": "5 m",
     "qualities": [ { "id": "CUT", "level": 2 } ],
-    "components": [ [ [ "rubber_tire_strip", 1 ] ] ]
+    "components": [ [ [ "rubber_tire_strip", 2 ] ] ]
   },
   {
     "result": "tire_medium_slick",
@@ -441,7 +441,7 @@
     "activity_level": "MODERATE_EXERCISE",
     "time": "5 m",
     "qualities": [ { "id": "CUT", "level": 2 } ],
-    "components": [ [ [ "rubber_tire_chunk", 3 ] ] ]
+    "components": [ [ [ "rubber_tire_chunk", 4 ] ] ]
   },
   {
     "result": "rubber_tire_strip",
@@ -665,19 +665,5 @@
     "time": "30 s",
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [ [ [ "zipper_long_plastic", 1 ] ], [ [ "plastic_sheet", 4 ] ] ]
-  },
-  {
-    "result": "dry_seaweed_pile",
-    "type": "uncraft",
-    "activity_level": "NO_EXERCISE",
-    "time": "10 s",
-    "components": [ [ [ "dry_seaweed", 20 ] ] ]
-  },
-  {
-    "result": "seaweed_pile",
-    "type": "uncraft",
-    "activity_level": "NO_EXERCISE",
-    "time": "10 s",
-    "components": [ [ [ "seaweed", 20 ] ] ]
   }
 ]

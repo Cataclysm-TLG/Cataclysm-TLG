@@ -108,7 +108,6 @@
       { "item": "caff_gum", "prob": 7, "count": [ 1, 10 ] },
       { "item": "nic_gum", "prob": 1, "count": [ 1, 10 ] },
       [ "improve_sights", 10 ],
-      [ "waterproof_gunmod", 4 ],
       [ "u_shotgun", 4 ],
       [ "RPG", 1 ],
       [ "RPG-7_ammo", 1 ],
@@ -202,8 +201,7 @@
       { "item": "camera", "container-item": "camera_bag", "prob": 5, "charges": [ 0, 150 ] },
       [ "camera_bag", 10 ],
       [ "chem_hexamine", 5 ],
-      { "item": "ar_glasses_basic", "prob": 1, "charges": [ 0, -1 ] },
-      { "item": "ar_glasses_advanced", "prob": 1, "charges": [ 0, -1 ] }
+      { "item": "smart_glasses", "prob": 1, "charges": [ 0, -1 ] }
     ]
   },
   {

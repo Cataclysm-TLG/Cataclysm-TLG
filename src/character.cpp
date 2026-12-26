@@ -24,6 +24,7 @@
 #include "avatar_action.h"
 #include "bionics.h"
 #include "cached_options.h"
+#include "calendar.h"
 #include "cata_assert.h"
 #include "cata_utility.h"
 #include "catacharset.h"
@@ -267,6 +268,7 @@ static const efftype_id effect_onfire( "onfire" );
 static const efftype_id effect_paincysts( "paincysts" );
 static const efftype_id effect_pre_conjunctivitis_bacterial( "pre_conjunctivitis_bacterial" );
 static const efftype_id effect_pre_conjunctivitis_viral( "pre_conjunctivitis_viral" );
+static const efftype_id effect_playing_instrument( "playing_instrument" );
 static const efftype_id effect_quadruped_full( "quadruped_full" );
 static const efftype_id effect_quadruped_half( "quadruped_half" );
 static const efftype_id effect_recover( "recover" );
@@ -410,6 +412,7 @@ static const proficiency_id proficiency_prof_traps( "prof_traps" );
 static const proficiency_id proficiency_prof_trapsetting( "prof_trapsetting" );
 static const proficiency_id proficiency_prof_field_medic( "prof_field_medic" );
 
+static const quality_id qual_AXE( "AXE" );
 static const quality_id qual_DRILL( "DRILL" );
 static const quality_id qual_HAMMER( "HAMMER" );
 static const quality_id qual_LIFT( "LIFT" );
@@ -949,9 +952,10 @@ creature_size Character::get_size() const
     return size_class;
 }
 
-std::string Character::disp_name( bool capitalize_first ) const
+std::string Character::disp_name( bool possessive, bool capitalize_first ) const
 {
-    return is_avatar() ? as_avatar()->display_name( capitalize_first ) : as_npc()->display_name();
+    return is_avatar() ? as_avatar()->display_name( possessive,
+            capitalize_first ) : as_npc()->display_name( possessive );
 }
 
 std::string Character::disp_profession() const
@@ -972,7 +976,7 @@ std::string Character::disp_profession() const
 
 std::string Character::name_and_maybe_activity() const
 {
-    return disp_name( true );
+    return disp_name( false, true );
 }
 
 std::string Character::skin_name() const
@@ -1943,6 +1947,13 @@ void Character::mount_creature( monster &z )
     z.facing = facing;
     invalidate_tile_eye_level_cache();
     recalc_sight_limits();
+
+    // Switch from potentially invalid crouch or prone to trot.
+    // Trot is sustained and doesn't spend stamina, so it's a good default for animal riding.
+    if( get_steed_type() == steed_type::ANIMAL ) {
+        set_movement_mode( move_mode_run );
+    }
+
     mod_moves( -100 );
 }
 
@@ -2636,6 +2647,11 @@ bool Character::can_switch_to( const move_mode_id &mode ) const
         get_steed_type() == steed_type::NONE && mode->type() != move_mode_type::WALKING ) {
         return false;
     }
+    if( get_steed_type() == steed_type::ANIMAL &&
+        ( mode->type() == move_mode_type::PRONE || mode->type() == move_mode_type::CROUCHING ) ) {
+        return false;
+    }
+    // Only running modes are restricted at the moment and only when its your legs doing the running
     return get_steed_type() != steed_type::NONE || mode->type() != move_mode_type::RUNNING || can_run();
 }
 
@@ -3692,6 +3708,12 @@ void Character::invalidate_weight_carried_cache()
     cached_weight_carried = std::nullopt;
 }
 
+void Character::invalidate_flag_caches()
+{
+    trait_flag_cache.clear();
+    bio_flag_cache.clear();
+}
+
 units::mass Character::best_nearby_lifting_assist() const
 {
     return best_nearby_lifting_assist( this->pos_bub() );
@@ -4148,11 +4170,9 @@ bool Character::meets_requirements( const item &it, const item &context ) const
 void Character::normalize()
 {
     Creature::normalize();
-
     activity_history.weary_clear();
     martial_arts_data->reset_style();
     weapon = item( itype_id::NULL_ID(), calendar::turn_zero );
-
     set_body();
     recalc_hp();
     set_all_parts_temp_conv( BODYTEMP_NORM );
@@ -4167,7 +4187,6 @@ void Character::die( map *, Creature *nkiller )
     set_all_parts_hp_cur( 0 );
     set_killer( nkiller );
     set_time_died( calendar::turn );
-
     if( has_effect( effect_heavysnare ) ) {
         inv->add_item( item( itype_rope_6, calendar::turn_zero ) );
         inv->add_item( item( itype_snare_trigger, calendar::turn_zero ) );
@@ -4524,41 +4543,17 @@ std::pair<int, int> Character::climate_control_strength() const
     return { power_heat, power_chill };
 }
 
-std::map<bodypart_id, int> Character::get_wind_resistance( const std::map <bodypart_id,
-        std::vector<const item *>> &clothing_map ) const
+std::map<bodypart_id, int> Character::get_wind_resistance() const
 {
-
-    std::map<bodypart_id, int> ret;
-    for( const bodypart_id &bp : get_all_body_parts() ) {
-        ret.emplace( bp, 0 );
-    }
-    bool in_shell = has_active_mutation( trait_SHELL2 ) ||
-                    has_active_mutation( trait_SHELL3 );
-    // Your shell provides complete wind protection if you're inside it
-    if( in_shell ) { // NOLINT(bugprone-branch-clone)
+    std::map<bodypart_id, int> ret = worn.wind_resistance( *this );
+    const bool in_shell = has_active_mutation( trait_SHELL2 ) ||
+                          has_active_mutation( trait_SHELL3 );
+    // Your shell provides complete wind protection if you're inside it.
+    if( in_shell ) {
         for( std::pair<const bodypart_id, int> &this_bp : ret ) {
             this_bp.second = 100;
         }
-        return ret;
     }
-
-    for( const std::pair<const bodypart_id, std::vector<const item *>> &on_bp : clothing_map ) {
-        const bodypart_id &bp = on_bp.first;
-
-        int coverage = 0;
-        float totalExposed = 1.0f;
-        int penalty = 100;
-
-        for( const item *it : on_bp.second ) {
-            const item &i = *it;
-            penalty = 100 - i.wind_resist();
-            coverage = std::max( 0, i.get_coverage( bp ) - penalty );
-            totalExposed *= ( 1.0 - coverage / 100.0 ); // Coverage is between 0 and 1?
-        }
-
-        ret[bp] = 100 - totalExposed * 100;
-    }
-
     return ret;
 }
 
@@ -5613,34 +5608,65 @@ void Character::update_needs( int rate_multiplier )
     } else if( asleep ) {
         if( rates.recovery > 0.0f ) {
             int recovered = roll_remainder( rates.recovery * rate_multiplier );
-            if( get_fatigue() - recovered < -20 ) {
+            if( get_fatigue() - recovered < 10 ) {
                 // Should be wake up, but that could prevent some retroactive regeneration
                 sleep.set_duration( 1_turns );
                 mod_fatigue( -25 );
             } else {
                 if( has_effect( effect_disrupted_sleep ) ) {
-                    recovered *= .5;
+                    if( recovered > 0 ) {
+                        recovered = static_cast<int>( recovered * 0.5f );
+                    }
                 }
-                mod_fatigue( -recovered );
-                // Sleeping on the ground, no bionic = 1x rest_modifier
-                // Sleeping on a bed, no bionic      = 2x rest_modifier
-                // Sleeping on a comfy bed, no bionic= 3x rest_modifier
+                // REDUCE FATIGUE
+                // Fatigue is just sleepiness. It isn't sleep deprivation or sleep hygeine.
+                // A full night's sleep should always leave it at or close to 0, because even if
+                // you slept badly, you can't just immediately knock out for 8 more hours when you wake up.
+                float fatigue_multiplier = 1.f;
+                // rest_modifier is for sleep deprivation.
+                float rest_modifier = 1.f;
+                const int comfort = get_comfort_at( pos_bub() ).comfort;
+                if( comfort >= comfort_data::COMFORT_SLIGHTLY_COMFORTABLE ) {
+                    if( comfort >= comfort_data::COMFORT_VERY_COMFORTABLE ) {
+                        rest_modifier *= 3;
+                        if( one_in( 8 ) ) {
+                            fatigue_multiplier += 1.f;
+                        }
+                    } else if( comfort >= comfort_data::COMFORT_COMFORTABLE ) {
+                        rest_modifier *= 2.5;
+                        if( one_in( 16 ) ) {
+                            fatigue_multiplier += 1.f;
+                        }
+                    } else {
+                        rest_modifier *= 2;
+                        if( one_in( 32 ) ) {
+                            fatigue_multiplier += 1.f;
+                        }
+                    }
+                }
+                int current_fatigue = get_fatigue();
+                if( current_fatigue >= fatigue_levels::TIRED ) {
+                    if( current_fatigue >= fatigue_levels::EXHAUSTED ) {
+                        fatigue_multiplier += 8.f;
+                    } else if( get_fatigue() >= fatigue_levels::DEAD_TIRED ) {
+                        fatigue_multiplier += 4.f;
+                    } else {
+                        fatigue_multiplier += 1.f;
+                    }
+                }
+                int fatigue_recovered = static_cast<int>( std::round( recovered * fatigue_multiplier ) );
+                mod_fatigue( -fatigue_recovered );
 
-                // Sleeping on the ground, bionic    = 3x rest_modifier
-                // Sleeping on a bed, bionic         = 6x rest_modifier
-                // Sleeping on a comfy bed, bionic   = 9x rest_modifier
-                float rest_modifier = ( has_flag( json_flag_STOP_SLEEP_DEPRIVATION ) ? 3 : 1 );
-                // Melatonin supplements also add a flat bonus to recovery speed
+                // REDUCE SLEEP DEPRIVATION
+                // Sleep deprivation represents our sleep hygeine. This is more heavily affected by sleep
+                // conditions, and we should not expect it to be nearly zero after a full night's sleep
+                // if we did not sleep well or we are not sleeping consistently.
+                if( has_flag( json_flag_STOP_SLEEP_DEPRIVATION ) ) {
+                    rest_modifier *= 3.f;
+                }
+                // Melatonin supplements also add a flat bonus to recovery speed.
                 if( has_effect( effect_melatonin ) ) {
                     rest_modifier += 1;
-                }
-                const int comfort = get_comfort_at( pos_bub() ).comfort;
-                if( comfort >= comfort_data::COMFORT_VERY_COMFORTABLE ) {
-                    rest_modifier *= 3;
-                } else if( comfort >= comfort_data::COMFORT_COMFORTABLE ) {
-                    rest_modifier *= 2.5;
-                } else if( comfort >= comfort_data::COMFORT_SLIGHTLY_COMFORTABLE ) {
-                    rest_modifier *= 2;
                 }
                 // If we're just tired, we'll get a decent boost to our sleep quality.
                 // The opposite is true for very tired characters.
@@ -5717,7 +5743,6 @@ void Character::update_needs( int rate_multiplier )
     } else if( get_respiration_effect_mod() < 0 ) {
         modify_respiration_effect_mod( std::min( -get_respiration_effect_mod(), rate_multiplier ) );
     }
-
 }
 
 needs_rates Character::calc_needs_rates() const
@@ -5801,7 +5826,7 @@ void Character::calc_sleep_recovery_rate( needs_rates &rates ) const
         const float accelerated_recovery_rate = 1.0f / accelerated_recovery_chance;
         rates.recovery += accelerated_recovery_rate;
     } else {
-        // Hunger and thirst advance *much* more slowly whilst we hibernate.
+        // Hunger and thirst advance *much* more slowly while we hibernate.
         rates.hunger *= ( 2.0f / 7.0f );
         rates.thirst *= ( 2.0f / 7.0f );
     }
@@ -5876,7 +5901,7 @@ void Character::check_needs_extremes()
                         category = "emaciated";
                     } else if( get_kcal_percent() < 0.5f ) {
                         category = "malnourished";
-                    } else if( get_kcal_percent() < 0.8f ) {
+                    } else if( get_kcal_percent() < 0.75f ) {
                         category = "low_cal";
                     }
                 } else {
@@ -5886,7 +5911,7 @@ void Character::check_needs_extremes()
                         category = "empty_emaciated";
                     } else if( get_kcal_percent() < 0.5f ) {
                         category = "empty_malnourished";
-                    } else if( get_kcal_percent() < 0.8f ) {
+                    } else if( get_kcal_percent() < 0.75f ) {
                         category = "empty_low_cal";
                     }
                 }
@@ -6106,7 +6131,7 @@ void Character::get_sick( bool is_flu )
 
 bool Character::is_hibernating() const
 {
-    // Hibernating only kicks in whilst Engorged; separate tracking for hunger/thirst here
+    // Hibernating only kicks in while Engorged; separate tracking for hunger/thirst here
     // as a safety catch.  One test subject managed to get two Colds during hibernation;
     // since those add fatigue and dry out the character, the subject went for the full 10 days plus
     // a little, and came out of it well into Parched.  Hibernating shouldn't endanger your
@@ -7539,8 +7564,8 @@ bool Character::invoke_item( item *used, const std::string &method, const tripoi
         std::string it_name = used->tname();
         if( used->has_flag( flag_USE_UPS ) ) {
             add_msg_if_player( m_info,
-                               n_gettext( "Your %s needs %d charge from some UPS.",
-                                          "Your %s needs %d charges from some UPS.",
+                               n_gettext( "Your %s needs %d kJ from a power bank.",
+                                          "Your %s needs %d kJ from a power bank.",
                                           ammo_req ),
                                it_name, ammo_req );
         } else if( used->has_flag( flag_USES_BIONIC_POWER ) ) {
@@ -7584,7 +7609,8 @@ bool Character::invoke_item( item *used, const std::string &method, const tripoi
 
     actually_used->activation_consume( charges_used.value(), pt, this );
 
-    if( actually_used->has_flag( flag_SINGLE_USE ) || actually_used->is_bionic() ||
+    if( actually_used->is_comestible() || actually_used->has_flag( flag_SINGLE_USE ) ||
+        actually_used->is_bionic() ||
         actually_used->is_deployable() ) {
         i_rem( actually_used );
         return true;
@@ -7798,7 +7824,7 @@ void Character::shout( std::string msg, bool order )
             if( is_avatar() ) {
                 msg = _( "yourself let out a piercing howl!" );
             } else if( get_player_character().sees( get_map(), *this ) ) {
-                msg = string_format( _( "%s let out a piercing howl!" ), disp_name( true ) );
+                msg = string_format( _( "%s let out a piercing howl!" ), disp_name( false, true ) );
             } else {
                 msg = _( "a piercing howl!" );
             }
@@ -7809,7 +7835,7 @@ void Character::shout( std::string msg, bool order )
             if( is_avatar() ) {
                 msg = _( "yourself scream loudly!" );
             } else if( get_player_character().sees( get_map(), *this ) ) {
-                msg = string_format( _( "%s scream loudly!" ), disp_name( true ) );
+                msg = string_format( _( "%s scream loudly!" ), disp_name( false, true ) );
             } else {
                 msg = _( "a loud scream!" );
             }
@@ -7820,7 +7846,7 @@ void Character::shout( std::string msg, bool order )
             if( is_avatar() ) {
                 msg = _( "yourself screech loudly!" );
             } else if( get_player_character().sees( get_map(), *this ) ) {
-                msg = string_format( _( "%s screech loudly!" ), disp_name( true ) );
+                msg = string_format( _( "%s screech loudly!" ), disp_name( false, true ) );
             } else {
                 msg = _( "a loud screech!" );
             }
@@ -7844,7 +7870,7 @@ void Character::shout( std::string msg, bool order )
             if( is_avatar() ) {
                 msg = _( "your own faint voice." );
             } else if( get_player_character().sees( get_map(), *this ) ) {
-                msg = string_format( _( "The indistinct voice of %s." ), disp_name() );
+                msg = string_format( _( "%s indistinct voice." ), disp_name( true, true ) );
             } else {
                 msg = _( "an indistinct voice." );
             }
@@ -7855,7 +7881,7 @@ void Character::shout( std::string msg, bool order )
             if( is_avatar() ) {
                 msg = _( "yourself shout loudly!" );
             } else if( get_player_character().sees( get_map(), *this ) ) {
-                msg = string_format( _( "%s shout loudly!" ), disp_name( true ) );
+                msg = string_format( _( "%s shout loudly!" ), disp_name( false, true ) );
             } else {
                 msg = _( "a loud shout!" );
             }
@@ -8393,7 +8419,6 @@ ret_val<void> Character::can_wield( const item &it ) const
         return ret_val<void>::make_failure(
                    _( "You can't wield this.  It looks like it has to be attached to a bionic." ) );
     }
-
     if( is_armed() && !can_unwield( weapon ).success() ) {
         return ret_val<void>::make_failure( _( "The %s prevents you from wielding the %s." ),
                                             weapname(), it.tname() );
@@ -8402,35 +8427,25 @@ ret_val<void> Character::can_wield( const item &it ) const
     bool item_twohand = it.has_flag( flag_ALWAYS_TWOHAND );
     bool missing_arms = !has_two_arms_lifting();
     bool two_handed = it.is_two_handed( *this );
-
-    if( two_handed &&
-        ( missing_arms || armor_restricts_hands ) ) {
-        if( armor_restricts_hands ) {
-            return ret_val<void>::make_failure(
-                       _( "Something you are wearing hinders the use of both hands." ) );
-        } else if( item_twohand ) {
-            return ret_val<void>::make_failure( _( "You can't wield the %s with only one arm." ),
-                                                it.tname() );
-        } else {
-            return ret_val<void>::make_failure( _( "You are too weak to wield the %s with only one arm." ),
-                                                it.tname() );
+    if( two_handed || item_twohand ) {
+        if( controlling_vehicle ) {
+            map &here = get_map();
+            const optional_vpart_position veh_part = here.veh_at( pos_abs() );
+            if( !veh_part.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) {
+                return ret_val<void>::make_failure( _( "You need both hands to wield the %s but are driving." ),
+                                                    it.tname() );
+            }
+        }
+        if( missing_arms || armor_restricts_hands ) {
+            if( armor_restricts_hands ) {
+                return ret_val<void>::make_failure(
+                           _( "Something you are wearing hinders the use of both hands." ) );
+            } else {
+                return ret_val<void>::make_failure( _( "You are too weak to wield the %s with only one good arm." ),
+                                                    it.tname() );
+            }
         }
     }
-    if( controlling_vehicle ) {
-        if( two_handed ) {
-            return ret_val<void>::make_failure( _( "You need both hands to wield the %s but are driving." ),
-                                                it.tname() );
-        }
-        if( armor_restricts_hands ) {
-            return ret_val<void>::make_failure(
-                       _( "Something you are wearing hinders the use of both hands." ) );
-        }
-        if( missing_arms || item_twohand ) {
-            return ret_val<void>::make_failure( _( "You can't wield your %s while driving." ),
-                                                it.tname() );
-        }
-    }
-
     return ret_val<void>::make_success();
 }
 
@@ -8650,7 +8665,6 @@ void Character::on_hit( map *here, Creature *source, bodypart_id bp_hit,
 
     const optional_vpart_position veh_part = here->veh_at( pos_abs() );
     bool in_skater_vehicle = in_vehicle && veh_part.part_with_feature( "SEAT_REQUIRES_BALANCE", false );
-
     if( ( worn_with_flag( flag_REQUIRES_BALANCE ) || in_skater_vehicle ) && !is_on_ground() &&
         !has_effect_with_flag( json_flag_LEVITATION ) ) {
         int rolls = 4;
@@ -8666,7 +8680,6 @@ void Character::on_hit( map *here, Creature *source, bodypart_id bp_hit,
         if( has_trait( trait_CLUMSY ) ) {
             rolls++;
         }
-
         if( stability_roll() < dice( rolls, 10 ) ) {
             if( !is_avatar() ) {
                 if( u_see ) {
@@ -9589,13 +9602,13 @@ void Character::fall_asleep()
         // In practice, the fatigue from filling the tank from (no msg) to Time For Bed
         // will last about 8 days.
     } else {
-        /* Fall asleep for a max of 10 hours by default. This time can be longer if we have
+        /* Fall asleep for a max of 12 hours by default. This time can be longer if we have
         a mutation like Sleepy. We will automatically wake up when we're no longer tired,
         so shorter naps are already handled. */
-        int sleep_hours = 36000;
+        int sleep_hours = 43200;
         sleep_hours = static_cast<int>( std::max( enchantment_cache->modify_value(
                                             enchant_vals::mod::FATIGUE,
-                                            sleep_hours ), 36000.0 ) );
+                                            sleep_hours ), 43200.0 ) );
         fall_asleep( time_duration::from_turns( sleep_hours ) );
     }
 }
@@ -10261,7 +10274,7 @@ std::list<item> Character::use_charges( const itype_id &what, int qty, const int
 
     } else if( what == itype_UPS ) {
         // Fairly sure that nothing comes here. But handle it anyways.
-        debugmsg( _( "This UPS use needs updating.  Create issue on github." ) );
+        debugmsg( _( "This power bank use needs updating.  Please report this bug." ) );
         consume_ups( units::from_kilojoule( static_cast<std::int64_t>( qty ) ), radius );
         return res;
     }
@@ -10818,7 +10831,18 @@ std::vector<run_cost_effect> Character::run_cost_effects( float &movecost ) cons
 
     map &here = get_map();
 
+
     if( is_mounted() ) {
+        // Ignore mech movemodes
+        // TODO: Figure what to do with mech movemodes
+        if( get_steed_type() != steed_type::MECH ) {
+            run_cost_effect_mul( 1.0 / get_modifier( character_modifier_move_mode_move_cost_mod ),
+                                 //TODO get these strings from elsewhere
+                                 is_running() ? _( "Running" ) :
+                                 is_crouching() ? _( "Crouching" ) :
+                                 is_prone() ? _( "Prone" ) : _( "Walking" )
+                               );
+        }
         return effects;
     }
 
@@ -10947,7 +10971,6 @@ std::vector<run_cost_effect> Character::run_cost_effects( float &movecost ) cons
 
     run_cost_effect_mul( 1.0 / get_modifier( character_modifier_stamina_move_cost_mod ),
                          _( "Stamina" ) );
-
     run_cost_effect_mul( 1.0 / get_modifier( character_modifier_move_mode_move_cost_mod ),
                          //TODO get these strings from elsewhere
                          is_running() ? _( "Running" ) :
@@ -10967,9 +10990,9 @@ std::vector<run_cost_effect> Character::run_cost_effects( float &movecost ) cons
     return effects;
 }
 
-void Character::place_corpse( map *here )
+void Character::place_corpse( map *here, const faction_id faction )
 {
-    //If the character/NPC is on a distant mission, don't drop their their gear when they die since they still have a local pos
+    // If the character/NPC is on a distant mission, don't drop their their gear when they die since they still have a local pos
     if( !death_drops ) {
         return;
     }
@@ -11002,20 +11025,27 @@ void Character::place_corpse( map *here )
             if( !corpse_in_cargo && veh.add_item( *here, *vpart, body ) ) {
                 corpse_in_cargo = true;
             }
-            if( wielded_item && !wielded_in_cargo && veh.add_item( *here, *vpart, weapon ) ) {
-                wielded_in_cargo = true;
+            if( wielded_item && !wielded_in_cargo ) {
+                if( auto added = veh.add_item( *here, *vpart, weapon ) ) {
+                    ( **added ).set_owner( faction );
+                    wielded_in_cargo = true;
+                }
             }
         }
     }
     if( wielded_item && !wielded_in_cargo ) {
-        here->add_item_or_charges( pos, weapon );
+        item &dropped_weapon = here->add_item_or_charges( pos, weapon );
+        if( !dropped_weapon.is_null() ) {
+            dropped_weapon.set_owner( faction );
+            wielded_in_cargo = true;
+        }
     }
     if( !corpse_in_cargo ) {
         here->add_item_or_charges( pos, body );
     }
 }
 
-void Character::place_corpse( const tripoint_abs_omt &om_target )
+void Character::place_corpse( const tripoint_abs_omt &om_target, const faction_id faction )
 {
     tinymap bay;
     bay.load( om_target, false );
@@ -11054,14 +11084,20 @@ void Character::place_corpse( const tripoint_abs_omt &om_target )
             if( !corpse_in_cargo && veh.add_item( bay_map, *vpart, body ) ) {
                 corpse_in_cargo = true;
             }
-            if( wielded_item && !wielded_in_cargo &&
-                veh.add_item( bay_map, *vpart, weapon ) ) {
-                wielded_in_cargo = true;
+            if( wielded_item && !wielded_in_cargo ) {
+                if( auto added = veh.add_item( bay_map, *vpart, weapon ) ) {
+                    ( **added ).set_owner( faction );
+                    wielded_in_cargo = true;
+                }
             }
         }
     }
     if( wielded_item && !wielded_in_cargo ) {
-        bay.add_item_or_charges( pos, weapon );
+        item &dropped_weapon = bay.add_item_or_charges( pos, weapon );
+        if( !dropped_weapon.is_null() ) {
+            dropped_weapon.set_owner( faction );
+            wielded_in_cargo = true;
+        }
     }
     if( !corpse_in_cargo ) {
         bay.add_item_or_charges( pos, body );
@@ -12529,6 +12565,29 @@ bool Character::unload( item_location &loc, bool bypass_activity,
     return true;
 }
 
+int Character::chop_moves( item &it ) const
+{
+    // Quality of tool.
+    const int quality = it.get_quality( qual_AXE );
+
+    // Attribute; regular tools - based on STR, powered tools - based on DEX.
+    const int attr = it.has_flag( flag_POWERED ) ? dex_cur : get_arm_str();
+
+    // Ecology skill cuts chopping time.
+    int skill_modifier = 450 - std::clamp( static_cast<int>( ( get_skill_level(
+            skill_survival ) * 40.f ) ), 0, 400 );
+
+    if( it.has_flag( flag_POWERED ) ) {
+        skill_modifier = 50 + ( skill_modifier - 50 ) * 0.5f;
+    }
+
+    int moves = to_moves<int>( time_duration::from_minutes( 60 - attr + skill_modifier ) / std::pow( 2,
+                               quality - 1 ) );
+    const int helpersize = get_num_crafting_helpers( 3 );
+    moves *= ( 1.0f - ( helpersize / 10.0f ) );
+    return moves;
+}
+
 book_mastery Character::get_book_mastery( const item &book ) const
 {
     if( !book.is_book() || !has_identified( book.typeId() ) ) {
@@ -12818,6 +12877,10 @@ read_condition_result Character::check_read_condition( const item &book ) const
             result |= read_condition_result::DRIVING;
         }
 
+        if( has_effect( effect_playing_instrument ) ) {
+            result |= read_condition_result::PLAYING_INSTRUMENT;
+        }
+
         if( !fun_to_read( book ) && !has_morale_to_read() && has_identified( book.typeId() ) ) {
             result |= read_condition_result::MORALE_LOW;
         }
@@ -12898,6 +12961,9 @@ const Character *Character::get_book_reader( const item &book,
     if( condition & read_condition_result::ILLITERATE ) {
         reasons.emplace_back( is_avatar() ? _( "You're illiterate!" ) : string_format(
                                   _( "%s is illiterate!" ), disp_name() ) );
+    } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+        reasons.emplace_back( is_avatar() ? _( "You are too busy playing an instrument." ) :
+                              string_format( _( "%s is too busy playing an instrument." ), disp_name() ) );
     } else if( condition & read_condition_result::NEED_GLASSES ) {
         reasons.emplace_back( is_avatar() ? _( "Your eyes won't focus without reading glasses." ) :
                               string_format( _( "%s's eyes won't focus without reading glasses." ), disp_name() ) );
@@ -12934,6 +13000,9 @@ const Character *Character::get_book_reader( const item &book,
             reasons.push_back( string_format( _( "%s %d needed to understand.  %s has %d" ),
                                               book_skill->name(), book_skill_requirement, elem->disp_name(),
                                               elem->get_knowledge_level( book_skill ) ) );
+        } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+            reasons.push_back( string_format( _( "%s is busy playing an instrument." ),
+                                              elem->disp_name() ) );
         } else if( condition & read_condition_result::NEED_GLASSES ) {
             reasons.push_back( string_format( _( "%s needs reading glasses!" ),
                                               elem->disp_name() ) );
@@ -12946,8 +13015,7 @@ const Character *Character::get_book_reader( const item &book,
                                               elem->disp_name() ) );
         } else if( condition & read_condition_result::MORALE_LOW ) {
             // Low morale still permits skimming
-            reasons.push_back( string_format( _( "%s has morale that is too low!" ),
-                                              elem->disp_name( true ) ) );
+            reasons.push_back( string_format( _( "%s morale is too low!" ), elem->disp_name( true ) ) );
         } else if( condition & read_condition_result::BLIND ) {
             reasons.push_back( string_format( _( "%s is blind." ), elem->disp_name() ) );
         } else {
@@ -13812,7 +13880,7 @@ bool Character::wield( item &it, std::optional<int> obtain_cost, bool combat )
     // Wielding from inventory is relatively slow and does not improve with increasing weapon skill.
     // Worn items (including guns with shoulder straps) are faster but still slower
     // than a skilled player with a holster.
-    // There is an additional penalty when wielding items from the inventory whilst currently grabbed.
+    // There is an additional penalty when wielding items from the inventory while currently grabbed.
 
     bool worn = is_worn( it );
     // Ideally the cost should be calculated from wield(item_location), but as backup try it here.

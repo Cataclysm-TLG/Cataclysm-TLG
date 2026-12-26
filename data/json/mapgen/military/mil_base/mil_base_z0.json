@@ -469,7 +469,6 @@
         { "item": "backpack_tactical_large", "x": 55, "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "molle_pack", "x": 54, "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "rucksack", "x": 53, "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
-        { "item": "bigback", "x": [ 51, 52 ], "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "duffelbag", "x": [ 49, 50 ], "y": 65, "chance": 75, "repeat": [ 0, 150 ] },
         { "item": "glasses_bal", "x": 46, "y": 65, "chance": 75, "repeat": [ 0, 100 ] },
         { "item": "mask_bal", "x": 45, "y": 65, "chance": 75, "repeat": [ 0, 50 ] },
@@ -707,7 +706,6 @@
         { "group": "tools_common", "x": 68, "y": [ 8, 9 ], "chance": 20 },
         { "item": "hdframe", "x": 71, "y": [ 11, 12 ], "chance": 75, "repeat": [ 5, 20 ] },
         { "item": "mil_plate", "x": 71, "y": 13, "chance": 75, "repeat": [ 5, 30 ] },
-        { "item": "alloy_plate", "x": 71, "y": 14, "chance": 75, "repeat": [ 5, 30 ] },
         { "item": "steel_plate", "x": 72, "y": 11, "chance": 75, "repeat": [ 10, 40 ] },
         { "item": "hard_plate", "x": 72, "y": 12, "chance": 75, "repeat": [ 5, 30 ] },
         { "item": "tempered_glass_sheet", "x": 72, "y": [ 13, 14 ], "chance": 75, "repeat": [ 1, 5 ] },
@@ -1122,7 +1120,7 @@
         "W": [ { "item": "mil_base_iv", "chance": 70 } ],
         "^": [ { "item": "mil_base_iv", "chance": 70 } ]
       },
-      "gaspumps": { "p": { "fuel": "jp8", "amount": [ 2000, 10000 ] } },
+      "gaspumps": { "p": { "fuel": "jp8", "amount": [ 200, 10000 ] } },
       "place_loot": [
         { "group": "mil_base_hmg", "x": 65, "y": 46, "chance": 10, "magazine": 100 },
         { "group": "SUS_janitors_closet", "x": 22, "y": 26, "chance": 90, "repeat": [ 1, 2 ] },
