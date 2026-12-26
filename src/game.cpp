@@ -1262,7 +1262,7 @@ vehicle *game::place_vehicle_nearby(
     return nullptr;
 }
 
-//Make any nearby overmap npcs active, and put them in the right location.
+// Make any nearby overmap npcs active, and put them in the right location.
 void game::load_npcs()
 {
     map &here = get_map();
@@ -1291,7 +1291,7 @@ void game::load_npcs()
 
         const tripoint_abs_sm sm_loc = temp->pos_abs_sm();
         // NPCs who are out of bounds before placement would be pushed into bounds
-        // This can cause NPCs to teleport around, so we don't want that
+        // This can cause NPCs to teleport around, so we don't want that.
         if( !map_bounds.contains( sm_loc.xy() ) ) {
             continue;
         }

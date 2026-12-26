@@ -3477,17 +3477,40 @@ void npc::on_load( map *here )
         focus_pool = static_cast<int>( focus_ratio * focus_pool + ( 1 - focus_ratio ) * equilibrium );
     };
 
-    // Cap at some reasonable number, say 2 days
-    const time_duration dt = std::min( calendar::turn - last_updated, 2_days );
-    // TODO: Sleeping, healing etc.
+    // Capped at 1 year to prevent the game from exploding. Non-followers cap at 7 days.
+    // TODO: Static NPCs could probably skip most of this and just magically get better in a day or two.
+    time_duration dt_cap = 7_days;
+    if( is_player_ally() ) {
+        dt_cap = 365_days;
+    }
+    const time_duration dt = std::min( calendar::turn - last_updated, dt_cap );
+    const time_duration interval = dt > 2_days ? 8_hours : 30_minutes;
+
+    // !!!!!! FIXME: Take available antibiotics or fungals as needed, heal wounds, mend bones.
+    
     last_updated = calendar::turn;
     time_point cur = calendar::turn - dt;
     add_msg_debug( debugmode::DF_NPC, "on_load() by %s, %d turns", get_name(), to_turns<int>( dt ) );
-    // First update with 30 minute granularity, then 5 minutes, then turns.
-    for( ; cur < calendar::turn - 30_minutes; cur += 30_minutes + 1_turns ) {
-        update_body( cur, cur + 30_minutes );
-        advance_effects( 30_minutes );
-        advance_focus( 30 );
+    // First update with chosen granularity, then 5 minutes, then turns.
+    for( ; cur < calendar::turn - 30_minutes; cur += interval + 1_turns ) {
+        update_body( cur, cur + interval );
+        advance_effects( interval );
+        advance_focus( to_minutes<int>( interval ) );
+        // Quick patch to get NPC followers to somewhat feed themselves when the player is away.
+        if( is_player_ally() && get_bmi_fat() <= character_weight_category::skinny ) {
+            for( scored_item &food : find_nearby_food( *here, false ) ) {
+                item *it = food.loc.get_item();
+                if( it == nullptr ) {
+                    continue;
+                }
+                const nutrients food_nutrients = compute_effective_nutrients( *it );
+                set_stored_kcal( get_stored_kcal() + food_nutrients.kcal() );
+                food.loc.remove_item();
+                if( get_bmi_fat() >= character_weight_category::skinny ) {
+                    break;
+                }
+            }
+        }
     }
     for( ; cur < calendar::turn - 5_minutes; cur += 5_minutes + 1_turns ) {
         update_body( cur, cur + 5_minutes );

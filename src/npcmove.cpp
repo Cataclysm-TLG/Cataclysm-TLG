@@ -2801,7 +2801,7 @@ npc_action npc::address_needs( float danger )
                            "NPC %s consuming food or drink from inventory due to extreme need.", get_name() );
             return npc_noop;
         }
-        for( scored_item &c : find_nearby_food() ) {
+        for( scored_item &c : find_nearby_food( here ) ) {
             if( square_dist( pos_bub(), c.loc.pos_bub( here ) ) <= 1 ) {
                 if( consume_food_at( c.loc ) ) {
                     add_msg_debug( debugmode::DF_NPC_NEEDS,
@@ -2869,7 +2869,7 @@ npc_action npc::address_needs( float danger )
                            get_name() );
             return npc_noop;
         }
-        for( scored_item &c : find_nearby_food() ) {
+        for( scored_item &c : find_nearby_food( here ) ) {
             if( square_dist( pos_bub(), c.loc.pos_bub( here ) ) <= 1 ) {
                 if( consume_food_at( c.loc ) ) {
                     add_msg_debug( debugmode::DF_NPC_NEEDS, "NPC %s consuming food or drink from nearby.", get_name() );
@@ -6019,7 +6019,7 @@ std::vector<npc::scored_water_source> npc::find_nearby_water_sources() const
     return results;
 }
 
-std::vector<npc::scored_item> npc::find_nearby_food()
+std::vector<npc::scored_item> npc::find_nearby_food( map &here, bool require_visibility )
 {
     std::vector<scored_item> results;
     if( is_player_ally() && !rules.has_flag( ally_rule::allow_pick_up ) ) {
@@ -6027,7 +6027,6 @@ std::vector<npc::scored_item> npc::find_nearby_food()
     }
     const int want_hunger = std::max( 0, get_hunger() );
     const int want_quench = std::max( 0, get_thirst() );
-    map &here = get_map();
 
     static const std::string locked_string( "LOCKED" );
     static const std::string cargo_locking_string( "CARGO_LOCKING" );
@@ -6044,6 +6043,7 @@ std::vector<npc::scored_item> npc::find_nearby_food()
             return false;
         }
         float w = rate_food( *this, it, want_hunger, want_quench );
+        
         return w > 0.0f && will_eat( it ).success();
     };
 
@@ -6054,12 +6054,14 @@ std::vector<npc::scored_item> npc::find_nearby_food()
         if( is_player_ally() && g->check_zone( zone_type_NO_NPC_PICKUP, p ) ) {
             continue;
         }
-        const bool can_see_tile = sees( here, p );
-        if( !can_see_tile ) {
-            continue;
+        if( require_visibility ) {
+            const bool can_see_tile = sees( here, p );
+            if( !can_see_tile ) {
+                continue;
+            }
         }
         // Ground items (need sees_some_items for visibility gate).
-        if( here.sees_some_items( p, *this ) ) {
+        if( !require_visibility || here.sees_some_items( p, *this ) ) {
             for( item &it : here.i_at( p ) ) {
                 if( score_item( it ) ) {
                     float w = rate_food( *this, it, want_hunger, want_quench );
