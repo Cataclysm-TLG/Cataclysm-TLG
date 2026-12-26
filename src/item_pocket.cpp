@@ -1069,7 +1069,7 @@ void item_pocket::general_info( std::vector<iteminfo> &info, int pocket_number,
 
     if( data->holster ) {
         info.emplace_back( "DESCRIPTION",
-                           _( "This is a <info>holster</info>, it only holds <info>one item at a time</info>." ) );
+                           _( "This pocket only holds <info>one item at a time</info>." ) );
     }
 
     if( data->extra_encumbrance > 0 ) {
@@ -1270,7 +1270,7 @@ void item_pocket::contents_info( std::vector<iteminfo> &info, int pocket_number,
 
     if( data->holster ) {
         info.emplace_back( "DESCRIPTION",
-                           _( "This is a <info>holster</info>, it only holds <info>one item at a time</info>." ) );
+                           _( "This pocket only holds <info>one item at a time</info>." ) );
     }
 
     if( data->extra_encumbrance > 0 ) {
@@ -1358,7 +1358,7 @@ void item_pocket::contents_info( std::vector<iteminfo> &info, int pocket_number,
         // If we have contents for an ablative pocket, display the armor data.
         if( !contents.empty() ) {
             const item &ablative_armor = contents.front();
-            info.emplace_back( arm_type_str, string_format( "%s%s", _( "Coverage:" ), space ), "",
+            info.emplace_back( arm_type_str, string_format( "%s%s", _( "<bold>Coverage:</bold>" ), space ), "",
                                iteminfo::no_newline,
                                ablative_armor.get_avg_coverage() );
             info.back().bNewLine = true;
@@ -2176,6 +2176,10 @@ bool item_pocket::empty() const
 
 bool item_pocket::full( bool allow_bucket ) const
 {
+    if( contents.empty() ) {
+        return false;
+    }
+
     if( !allow_bucket && will_spill() ) {
         return true;
     }
@@ -2192,7 +2196,23 @@ bool item_pocket::full( bool allow_bucket ) const
         return false;
     }
 
-    return remaining_volume() == 0_ml;
+    if( remaining_volume() == 0_ml ) {
+        return true;
+    }
+
+    if( remaining_capacity_for_item( contents.front() ) == 0 ) {
+        bool has_only_one_type = true;
+        // maybe there is a better way?
+        for( const item &it : contents ) {
+            if( it.type->id != contents.front().type->id ) {
+                has_only_one_type = false;
+                break;
+            }
+        }
+        return has_only_one_type;
+    }
+
+    return false;
 }
 
 bool item_pocket::rigid() const

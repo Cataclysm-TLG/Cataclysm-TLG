@@ -38,6 +38,7 @@
 #include "color.h"
 #include "coordinates.h"
 #include "craft_command.h"
+#include "crafting.h"
 #include "creature.h"
 #include "damage.h"
 #include "debug.h"
@@ -53,6 +54,7 @@
 #include "field_type.h"
 #include "fire.h"
 #include "flag.h"
+#include "flat_set.h"
 #include "game.h"
 #include "game_constants.h"
 #include "gun_mode.h"
@@ -148,8 +150,6 @@ static const efftype_id effect_sleep( "sleep" );
 static const fault_id fault_emp_reboot( "fault_emp_reboot" );
 static const fault_id fault_overheat_safety( "fault_overheat_safety" );
 
-static const flag_id flag_WORN_WEAPON( "WORN_WEAPON" );
-
 static const furn_str_id furn_f_metal_smoking_rack_active( "f_metal_smoking_rack_active" );
 static const furn_str_id furn_f_smoking_rack_active( "f_smoking_rack_active" );
 static const furn_str_id furn_f_water_mill_active( "f_water_mill_active" );
@@ -187,26 +187,25 @@ static const itype_id itype_power_cord( "power_cord" );
 static const itype_id itype_rad_badge( "rad_badge" );
 static const itype_id itype_stock_none( "stock_none" );
 static const itype_id itype_tuned_mechanism( "tuned_mechanism" );
-static const itype_id itype_water( "water" );
-static const itype_id itype_water_clean( "water_clean" );
-static const itype_id itype_waterproof_gunmod( "waterproof_gunmod" );
 
 static const json_character_flag json_flag_CANNIBAL( "CANNIBAL" );
 static const json_character_flag json_flag_IMMUNE_SPOIL( "IMMUNE_SPOIL" );
 static const json_character_flag json_flag_PSYCHOPATH( "PSYCHOPATH" );
 static const json_character_flag json_flag_SAPIOVORE( "SAPIOVORE" );
 
-static const matec_id RAPID( "RAPID" );
-
+static const material_id material_acidchitin( "acidchitin" );
+static const material_id material_bone( "bone" );
+static const material_id material_hbone( "hbone" );
+static const material_id material_chitin( "chitin" );
+static const material_id material_gutskin( "gutskin" );
+static const material_id material_leather( "leather" );
 static const material_id material_migo_flesh( "migo_flesh" );
+static const material_id material_fur( "fur" );
 static const material_id material_wool( "wool" );
 
 static const mod_id MOD_INFORMATION_tlg( "tlg" );
 
 static const mtype_id mon_human( "mon_human" );
-static const mtype_id mon_zombie_smoker( "mon_zombie_smoker" );
-static const mtype_id mon_zombie_soldier( "mon_zombie_soldier" );
-static const mtype_id mon_zombie_survivor( "mon_zombie_survivor" );
 static const mtype_id pseudo_debug_mon( "pseudo_debug_mon" );
 
 static const quality_id qual_BOIL( "BOIL" );
@@ -228,6 +227,7 @@ static const trait_id trait_CARNIVORE( "CARNIVORE" );
 static const trait_id trait_JITTERY( "JITTERY" );
 static const trait_id trait_LIGHTWEIGHT( "LIGHTWEIGHT" );
 static const trait_id trait_TOLERANCE( "TOLERANCE" );
+static const trait_id trait_VEGAN( "VEGAN" );
 static const trait_id trait_WOOLALLERGY( "WOOLALLERGY" );
 
 static const vitamin_id vitamin_human_flesh_vitamin( "human_flesh_vitamin" );
@@ -1305,7 +1305,7 @@ item item::in_its_container( int qty ) const
 }
 
 item item::in_container( const itype_id &cont, int qty, bool sealed,
-                         const std::string &variant ) const
+                         const std::string &variant, bool force_sealed ) const
 {
     if( cont.is_null() ) {
         return *this;
@@ -1322,7 +1322,7 @@ item item::in_container( const itype_id &cont, int qty, bool sealed,
         container.fill_with( *this, qty );
         container.invlet = invlet;
         if( sealed ) {
-            container.seal();
+            container.seal( force_sealed );
         }
         if( !container.has_item_with( [&cont]( const item & it ) {
         return it.typeId() == cont;
@@ -1574,6 +1574,27 @@ bool _stacks_location_hint( item const &lhs, item const &rhs )
     return false;
 }
 
+bool _stacks_location_precise_closest_city( item const &lhs, item const &rhs )
+{
+    static const std::string omt_loc_var = "spawn_location";
+    const tripoint_abs_ms this_loc( lhs.get_var( omt_loc_var, tripoint_abs_ms::invalid ) );
+    const tripoint_abs_ms that_loc( rhs.get_var( omt_loc_var, tripoint_abs_ms::invalid ) );
+    if( this_loc == that_loc ) {
+        return true;
+    } else if( this_loc != tripoint_abs_ms::invalid && that_loc != tripoint_abs_ms::invalid ) {
+        const tripoint_abs_omt this_omt = project_to<coords::omt>( this_loc );
+        const tripoint_abs_sm this_sm = project_to<coords::sm>( this_omt );
+        const city_reference this_city = overmap_buffer.closest_city( this_sm );
+
+        const tripoint_abs_omt that_omt = project_to<coords::omt>( that_loc );
+        const tripoint_abs_sm that_sm = project_to<coords::sm>( that_omt );
+        const city_reference that_city = overmap_buffer.closest_city( that_sm );
+
+        return this_city.city == that_city.city;
+    }
+    return false;
+}
+
 bool _stacks_rot( item const &lhs, item const &rhs, bool combine_liquid )
 {
     // Stack items that fall into the same "bucket" of freshness.
@@ -1768,6 +1789,8 @@ stacking_info item::stacks_with( const item &rhs, bool check_components, bool co
     bits.set( tname::segments::VARS, map_equal_ignoring_keys( item_vars, rhs.item_vars, ignore_keys ) );
     bits.set( tname::segments::ETHEREAL, _stacks_ethereal( *this, rhs ) );
     bits.set( tname::segments::LOCATION_HINT, _stacks_location_hint( *this, rhs ) );
+    bits.set( tname::segments::LOCATION_PRECISE_CLOSEST_CITY,
+              _stacks_location_precise_closest_city( *this, rhs ) );
 
     bool const this_goes_bad = goes_bad();
     bool const that_goes_bad = rhs.goes_bad();
@@ -2016,7 +2039,7 @@ static std::string get_freshness_description( const item &food_item )
     if( !player_character.can_estimate_rot() ) {
         // Unskilled characters only get a hint that more information exists...
         return _( "* This food looks <info>fine</info>.  If you were more skilled in "
-                  "cooking or survival, you might be able to make a better estimation." );
+                  "cooking, you might be able to make a better estimation." );
     }
 
     // Otherwise, a skilled character can determine the below options:
@@ -3743,9 +3766,14 @@ void item::armor_protection_info( std::vector<iteminfo> &info, const iteminfo_qu
         }
         info.emplace_back( "DESCRIPTION",
                            string_format( _( "<bold>Layer</bold>:%s" ), layering ) );
-        info.emplace_back( bp_cat,
-                           string_format( "%s", _( "<bold>Coverage</bold>: " ) ),
-                           iteminfo::no_flags, get_coverage( sbp ) );
+
+        info.emplace_back(
+            bp_cat,
+            string_format( "<bold>%s</bold>: ", _( "Coverage" ) ),
+            "",
+            iteminfo::no_flags,
+            get_coverage( sbp )
+        );
 
         bool printed_any = false;
 
@@ -4730,8 +4758,8 @@ void item::tool_info( std::vector<iteminfo> &info, const iteminfo_query *parts, 
     // UPS, rechargeable power cells, and bionic power
     if( has_flag( flag_USE_UPS ) && parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_UPSMODDED ) ) {
         info.emplace_back( "DESCRIPTION",
-                           _( "* This tool has been modified to use a <info>universal "
-                              "power supply</info> and is <neutral>not compatible"
+                           _( "* This tool has been modified to use a <info>power "
+                              "bank</info> and is <neutral>not compatible"
                               "</neutral> with <info>standard batteries</info>." ) );
     } else if( has_flag( flag_RECHARGE ) && has_flag( flag_NO_RELOAD ) &&
                parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_NORELOAD ) ) {
@@ -4743,7 +4771,7 @@ void item::tool_info( std::vector<iteminfo> &info, const iteminfo_query *parts, 
                parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_UPSCAPABLE ) ) {
         info.emplace_back( "DESCRIPTION",
                            _( "* This tool has a <info>rechargeable power cell</info> "
-                              "and can be recharged in any <neutral>UPS-compatible "
+                              "and can be recharged in any <neutral>power bank-compatible "
                               "recharging station</neutral>. You could charge it with "
                               "<info>standard batteries</info>, but unloading it is "
                               "impossible." ) );
@@ -5314,11 +5342,9 @@ void item::bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts
     insert_separation_line( info );
 
     // TODO: Unhide when enforcing limits
-    if( get_option < bool >( "CBM_SLOTS_ENABLED" )
-        && parts->test( iteminfo_parts::DESCRIPTION_CBM_SLOTS ) ) {
+    if( parts->test( iteminfo_parts::DESCRIPTION_CBM_SLOTS ) ) {
         info.emplace_back( "DESCRIPTION", list_occupied_bps( type->bionic->id,
-                           _( "This bionic is installed in the following body "
-                              "part(s):" ) ) );
+                           _( "Installs in:" ) ) );
     }
 
     if( is_bionic() && has_flag( flag_NO_STERILE ) ) {
@@ -6282,8 +6308,13 @@ nc_color item::color_in_inventory( const Character *const ch ) const
     } else if( has_flag( flag_LITCIG ) ) { // NOLINT(bugprone-branch-clone)
         ret = c_red;
     } else if( is_armor() && player_character.has_trait( trait_WOOLALLERGY ) &&
-               ( made_of( material_wool ) || has_own_flag( flag_wooled ) ) ) {
-        ret = c_red;
+               made_of( material_wool ) ) {
+        ret = c_dark_gray;
+    } else if( is_armor() && player_character.has_trait( trait_VEGAN ) &&
+               ( made_of( material_wool ) || made_of( material_leather ) || made_of( material_chitin ) ||
+                 made_of( material_acidchitin ) || made_of( material_bone ) || made_of( material_hbone ) ||
+                 made_of( material_gutskin ) || made_of( material_fur ) ) ) {
+        ret = c_dark_gray;
     } else if( is_filthy() ) {
         ret = c_brown;
     } else if( is_relic() && !has_flag( flag_MUNDANE ) ) {
@@ -6308,7 +6339,6 @@ nc_color item::color_in_inventory( const Character *const ch ) const
         if( player_character.allergy_type( *this ) != morale_type::NULL_ID() ) {
             return c_red;
         }
-
         // Default: permafood, drugs
         // Brown: rotten (for non-saprophages) or non-rotten (for saprophages)
         // Dark gray: inedible
@@ -6963,17 +6993,6 @@ std::string item::display_name( unsigned int quantity ) const
                                    link_max_len - link_len, link_max_len, extensions ), cable_color ) );
         }
     }
-    // HACK: This is a hack to prevent possible crashing when displaying maps as items during character creation
-    if( is_map() && calendar::turn != calendar::turn_zero ) {
-        tripoint_abs_omt map_pos_omt =
-            project_to<coords::omt>( get_var( "reveal_map_center", player_character.pos_abs() ) );
-        tripoint_abs_sm map_pos =
-            project_to<coords::sm>( map_pos_omt );
-        const city *c = overmap_buffer.closest_city( map_pos ).city;
-        if( c != nullptr ) {
-            name = string_format( "%s %s", c->name, name );
-        }
-    }
 
     return string_format( "%s%s%s%s", name, sidetxt, amt, cable );
 }
@@ -7213,13 +7232,10 @@ units::length item::length() const
                     stock_length -= 26_cm;
                 }
             } else if( mod->type->gunmod->location.str() == "stock" ) {
-                stock_length = mod->type->integral_longest_side;
-                if( has_flag( flag_COLLAPSED_STOCK ) || has_flag( flag_FOLDED_STOCK ) ) {
-                    // stock is folded so need to reduce length
-
-                    // folded stock length is estimated at about 20 cm, LOP for guns should be about
-                    // 13.5 inches and a folding stock folds past the trigger and isn't perfectly efficient
-                    stock_length -= 20_cm;
+                if( has_flag( flag_FOLDED_STOCK ) ) {
+                    stock_length -= 24_cm;
+                } else {
+                    stock_length = mod->type->integral_longest_side;
                 }
             } else if( mod->type->gunmod->location.str() == "stock accessory" ) {
                 stock_accessory_length = mod->type->integral_longest_side;
@@ -7264,11 +7280,7 @@ units::length item::barrel_length() const
 units::volume item::collapsed_volume_delta() const
 {
     units::volume delta_volume = 0_ml;
-
-    // COLLAPSIBLE_STOCK is the legacy version of this just here for mod support
-    // TODO Remove at some point
-    if( is_gun() && ( has_flag( flag_COLLAPSIBLE_STOCK ) || has_flag( flag_COLLAPSED_STOCK ) ||
-                      has_flag( flag_REMOVED_STOCK ) ) ) {
+    if( is_gun() && ( has_flag( flag_REMOVED_STOCK ) ) ) {
         // consider only the base size of the gun (without mods)
         int tmpvol = get_var( "volume",
                               ( type->volume - type->gun->barrel_volume ) / 250_ml );
@@ -7490,7 +7502,6 @@ int item::damage_melee( const damage_type_id &dt ) const
             }
         }
         return *std::max_element( opts.begin(), opts.end() );
-
     }
 
     return std::max( res, 0 );
@@ -8773,6 +8784,73 @@ int item::get_warmth( const bodypart_id &bp ) const
     return warmth;
 }
 
+void item::get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &result ) const
+{
+    result.clear();
+    const islot_armor *armor = find_armor_data();
+    if( armor == nullptr ) {
+        return;
+    }
+
+    const side side = get_side();
+    const double warmth = get_warmth();
+
+    body_part_set covered_bodyparts;
+    iterate_covered_body_parts_internal( side, [&]( const bodypart_str_id & bp ) {
+        covered_bodyparts.set( bp );
+    }, false );
+    result.reserve( covered_bodyparts.count() );
+
+    const auto find_result = [&]( const bodypart_id & bp ) {
+        return std::find_if( result.begin(), result.end(), [&]( const auto & entry ) {
+            return entry.first == bp;
+        } );
+    };
+
+    for( const bodypart_str_id &bp : covered_bodyparts ) {
+        result.emplace_back( bp.id(), has_sublocations() ? 0 : warmth );
+    }
+
+    if( has_sublocations() ) {
+        // Dedupe, `iterate_covered_sub_body_parts_internal` can call cb few times for single sub-bp
+        cata::flat_set<sub_bodypart_str_id> covered_sub_bodyparts;
+        iterate_covered_sub_body_parts_internal( side, [&]( const sub_bodypart_str_id & sbp ) {
+            covered_sub_bodyparts.insert( sbp );
+        }, false );
+
+        for( const sub_bodypart_str_id &sbp : covered_sub_bodyparts ) {
+            const bodypart_id bp = sbp->parent.id();
+            const auto entry = find_result( bp );
+            if( entry != result.end() ) {
+                entry->second += sbp->max_coverage;
+            }
+        }
+
+        for( auto &entry : result ) {
+            entry.second = static_cast<int>( std::round( warmth * entry.second / 100.0 ) );
+        }
+    }
+
+    if( is_ablative() ) {
+        std::vector<std::pair<bodypart_id, int>> ablative_warmth;
+        for( const item_pocket *pocket : contents.get_all_ablative_pockets() ) {
+            if( pocket->empty() ) {
+                continue;
+            }
+            pocket->front().get_warmth_by_bodypart( ablative_warmth );
+            for( const auto &[bp, w] : ablative_warmth ) {
+                if( !covered_bodyparts.test( bp.id() ) ) {
+                    continue;
+                }
+                const auto entry = find_result( bp );
+                if( entry != result.end() ) {
+                    entry->second += w;
+                }
+            }
+        }
+    }
+}
+
 units::volume item::get_pet_armor_max_vol() const
 {
     return is_pet_armor() ? type->pet_armor->max_vol : 0_ml;
@@ -8997,7 +9075,7 @@ bool item::efiles_all_browsed() const
 static int count_valid_recipes( const std::string_view csv )
 {
     // Match get_saved_recipes() semantics: deduplicate via set so a malformed
-    // CSV like ",balclava,balclava," returns 1, not 2.
+    // CSV like ",balaclava,balclava," returns 1, not 2.
     std::set<recipe_id> seen;
     for( const std::string &rid_str : string_split( csv, ',' ) ) {
         const recipe_id rid( rid_str );
@@ -10455,9 +10533,9 @@ bool item::is_map() const
            type->use_methods.count( "reveal_map" );
 }
 
-bool item::seal()
+bool item::seal( bool force )
 {
-    if( is_container_full() ) {
+    if( is_container_full() || force ) {
         return contents.seal_all_pockets();
     } else {
         return false;
@@ -10764,6 +10842,173 @@ bool item::is_salvageable() const
     }
     return !has_flag( flag_NO_SALVAGE );
 }
+
+units::mass item::proportional_weight( int material_portions ) const
+{
+    int total_portions = std::max( 1, type->mat_portion_total );
+    return weight() * material_portions / total_portions;
+}
+
+// Find a recipe that can be used to craft item x. Searches craft and uncraft recipes
+// Used only by salvage_actor::cut_up
+std::optional<recipe> item::find_uncraft_recipe() const
+{
+    auto is_valid_uncraft = [this]( const recipe & curr ) -> bool {
+        return !( curr.obsolete || curr.result() != typeId()
+                  || curr.makes_amount() > 1 || curr.is_null() );
+    };
+
+    // Check uncraft first, then crafting recipes if none was found
+    recipe uncraft = recipe_dictionary::get_uncraft( typeId() );
+    if( is_valid_uncraft( uncraft ) ) {
+        return uncraft;
+    }
+
+    auto iter = std::find_if( recipe_dict.begin(), recipe_dict.end(),
+    [&]( const std::pair<const recipe_id, recipe> &curr ) {
+        return is_valid_uncraft( curr.second );
+    } );
+    if( iter != recipe_dict.end() ) {
+        return iter->second;
+    }
+    return std::nullopt;
+}
+
+void item_location::salvage_on_break( map &here, item &it ) const
+{
+    tripoint_bub_ms position = pos_bub( here );
+
+    // Map of salvaged items (id, count)
+    std::map<itype_id, int> salvage;
+    std::map<material_id, units::mass> mat_to_weight;
+    std::set<material_id> mat_set;
+    for( const std::pair<const material_id, int> &mat : it.made_of() ) {
+        mat_set.insert( mat.first );
+    }
+
+    // Randomize efficiency so we don't get predictable results.
+    float efficiency = 0.33f - ( 0.05f * rng( 0, 8 ) );
+    if( efficiency < 0.1f ) {
+        return;
+    }
+
+    auto distribute_uniformly = [&mat_to_weight]( const item & x, float num_adjusted ) -> void {
+        for( const auto &type : x.made_of() )
+        {
+            mat_to_weight[type.first] += x.proportional_weight( type.second ) * num_adjusted;
+        }
+    };
+
+    // efficiency is decreased every time the ingredients of a recipe have more mass than the output
+    // num_adjusted represents the number of items and efficiency in one value
+    std::function<void( item, float )> cut_up_component =
+        [&salvage, &mat_set, &distribute_uniformly, &cut_up_component]
+    ( const item & curr, float num_adjusted ) -> void {
+        // If it is one of the basic components, add it into the list
+        if( curr.type->is_basic_component() )
+        {
+            int num_actual = static_cast<int>( num_adjusted );
+            salvage[curr.typeId()] += num_actual;
+            return;
+        }
+        // Discard invalid component
+        // Non-salvageable items are discarded even if made of appropriate material
+        if( !curr.made_of_any( mat_set ) )
+        {
+            return;
+        }
+        // Items count by charges are not always smaller than base materials
+        // Necessary for e.g. bones -> bone splinters
+        if( curr.count_by_charges() )
+        {
+            distribute_uniformly( curr, num_adjusted );
+            return;
+        }
+        // All intact components are also cut up and destroyed
+        if( !curr.components.empty() )
+        {
+            for( const item_components::type_vector_pair &tvp : curr.components ) {
+                for( const item &iter : tvp.second ) {
+                    cut_up_component( iter, num_adjusted );
+                }
+            }
+            return;
+        }
+
+        // Try to find an available recipe and "restore" its components
+        std::optional<recipe> uncraft = curr.find_uncraft_recipe();
+        if( uncraft )
+        {
+            const requirement_data requirements = uncraft->simple_requirements();
+
+            units::mass ingredient_weight = 0_gram;
+            for( const auto &altercomps : requirements.get_components() ) {
+                if( !altercomps.empty() && altercomps.front().type ) {
+                    ingredient_weight += altercomps.front().type->weight * altercomps.front().count;
+                }
+            }
+            // We decrease efficiency so on avg no more mass is salvaged than the original item weighed
+            num_adjusted *= std::min( 1.0f, static_cast<float>( curr.weight().value() )
+                                      / static_cast<float>( ingredient_weight.value() ) );
+
+            // Find default components set from recipe
+            for( const auto &altercomps : requirements.get_components() ) {
+                const item_comp &comp = altercomps.front();
+                item next = item( comp.type, calendar::turn );
+                if( next.count_by_charges() ) {
+                    next.charges = 1;
+                }
+                cut_up_component( next, num_adjusted * comp.count );
+            }
+        } else
+        {
+            // No recipe was found so we guess and distribute the weight uniformly.
+            // This is imprecise but it can't be exploited as no recipe exists for the item
+            if( curr.is_salvageable() ) {
+                distribute_uniformly( curr, num_adjusted );
+            }
+        }
+    };
+
+    // Decompose the item into irreducible parts
+    cut_up_component( it, efficiency );
+
+
+    // Add the uniformly distributed mass to the relevant salvage items
+    for( const auto &iter : mat_to_weight ) {
+        if( const std::optional<itype_id> id = iter.first->salvaged_into() ) {
+            salvage[*id] += iter.second / id->obj().weight;
+        }
+    }
+
+    const bool filthy = it.is_filthy();
+
+    for( const auto &salvaged_mat : salvage ) {
+        item result( salvaged_mat.first, calendar::turn );
+        int amount = salvaged_mat.second;
+        if( amount > 0 ) {
+            if( result.count_by_charges() ) {
+                result.charges = amount;
+                amount = 1;
+            }
+            if( filthy ) {
+                result.set_flag( flag_FILTHY );
+            }
+            for( int i = 0; i < amount; i++ ) {
+                item damaged_result = result;
+                // Randomly damage the salvaged item up to 4 times.
+                if( !damaged_result.count_by_charges() ) {
+                    const int damage_times = rng( 0, 4 );
+                    for( int i = 0; i < damage_times; i++ ) {
+                        damaged_result.inc_damage();
+                    }
+                }
+                here.add_item_or_charges( position, damaged_result );
+            }
+        }
+    }
+}
+
 
 bool item::is_disassemblable() const
 {
@@ -11918,10 +12163,14 @@ int item::ammo_consume( int qty, map &here, const tripoint_bub_ms &pos, Characte
     }
 
     // Dirty fix: activating a container of meds leads here, and used to use up all of the charges.
-    if( is_medication() && charges > 1 ) {
-        int charg_used = std::min( charges, qty );
-        charges -= charg_used;
-        qty -= charg_used;
+    if( is_medication() ) {
+        if( count_by_charges() && charges > 1 ) {
+            int charg_used = std::min( charges, qty );
+            charges -= charg_used;
+            qty -= charg_used;
+        } else {
+            qty -= std::min( qty, 1 );
+        }
     }
 
     // Some weird internal non-item charges (used by grenades)
@@ -12034,7 +12283,7 @@ bool item::has_ammo() const
     }
 
     if( is_magazine() ) {
-        return !contents.empty() && contents.first_ammo().has_ammo_data();
+        return !contents.empty() && contents.first_ammo().has_ammo();
     }
 
     auto mods = is_gun() ? gunmods() : toolmods();
@@ -12059,7 +12308,7 @@ bool item::has_ammo_data() const
     }
 
     if( is_magazine() ) {
-        return !contents.empty() && contents.first_ammo().has_ammo();
+        return !contents.empty() && contents.first_ammo().has_ammo_data();
     }
 
     auto mods = is_gun() ? gunmods() : toolmods();
@@ -12401,11 +12650,8 @@ ret_val<void> item::is_gunmod_compatible( const item &mod ) const
         return ret_val<void>::make_failure( _( "isn't big enough to use that mod" ) );
 
     } else if( mod.type->gunmod->location.str() == "underbarrel" &&
-               !mod.has_flag( flag_PUMP_RAIL_COMPATIBLE ) && has_flag( flag_PUMP_ACTION ) ) {
+               !mod.has_flag( flag_PUMP_RAIL_COMPATIBLE ) && has_flag( flag_PUMP_RAIL ) ) {
         return ret_val<void>::make_failure( _( "can only accept small mods on that slot" ) );
-
-    } else if( mod.typeId() == itype_waterproof_gunmod && has_flag( flag_WATERPROOF_GUN ) ) {
-        return ret_val<void>::make_failure( _( "is already waterproof" ) );
 
     } else if( mod.typeId() == itype_tuned_mechanism && has_flag( flag_NEVER_JAMS ) ) {
         return ret_val<void>::make_failure( _( "is already eminently reliable" ) );
@@ -13399,8 +13645,15 @@ int item::fill_with( const item &contained, const int amount,
         }
     }
     if( num_contained == 0 ) {
-        debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
-                  contained_item.typeId().str(), contained_item.charges, typeId().str() );
+        if( carrier ) {
+            if( !carrier->is_avatar() ) {
+                // Skip the error message unless an NPC is trying to do it, in which case that is probably a bug that needs fixing.
+                debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
+                          contained_item.typeId().str(), contained_item.charges, typeId().str() );
+            } else {
+                add_msg( _( "The %s can't hold the %s." ), typeId().str(), contained_item.typeId().str() );
+            }
+        }
     }
     on_contents_changed();
     return num_contained;
@@ -14132,10 +14385,6 @@ void item::set_temp_flags( units::temperature new_temperature, float freeze_perc
     }
     // Handle zombies thawing and freezing.
     update_frozen_timer();
-    // Convert water into clean water if it starts boiling.
-    if( typeId() == itype_water && new_temperature > temperatures::boiling ) {
-        convert( itype_water_clean ).poison = 0;
-    }
 }
 
 float item::get_item_thermal_energy() const
@@ -14284,7 +14533,7 @@ bool item::process_fake_mill( map &here, Character * /*carrier*/, const tripoint
         return true; //destroy fake mill
     }
     if( age() >= 6_hours || item_counter == 0 ) {
-        iexamine::mill_finalize( get_avatar(), pos ); //activate effects when timers goes to zero
+        iexamine::mill_finalize( get_avatar(), here, pos ); //activate effects when timers goes to zero
         return true; //destroy fake mill item
     }
 
@@ -14301,7 +14550,7 @@ bool item::process_fake_smoke( map &here, Character * /*carrier*/, const tripoin
     }
 
     if( age() >= 6_hours || item_counter == 0 ) {
-        iexamine::on_smoke_out( pos, birthday() ); //activate effects when timers goes to zero
+        iexamine::on_smoke_out( here, pos, birthday() ); //activate effects when timers goes to zero
         return true; //destroy fake smoke when it 'burns out'
     }
 
@@ -14616,7 +14865,7 @@ ret_val<void> item::link_to( vehicle &veh, const point_rel_ms &mount, link_state
         }
     }
 
-    bool bio_link = link_has_states( link_state::no_link, link_state::bio_cable );
+    bool bio_link = link_has_states( link_state::bio_cable, link_state::no_link );
     if( bio_link || has_no_links() ) {
 
         // No link exists, so start a new link to a vehicle/appliance.
@@ -14809,7 +15058,8 @@ bool item::process_link( map &here, Character *carrier, const tripoint_bub_ms &p
     };
     if( link().source == link_state::ups ) {
         if( carrier == nullptr || !carrier->cache_has_item_with( flag_IS_UPS, used_ups ) ) {
-            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the UPS." ), link_name() );
+            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the power bank." ),
+                                    link_name() );
             reset_link( true, carrier );
             return false;
         }
@@ -14839,7 +15089,7 @@ bool item::process_link( map &here, Character *carrier, const tripoint_bub_ms &p
             if( carrier != nullptr ) {
                 if( carrier->is_npc() ) {
                     add_msg_if_player_sees( *carrier, m_bad, _( "%s's %s breaks loose!" ),
-                                            carrier->disp_name( true ), cable_name );
+                                            carrier->disp_name( true, true ), cable_name );
                 } else {
                     carrier->add_msg_if_player( m_bad, _( "Your %s breaks loose!" ), cable_name );
                 }
@@ -14850,7 +15100,7 @@ bool item::process_link( map &here, Character *carrier, const tripoint_bub_ms &p
         } else if( link().length + M_SQRT2 >= link().max_length + 1 && carrier != nullptr ) {
             if( carrier->is_npc() ) {
                 add_msg_if_player_sees( *carrier, m_warning, _( "%s's %s is stretched to its limit!" ),
-                                        carrier->disp_name( true ), link_name() );
+                                        carrier->disp_name( true, true ), link_name() );
             } else {
                 carrier->add_msg_if_player( m_warning, _( "Your %s is stretched to its limit!" ),
                                             link_name() );
@@ -15156,9 +15406,12 @@ bool item::reset_link( bool unspool_if_too_long, Character *p, int vpart_index,
     if( loose_message && p ) {
         p->add_msg_if_player( m_info, _( "You reel in the %s and wind it up." ), link_name() );
     }
-
+    bool bio_reset = link().source == link_state::bio_cable;
     link_.reset();
-    if( !cables().empty() ) {
+    if( bio_reset ) {
+        link().source = link_state::bio_cable;
+    }
+    if( bio_reset || !cables().empty() ) {
         // If there are extensions, keep link active to maintain max_length.
         update_link_traits();
     }
@@ -15530,6 +15783,22 @@ void item::mod_charges( int mod )
         charges = INFINITE_CHARGES - 1; // Highly unlikely, but finite charges should not become infinite.
     } else {
         charges += mod;
+    }
+}
+
+void item::preserve_location( const tripoint_abs_ms &location )
+{
+    if( has_flag( flag_PRESERVE_SPAWN_LOC ) && !has_var( "spawn_location" ) ) {
+        // TODO migrate from old reveal_map_center, can be removed somewhere in the future
+        if( has_var( "reveal_map_center" ) ) {
+            set_var( "spawn_location", get_var( "reveal_map_center", tripoint_abs_ms::invalid ) );
+            remove_var( "reveal_map_center" );
+        } else {
+            set_var( "spawn_location", location );
+        }
+    }
+    for( item *subitem : all_items_ptr() ) {
+        subitem->preserve_location( location );
     }
 }
 
@@ -16323,6 +16592,17 @@ void item::set_passive_end_counter( int c )
 {
     cata_assert( craft_data_ );
     craft_data_->passive_end_counter = c;
+}
+
+bool item::is_awaiting_collection() const
+{
+    return craft_data_ && craft_data_->awaiting_collection;
+}
+
+void item::set_awaiting_collection( bool v )
+{
+    cata_assert( craft_data_ );
+    craft_data_->awaiting_collection = v;
 }
 
 const cata::value_ptr<islot_comestible> &item::get_comestible() const

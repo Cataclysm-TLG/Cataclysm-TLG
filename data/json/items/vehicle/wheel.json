@@ -792,7 +792,7 @@
     "subtypes": [ "WHEEL" ],
     "category": "veh_parts",
     "name": { "str": "wide wheel" },
-    "description": "A wide wheel.",
+    "description": "Sized for a standard automobile, this wheel is a bit wider than normal to better grip the road at a minor cost to fuel economy.",
     "weight": "22600 g",
     "volume": "70 L",
     "longest_side": "610 mm",
@@ -812,7 +812,7 @@
     "type": "ITEM",
     "subtypes": [ "WHEEL" ],
     "name": { "str": "off-road wide wheel" },
-    "description": "A wide wheel.  It's studded to provide better grip off-road at the cost of some performance on pavement."
+    "description": "Sized for a standard automobile, this wheel's extra width, thich rubber, and deep grooves give it great traction and resistance to damage from offroading at significant cost to fuel economy."
   },
   {
     "id": "wheel_wood",

@@ -1,6 +1,9 @@
 #include "mattack_actors.h"
 
 #include <algorithm>
+#include <cstdlib>
+#include <functional>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <optional>
@@ -28,6 +31,7 @@
 #include "line.h"
 #include "map.h"
 #include "map_iterator.h"
+#include "melee.h"
 #include "messages.h"
 #include "monster.h"
 #include "mtype.h"
@@ -47,13 +51,13 @@
 
 static const damage_type_id damage_bash( "bash" );
 
-
 static const efftype_id effect_airborne( "airborne" );
 static const efftype_id effect_badpoison( "badpoison" );
 static const efftype_id effect_bite( "bite" );
 static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_grabbed( "grabbed" );
 static const efftype_id effect_grabbing( "grabbing" );
+static const efftype_id effect_in_pit( "in_pit" );
 static const efftype_id effect_infected( "infected" );
 static const efftype_id effect_incorporeal( "incorporeal" );
 static const efftype_id effect_laserlocked( "laserlocked" );
@@ -84,6 +88,10 @@ static const skill_id skill_driving( "driving" );
 static const skill_id skill_gun( "gun" );
 static const skill_id skill_swimming( "swimming" );
 static const skill_id skill_throw( "throw" );
+
+static const ter_str_id ter_t_pit( "t_pit" );
+static const ter_str_id ter_t_pit_glass( "t_pit_glass" );
+static const ter_str_id ter_t_pit_spiked( "t_pit_spiked" );
 
 static const trait_id trait_TOXICFLESH( "TOXICFLESH" );
 static const trait_id trait_VAMPIRE( "VAMPIRE" );
@@ -498,6 +506,10 @@ Creature *melee_actor::find_target( monster &z ) const
         return nullptr;
     }
 
+    if( range == 1 && !z.is_adjacent( target, /*bool allow_z_levels =*/ false ) ) {
+        return nullptr;
+    }
+
     if( range > 1 ) {
         bool in_range = false;
 
@@ -518,15 +530,28 @@ Creature *melee_actor::find_target( monster &z ) const
             }
         }
         if( !in_range ||
-            !z.sees( here, *target ) ||
-            !here.clear_path( z.pos_bub( here ), target->pos_bub( here ),
-                              range, 1, 200 ) ) {
+            !z.sees( here, *target ) ) {
             return nullptr;
+        }
+
+        std::vector<tripoint_bub_ms> path = line_to( z.pos_bub(), target->pos_bub(), 0, 0 );
+        path.pop_back(); // Last point is our target
+
+        // Scaled-down reimplementation of Character::reach_attack() with character-specific values removed.
+        for( const tripoint_bub_ms &path_point : path ) {
+            Creature *collateral_damage = get_creature_tracker().creature_at( path_point );
+            if( collateral_damage ) {
+                return nullptr; // Something else in the way, can't attack.
+            }
+            // FIXME: All melee specials with range > 1 are currently considered to be "spear" type attacks or otherwise capable of passing through thin obstacles.
+            if( here.impassable( path_point ) &&
+                !here.has_flag( ter_furn_flag::TFLAG_THIN_OBSTACLE, path_point ) ) {
+                return nullptr;
+            }
         }
     } else if( !z.is_adjacent( target, false ) ) {
         return nullptr;
     }
-
     return target;
 }
 
@@ -544,7 +569,7 @@ int melee_actor::do_grab( monster &z, Creature *target, bodypart_id bp_id ) cons
     // Handle some messaging in-grab
     game_message_type msg_type = target->is_avatar() ? m_warning : m_info;
     const std::string mon_name = get_player_character().sees( here, monster_pos ) ?
-                                 z.disp_name( true ) : _( "Something" );
+                                 z.disp_name( false, true ) : _( "Something" );
     Character *foe = target->as_character();
 
     int eff_grab_strength = grab_data.grab_strength == -1 ? z.get_grab_strength() :
@@ -573,12 +598,12 @@ int melee_actor::do_grab( monster &z, Creature *target, bodypart_id bp_id ) cons
                     z.mod_moves( -move_cost * 2 );
                     foe->add_msg_player_or_npc( msg_type, _( "%1s tries to drag you, but is stopped by your %2s!" ),
                                                 _( "%1s tries to drag <npcname>, but is stopped by their %2s!" ),
-                                                z.disp_name( true ), vp_seatbelt->part().name( false ) );
+                                                z.disp_name( false, true ), vp_seatbelt->part().name( false ) );
                     add_msg_debug( debugmode::DF_MATTACK, "Target on vehicle part with seatbelt, attack failed" );
                     return 0;
                 } else {
                     foe->add_msg_player_or_npc( msg_type, _( "%1s tears you out of your %2s!" ),
-                                                _( "%1s tears <npcname> out of their %2s!" ), z.disp_name( true ),
+                                                _( "%1s tears <npcname> out of their %2s!" ), z.disp_name( false, true ),
                                                 vp_seatbelt->part().name( false ) );
                     vp_seatbelt->vehicle().mod_hp( vp_seatbelt->part(), -2 );
                     add_msg_debug( debugmode::DF_MATTACK,
@@ -650,7 +675,10 @@ int melee_actor::do_grab( monster &z, Creature *target, bodypart_id bp_id ) cons
         target->gravity_check();
         target_pos = target->pos_bub( here );
         here.creature_on_trap( *target );
+        if( target->has_effect( effect_in_pit ) && here.ter( target_pos ) != ter_t_pit &&
+            here.ter( target_pos ) != ter_t_pit_glass && here.ter( target_pos ) != ter_t_pit_spiked ) {
 
+        }
         target->add_msg_player_or_npc( msg_type, grab_data.pull_msg_u, grab_data.pull_msg_npc, mon_name,
                                        target->disp_name() );
     } else if( grab_data.pull_chance > -1 ) {
@@ -822,7 +850,7 @@ bool melee_actor::call( monster &z ) const
     z.mod_moves( -move_cost );
 
     const std::string mon_name = get_player_character().sees( here, z.pos_bub( here ) ) ?
-                                 z.disp_name( true ) : _( "Something" );
+                                 z.disp_name( false, true ) : _( "Something" );
 
     // Add always-applied self effects
     for( const mon_effect_data &eff : self_effects_always ) {
@@ -837,7 +865,7 @@ bool melee_actor::call( monster &z ) const
     // Dodge check
 
     const int acc = accuracy >= 0 ? accuracy : z.type->melee_skill;
-    int hitspread = target->deal_melee_attack( &z, dice( acc, 10 ) );
+    int hitspread = target->deal_melee_attack( &z, melee::melee_hit_range( acc ) );
 
     // Pick body part
     bodypart_str_id bp_hit = body_parts.empty() ?
@@ -917,7 +945,7 @@ bool melee_actor::call( monster &z ) const
                     target->add_msg_player_or_npc( msg_type,
                                                    _( "%1s tries to drag you, but something holds you in place!" ),
                                                    _( "%1s tries to drag <npcname>, but something holds them in place!" ),
-                                                   z.disp_name( true ) );
+                                                   z.disp_name( false, true ) );
                     return true;
 
                 } else {
@@ -1078,7 +1106,7 @@ void melee_actor::on_damage( monster &z, Creature &target, dealt_damage_instance
                                  m_bad : m_neutral;
     const bodypart_id &bp = dealt.bp_hit ;
     const std::string mon_name = get_player_character().sees( here, z.pos_bub( here ) ) ?
-                                 z.disp_name( true ) : _( "Something" );
+                                 z.disp_name( false, true ) : _( "Something" );
     target.add_msg_player_or_npc( msg_type, hit_dmg_u,
                                   get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ? hit_dmg_npc : translation(),
                                   mon_name, body_part_name_accusative( bp ) );

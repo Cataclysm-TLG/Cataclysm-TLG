@@ -139,8 +139,10 @@ static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_fake_common_cold( "fake_common_cold" );
 static const efftype_id effect_fake_flu( "fake_flu" );
 static const efftype_id effect_gliding( "gliding" );
+static const efftype_id effect_haslight( "haslight" );
 static const efftype_id effect_incorporeal( "incorporeal" );
 static const efftype_id effect_jumping( "jumping" );
+static const efftype_id effect_onfire( "onfire" );
 static const efftype_id effect_pet( "pet" );
 static const efftype_id effect_quadruped_full( "quadruped_full" );
 static const efftype_id effect_slow_descent( "slow_descent" );
@@ -158,7 +160,6 @@ static const flag_id json_flag_JETPACK( "JETPACK" );
 static const flag_id json_flag_LEVITATION( "LEVITATION" );
 static const flag_id json_flag_PHASE_BACK( "PHASE_BACK" );
 static const flag_id json_flag_PLOWABLE( "PLOWABLE" );
-static const flag_id json_flag_PRESERVE_SPAWN_LOC( "PRESERVE_SPAWN_LOC" );
 static const flag_id json_flag_PROXIMITY( "PROXIMITY" );
 static const flag_id json_flag_UNDODGEABLE( "UNDODGEABLE" );
 
@@ -194,6 +195,8 @@ static const json_character_flag json_flag_WINGS_2( "WINGS_2" );
 static const material_id material_glass( "glass" );
 
 static const mtype_id mon_zombie( "mon_zombie" );
+
+static const proficiency_id proficiency_prof_driver( "prof_driver" );
 
 static const skill_id skill_driving( "driving" );
 
@@ -259,6 +262,35 @@ static const trap_str_id tr_unfinished_construction( "tr_unfinished_construction
 static cata::colony<item> nulitems;          // Returned when &i_at() is asked for an OOB value
 static field              nulfield;          // Returned when &field_at() is asked for an OOB value
 static level_cache        nullcache;         // Dummy cache for z-levels outside bounds
+
+namespace
+{
+
+void for_each_item_at( map &here, const tripoint_bub_ms &p, const Character *ch,
+                       bool filter_vehicle_ownership, bool skip_ground_liquids,
+                       const std::function<void( const item & )> &fn )
+{
+    if( here.has_items( p ) && here.accessible_items( p ) ) {
+        for( const item &it : here.i_at( p ) ) {
+            if( ch && !it.is_owned_by( *ch, true ) ) {
+                continue;
+            }
+            if( !skip_ground_liquids || !it.made_of( phase_id::LIQUID ) ) {
+                fn( it );
+            }
+        }
+    }
+    if( const std::optional<vpart_reference> vp = here.veh_at( p ).cargo() ) {
+        for( const item &it : vp->items() ) {
+            if( filter_vehicle_ownership && ch && !it.is_owned_by( *ch, true ) ) {
+                continue;
+            }
+            fn( it );
+        }
+    }
+}
+
+} // namespace
 
 // Map stack methods.
 map_stack::iterator map_stack::erase( map_stack::const_iterator it )
@@ -326,6 +358,7 @@ void map::set_transparency_cache_dirty( const int zlev )
 {
     if( inbounds_z( zlev ) ) {
         get_cache( zlev ).transparency_cache_dirty.set();
+        set_lightmap_cache_dirty_below( zlev );
     }
 }
 
@@ -334,6 +367,7 @@ void map::set_transparency_cache_dirty( const tripoint_bub_ms &p, bool field )
     if( inbounds( p ) ) {
         const tripoint_bub_sm smp = coords::project_to<coords::sm>( p );
         get_cache( smp.z() ).transparency_cache_dirty.set( smp.x() * MAPSIZE + smp.y() );
+        set_lightmap_cache_dirty_below( smp.z() );
         if( !field ) {
             get_creature_tracker().invalidate_reachability_cache();
         }
@@ -366,6 +400,7 @@ void map::set_outside_cache_dirty( const int zlev )
 {
     if( inbounds_z( zlev ) ) {
         get_cache( zlev ).outside_cache_dirty = true;
+        set_lightmap_cache_dirty_below( zlev );
     }
 }
 
@@ -373,6 +408,23 @@ void map::set_floor_cache_dirty( const int zlev )
 {
     if( inbounds_z( zlev ) ) {
         get_cache( zlev ).floor_cache_dirty = true;
+        set_lightmap_cache_dirty_below( zlev );
+    }
+}
+
+void map::set_lightmap_cache_dirty( const int zlev )
+{
+    if( inbounds_z( zlev ) ) {
+        get_cache( zlev ).lightmap_dirty = true;
+    }
+}
+
+void map::set_lightmap_cache_dirty_below( const int zlev )
+{
+    for( int z = zlev; z >= -OVERMAP_DEPTH; z-- ) {
+        if( inbounds_z( z ) ) {
+            get_cache( z ).lightmap_dirty = true;
+        }
     }
 }
 
@@ -391,7 +443,9 @@ void map::memory_cache_dec_set_dirty( const tripoint_bub_ms &p, bool value ) con
         debugmsg( "memory_cache_dec_set_dirty called on out of bounds position" );
         return;
     }
-    get_cache( p.z() ).map_memory_cache_dec[p.x() + p.y() * MAPSIZE_Y] = !value;
+    level_cache &ch = get_cache( p.z() );
+    ch.map_memory_cache_dec[p.x() + p.y() * MAPSIZE_Y] = !value;
+    ch.map_memory_sweep_pending |= value;
 }
 
 bool map::memory_cache_ter_is_dirty( const tripoint_bub_ms &p ) const
@@ -409,7 +463,9 @@ void map::memory_cache_ter_set_dirty( const tripoint_bub_ms &p, bool value ) con
         debugmsg( "memory_cache_ter_set_dirty called on out of bounds position" );
         return;
     }
-    get_cache( p.z() ).map_memory_cache_ter[p.x() + p.y() * MAPSIZE_Y] = !value;
+    level_cache &ch = get_cache( p.z() );
+    ch.map_memory_cache_ter[p.x() + p.y() * MAPSIZE_Y] = !value;
+    ch.map_memory_sweep_pending |= value;
 }
 
 void map::memory_clear_vehicle_points( const vehicle &veh ) const
@@ -431,6 +487,7 @@ void map::invalidate_map_cache( const int zlev )
         ch.floor_cache_dirty = true;
         ch.seen_cache_dirty = true;
         ch.outside_cache_dirty = true;
+        ch.lightmap_dirty = true;
         set_transparency_cache_dirty( zlev );
     }
 }
@@ -1168,19 +1225,18 @@ vehicle *map::move_vehicle( vehicle &veh, const tripoint_rel_ms &dp, const tiler
             // Turn the big side of the clamp up if you want it safer for slow drivers.
             int chance = std::clamp( 80000 / velocity, 25, 125 );
             if( extra_hazard ) {
-                chance = static_cast<int>( std::round( chance / ( std::max( 1.f, 2.f - vp_wheel.info().wheel_info->offroad_rating ) ) ) );
+                chance = static_cast<int>( std::round( chance / ( std::max( 1.f,
+                                                       2.f - vp_wheel.info().wheel_info->offroad_rating ) ) ) );
             }
-
             add_msg_debug( debugmode::DF_VEHICLE_MOVE, "Final chance to proc rough terrain: 1 / %d.", chance );
-
             if( !one_in( chance ) ) {
                 continue;
             }
-
             float driver_skill = driver->get_skill_level( skill_driving );
             float driver_spot  = driver->spot_check();
             float avoidance = std::min(
-                                  driver_skill * 0.02f + driver_spot * 0.01f,
+                                  driver_skill * 0.02f + driver_spot * 0.01f +
+                                  ( !extra_hazard && driver->has_proficiency( proficiency_prof_driver ) ? 0.05f : 0.0f ),
                                   0.75f
                               );
             item rough_terrain( itype_rough_terrain, calendar::turn );
@@ -2037,6 +2093,11 @@ bool map::furn_set( const tripoint_bub_ms &p, const furn_id &new_furniture, cons
         set_seen_cache_dirty( p );
     }
 
+    if( old_f.light_emitted != new_f.light_emitted ||
+        old_f.light_color != new_f.light_color ) {
+        set_lightmap_cache_dirty( p.z() );
+    }
+
     if( old_f.has_flag( ter_furn_flag::TFLAG_INDOORS ) != new_f.has_flag(
             ter_furn_flag::TFLAG_INDOORS ) ) {
         set_outside_cache_dirty( p.z() );
@@ -2539,6 +2600,11 @@ bool map::ter_set( const tripoint_bub_ms &p, const ter_id &new_terrain, bool avo
             ter_furn_flag::TFLAG_TRANSLUCENT ) ) {
         set_transparency_cache_dirty( p );
         set_seen_cache_dirty( p );
+    }
+
+    if( old_t.light_emitted != new_t.light_emitted ||
+        old_t.light_color != new_t.light_color ) {
+        set_lightmap_cache_dirty( p.z() );
     }
 
     if( old_t.has_flag( ter_furn_flag::TFLAG_INDOORS ) != new_t.has_flag(
@@ -3260,9 +3326,6 @@ void map::drop_items( const tripoint_bub_ms &p )
             continue;
         }
 
-        units::mass wt_dropped = i.weight();
-        units::volume vol_dropped = i.volume();
-
         if( max_height_fallen <= 0 ) {
             debugmsg( "Tried to calculate damage for falling item, but item somehow fell less than one z-level!" );
             max_height_fallen = 1;
@@ -3289,49 +3352,32 @@ void map::drop_items( const tripoint_bub_ms &p )
         // In meters per second.
         double velocity_at_impact = gravity_acceleration_constant * falling_time;
 
-        double density = to_kilogram( wt_dropped ) / to_liter( vol_dropped );
+        double impact_energy = to_kilogram( i.weight() ) * std::pow( velocity_at_impact, 2.0 ) / 2.0;
 
-        // Adjust the damage so e.g. a table and a bowling ball don't hit the same.
-        double adjusted_mass = to_kilogram( wt_dropped ) * std::min( density, 1.0 );
-
-        // In joules.
-        double impact_energy = adjusted_mass * std::pow( velocity_at_impact, 2.0 ) / 2.0;
-
-        // In faces smashed (parts per hundred).
-        double damage = sqrt( impact_energy );
+        double damage = std::sqrt( impact_energy ) * 1.2;
+        if( i.is_soft() ) {
+            damage /= 5.0;
+        }
         damage_total += damage;
 
         add_item_or_charges( below, i );
 
         // Bash creature standing below
-        if( creature_below ) {
+        if( creature_below && damage > 1.0 ) {
             // creature's dodge modifier
             float dodge_mod = creature_below->dodge_roll();
-
             // Most of the threat comes from the projectile going very fast before it enters a creature's vertical FOV
             // or e.g. it fell from so high up that there was no indication of something coming down before it (possibly) hits
             float hit_mod = velocity_at_impact / ( dodge_mod + 5 );
-            // 200 here so it just misses 25%+ of the time.
+            // We have to go bigger than 0-100 or the hit chance is weirdly high.
             int creature_hit_chance = rng( 0, 150 );
             double avoid_chance = hit_mod * occupied_tile_fraction( creature_below->get_size() );
             // We use sqrt here because it trends back towards 1. Spectacularly low hit_mod will still have SOME chance to hit while
             // hits of >1 avoid_chance are not always going to strike the head
             creature_hit_chance /= sqrt( avoid_chance );
             bodypart_id hit_part;
-            if( creature_hit_chance < 15 ) {
-                hit_part = creature_below->get_random_body_part_of_type( body_part_type::type::head );
-            } else if( creature_hit_chance < 30 ) {
-                hit_part = creature_below->get_random_body_part_of_type( body_part_type::type::torso );
-            } else if( creature_hit_chance < 90 ) {
-                hit_part = creature_below->get_random_body_part_of_type( body_part_type::type::arm );
-            } else if( creature_hit_chance < 100 ) {
-                hit_part = creature_below->get_random_body_part_of_type( body_part_type::type::leg );
-            } else {
-                add_msg_if_player_sees( creature_below->pos_bub(), _( "Falling %1$s misses %2$s!" ), i.tname(),
-                                        creature_below->disp_name() );
-            }
-            // Did we hit at all? Then run the message.
             if( creature_hit_chance < 100 ) {
+                hit_part = creature_below->get_random_body_part( true );
                 if( hit_part.is_valid() && !creature_below->is_monster() ) {
                     //~First positional argument: Item name. Second: Name of a person (e.g. "Jane") or player (e.g. "you"). Third: Body part name, accusative.
                     const std::string msg = _( "Falling %1$s hits %2$s on the %3$s for %4$i damage!" );
@@ -3343,9 +3389,12 @@ void map::drop_items( const tripoint_bub_ms &p )
                                             i.tname(), creature_below->disp_name(),
                                             static_cast<int>( damage ) );
                 }
-
                 // FIXME: Hardcoded damage type!
                 creature_below->deal_damage( nullptr, hit_part, damage_instance( damage_bash, damage ) );
+            } else {
+                add_msg_if_player_sees( creature_below->pos_bub(), _( "Falling %1$s misses %2$s!" ), i.tname(),
+                                        creature_below->disp_name() );
+                continue;
             }
         }
     }
@@ -4312,7 +4361,7 @@ void map::smash_items( const tripoint_bub_ms &p, int power, const std::string &c
         return;
     }
 
-    // Keep track of how many items have been damaged, and what the first one is
+    // Keep track of how many items have been damaged, and what the first one is.
     bool item_was_damaged = false;
     int items_damaged = 0;
     int items_destroyed = 0;
@@ -4366,7 +4415,20 @@ void map::smash_items( const tripoint_bub_ms &p, int power, const std::string &c
             }
         }
 
-        const float material_factor = i->chip_resistance( true );
+        float material_factor = i->chip_resistance( true );
+        if( i->has_flag( flag_FRAGILE ) || i->has_flag( flag_FRAGILE_MELEE ) ) {
+            material_factor *= 0.5f;
+        }
+        if( i->is_soft() ) {
+            material_factor *= 2.f;
+        }
+        // FIXME: This should have more complex behavior.
+        if( i->has_flag( flag_PULPED ) ) {
+            material_factor *= 4.f;
+        }
+        if( i->has_flag( flag_DURABLE_MELEE ) || i->has_flag( flag_STURDY ) ) {
+            material_factor *= 1.5f;
+        }
         if( power < material_factor ) {
             i++;
             continue;
@@ -4374,7 +4436,7 @@ void map::smash_items( const tripoint_bub_ms &p, int power, const std::string &c
 
         // The volume check here pretty much only influences very large items
         const float volume_factor = std::max<float>( 40, i->volume() / 250_ml );
-        float damage_chance = 10.0f * power / volume_factor;
+        float damage_chance = 5.0f * power / volume_factor;
         // Example:
         // Power 40 (just below C4 epicenter) vs plank
         // damage_chance = 10 * 40 / 40 = 10, material_factor = 8
@@ -4385,25 +4447,32 @@ void map::smash_items( const tripoint_bub_ms &p, int power, const std::string &c
 
         const bool by_charges = i->count_by_charges();
         // See if they were damaged
+
         if( by_charges ) {
-            damage_chance *= i->charges_per_volume( 250_ml );
+            damage_chance *= std::max( 1, i->charges_per_volume( 250_ml ) );
             while( ( damage_chance > material_factor ||
                      x_in_y( damage_chance / material_factor, 1.0f ) ) &&
                    i->charges > 0 ) {
-                i->charges--;
+                const float damage_probability = damage_chance /
+                                                 ( damage_chance + material_factor * 2.0f );
+                if( x_in_y( damage_probability * 100, 100 ) ) {
+                    i->charges--;
+                    item_was_damaged = true;
+                }
                 damage_chance -= material_factor;
-                // We can't increment items_damaged directly because a single item can be damaged more than once
-                item_was_damaged = true;
             }
         } else {
-            const field_type_id type_blood = i->is_corpse() ? i->get_mtype()->bloodType() : fd_null;
-            while( ( damage_chance > material_factor || x_in_y( damage_chance / material_factor, 1.0f ) ) &&
+            while( ( damage_chance > material_factor ||
+                     x_in_y( damage_chance / material_factor, 1.0f ) ) &&
                    ( i->damage() < i->max_damage() ) ) {
-                i->inc_damage();
-                add_splash( type_blood, p, 1, damage_chance );
-                damage_chance -= material_factor;
-                item_was_damaged = true;
+                const float damage_probability = damage_chance /
+                                                 ( damage_chance + material_factor );
+                if( x_in_y( damage_probability * 100, 100 ) ) {
+                    i->inc_damage();
+                    item_was_damaged = true;
+                }
             }
+            damage_chance -= material_factor;
         }
 
         // If an item was damaged, increment the counter and set it as most recently damaged.
@@ -4427,7 +4496,9 @@ void map::smash_items( const tripoint_bub_ms &p, int power, const std::string &c
                 }
             }
 
-            i = i_rem( p, i );
+            item_location loc( map_cursor( this, p ), &*i );
+            loc.salvage_on_break( *this, *i );
+            i = items.erase( i );
             items_destroyed++;
         } else {
             i++;
@@ -4480,8 +4551,7 @@ void map::manually_smash_items( const tripoint_bub_ms &p, const int power, bool 
     if( !has_items( p ) || has_flag_ter_or_furn( ter_furn_flag::TFLAG_PLANT, p ) ) {
         return;
     }
-
-    // Keep track of how many items have been damaged, and what the first one is
+    // Keep track of how many items have been damaged, and what the first one is.
     bool item_was_damaged = false;
     bool done = false;
     int items_damaged = 0;
@@ -4511,43 +4581,59 @@ void map::manually_smash_items( const tripoint_bub_ms &p, const int power, bool 
             continue;
         }
 
-        const float material_factor = i->chip_resistance( true );
+        float material_factor = i->chip_resistance( true );
+        if( i->has_flag( flag_FRAGILE ) || i->has_flag( flag_FRAGILE_MELEE ) ) {
+            material_factor *= 0.5f;
+        }
+        if( i->is_soft() ) {
+            material_factor *= 2.f;
+        }
+        // FIXME: This should have more complex behavior.
+        if( i->has_flag( flag_PULPED ) ) {
+            material_factor *= 4.f;
+        }
+        if( i->has_flag( flag_DURABLE_MELEE ) || i->has_flag( flag_STURDY ) ) {
+            material_factor *= 1.5f;
+        }
         if( power < material_factor ) {
             i++;
             continue;
         }
         // The volume check here pretty much only influences very large items
         const float volume_factor = std::max<float>( 40, i->volume() / 250_ml );
+        float damage_chance = 5.f * power / volume_factor;
         add_msg_debug( debugmode::DF_MAP,
-                       "manually_smash_items(): power %1s / volume factor %2s", power, volume_factor );
-        float damage_chance = 10.f * power / volume_factor;
-        if( i->is_soft() && damage_chance > 0.f ) {
-            damage_chance /= 5.f;
-        }
-        add_msg_debug( debugmode::DF_MAP,
-                       "manually_smash_items(): damage_chance for %1s is %2s", damage_chance, i->tname() );
+                       "manually_smash_items(): damage_chance for %1s is %2s, material factor %3s vs bash power %4s / volume factor %5s.",
+                       i->tname(), damage_chance, material_factor, power, volume_factor );
         params.did_bash = true;
         params.bashed_solid = true;
         const bool by_charges = i->count_by_charges();
-
-        // See if they were damaged
+        // See if they were damaged.
         if( by_charges ) {
             damage_chance *= std::max( 1, i->charges_per_volume( 250_ml ) );
             while( ( damage_chance > material_factor ||
                      x_in_y( damage_chance / material_factor, 1.0f ) ) &&
                    i->charges > 0 ) {
-                i->charges--;
+                const float damage_probability = damage_chance /
+                                                 ( damage_chance + material_factor * 2.0f );
+                if( x_in_y( damage_probability * 100, 100 ) ) {
+                    i->charges--;
+                    item_was_damaged = true;
+                }
                 damage_chance -= material_factor;
-                item_was_damaged = true;
             }
         } else {
             while( ( damage_chance > material_factor ||
                      x_in_y( damage_chance / material_factor, 1.0f ) ) &&
                    ( i->damage() < i->max_damage() ) ) {
-                i->inc_damage();
-                damage_chance -= material_factor;
-                item_was_damaged = true;
+                const float damage_probability = damage_chance /
+                                                 ( damage_chance + material_factor );
+                if( x_in_y( damage_probability * 100, 100 ) ) {
+                    i->inc_damage();
+                    item_was_damaged = true;
+                }
             }
+            damage_chance -= material_factor;
         }
 
         // If an item was damaged, increment the counter and set it as most recently damaged.
@@ -4580,6 +4666,8 @@ void map::manually_smash_items( const tripoint_bub_ms &p, const int power, bool 
                                "smash_success", "smash_glass_contents" );
             }
 
+            item_location loc( map_cursor( this, p ), &*i );
+            loc.salvage_on_break( *this, *i );
             i = items.erase( i );
             items_destroyed++;
         } else {
@@ -5277,7 +5365,7 @@ int map::calculate_vehicle_coverage( const tripoint_bub_ms &pt ) const
     return coverage;
 }
 
-void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
+bool map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
                  const bool hit_items, double dispersion )
 {
     // TODO: make bashing better a destroying, worse at penetrating
@@ -5292,8 +5380,8 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     []( float acc, const std::pair<const damage_type_id, float> &dmg ) {
         return acc + dmg.second;
     } );
-    if( initial_damage < 0 ) {
-        return;
+    if( initial_damage < 0.f ) {
+        return false;
     }
     // TODO: use this for more than just vehicle parts
     const damage_type_id &main_damage_type = std::max_element( dmg_by_type.begin(), dmg_by_type.end(),
@@ -5554,7 +5642,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     // Rescale the damage.
     if( dam <= 0 ) {
         impact.clear();
-        return;
+        return hit_something;
     } else if( dam < initial_damage ) {
         impact.mult_damage( dam / static_cast<double>( initial_damage ) );
     }
@@ -5562,7 +5650,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     // A single projectile cannot (at least for now) hit both an item and furniture/terrain. TODO: Overpenetration, ricochet, etc.
     // Thrown items do not damage items in the tile, just terrain/furniture if applicable.
     if( !hit_items || thrown_item || hit_something ) {
-        return;
+        return hit_something;
     }
 
     // Now, smash items on that tile.
@@ -5573,7 +5661,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
         total_volume += it.volume();
     }
     if( total_volume == 0_ml ) {
-        return;
+        return hit_something;
     }
     // Base chance we hit anything is the total volume of items in tile / 1000 Liters (max tile vol).
     float chance = total_volume.value() / 1000000.f;
@@ -5581,13 +5669,12 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     const double dispersion_factor = std::clamp( dispersion / 1000.0, 0.1, 1.0 );
     chance /= dispersion_factor * dispersion_factor * dispersion_factor * dispersion_factor;
     int percentage = static_cast<int>( std::round( chance * 100.f ) );
-    add_msg_debug( debugmode::DF_MAP,
-                   "shoot(): chance to hit item is %1$d%%.", percentage );
+    add_msg_debug( debugmode::DF_MAP, "shoot(): chance to hit item is %1$d%%.", percentage );
     if( x_in_y( percentage, 100 ) ) {
         if( main_damage_type != damage_bash && main_damage_type != damage_bullet ) {
             // Arrows and (for now) lasers don't harm items.
             // TODO: Lasers and ammo_effect_IGNITE should ignite TINDER items.
-            return;
+            return hit_something;
         }
         int power = static_cast<int>( std::round( dam ) );
         bash_params bsh{
@@ -5595,6 +5682,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
         };
         manually_smash_items( p, power, false, bsh, false );
     }
+    return hit_something;
 }
 
 
@@ -5911,6 +5999,9 @@ map_stack::iterator map::i_rem( const tripoint_bub_ms &p, const map_stack::const
     }
 
     current_submap->update_lum_rem( l, *it );
+    if( it->is_emissive() ) {
+        set_lightmap_cache_dirty( p.z() );
+    }
 
     return current_submap->get_items( l ).erase( it );
 }
@@ -5933,6 +6024,9 @@ void map::i_clear( const tripoint_bub_ms &p )
         return;
     }
 
+    if( current_submap->get_lum( l ) > 0 ) {
+        set_lightmap_cache_dirty( p.z() );
+    }
     current_submap->set_lum( l, 0 );
     current_submap->get_items( l ).clear();
 }
@@ -6136,8 +6230,7 @@ std::pair<item *, tripoint_bub_ms> map::_add_item_or_charges( const tripoint_bub
     }
     if( overflow && copies_remaining > 0 ) {
         const int max_dist = 2;
-        std::vector<tripoint_bub_ms> tiles = closest_points_first( pos, max_dist );
-        tiles.erase( tiles.begin() );
+        std::vector<tripoint_bub_ms> tiles = closest_points_first( pos, 1, max_dist );
         const int max_path_length = 4 * max_dist;
         const pathfinding_settings setting( 0, max_dist, max_path_length, 0, false, false, true, false,
                                             false, false );
@@ -6273,18 +6366,7 @@ item &map::add_item( const tripoint_bub_ms &p, item new_item, int copies )
         new_item.active = true;
     }
 
-    if( new_item.is_map() && !new_item.has_var( "reveal_map_center" ) ) {
-        new_item.set_var( "reveal_map_center", get_abs( p ) );
-    }
-
-    std::list<item *> all_items = new_item.all_items_ptr();
-    all_items.emplace_back( &new_item );
-    for( item *it : all_items ) {
-        if( it->has_flag( json_flag_PRESERVE_SPAWN_LOC ) &&
-            !it->has_var( "spawn_location" ) ) {
-            it->set_var( "spawn_location", get_abs( p ) );
-        }
-    };
+    new_item.preserve_location( get_abs( p ) );
 
     if( new_item.has_flag( flag_ACTIVATE_ON_PLACE ) ) {
         new_item.activate();
@@ -6294,6 +6376,9 @@ item &map::add_item( const tripoint_bub_ms &p, item new_item, int copies )
     invalidate_max_populated_zlev( p.z() );
 
     current_submap->update_lum_add( l, new_item );
+    if( new_item.is_emissive() ) {
+        set_lightmap_cache_dirty( p.z() );
+    }
 
     const map_stack::iterator new_pos = current_submap->get_items( l ).insert( new_item );
     while( --copies > 0 ) {
@@ -6381,6 +6466,7 @@ void map::update_lum( item_location &loc, bool add )
     } else {
         current_submap->update_lum_rem( l, *target );
     }
+    set_lightmap_cache_dirty( loc.pos_bub( *this ).z() );
 }
 
 static bool process_map_items( map &here, item_stack &items, safe_reference<item> &item_ref,
@@ -7614,6 +7700,8 @@ void map::delete_field( const tripoint_bub_ms &p, const field_type_id &field_to_
         if( it->second.get_field_type() == field_to_remove ) {
             --current_submap->field_count;
             curfield.remove_field( it );
+            set_lightmap_cache_dirty( p.z() );
+            set_transparency_cache_dirty( p, true );
             break;
         }
     }
@@ -7628,11 +7716,14 @@ void map::clear_fields( const tripoint_bub_ms &p )
     point_sm_ms l;
     submap *const current_submap = unsafe_get_submap_at( p, l );
     current_submap->clear_fields( l );
+    set_lightmap_cache_dirty( p.z() );
+    set_transparency_cache_dirty( p, true );
 }
 
 void map::on_field_modified( const tripoint_bub_ms &p, const field_type &fd_type )
 {
     invalidate_max_populated_zlev( p.z() );
+    set_lightmap_cache_dirty( p.z() );
 
     get_cache( p.z() ).field_cache.set(
         static_cast<size_t>( p.x() / SEEX ) + ( ( p.y() / SEEX ) * MAPSIZE ) );
@@ -7802,6 +7893,7 @@ void map::update_visibility_cache( const int zlev )
 
     cata::mdarray<int, point_bub_sm> sm_squares_seen = {};
 
+    get_cache( zlev ).visibility_generation = next_cache_generation();
     auto &visibility_cache = get_cache( zlev ).visibility_cache;
 
     tripoint_bub_ms p;
@@ -8349,18 +8441,20 @@ void map::draw_from_above( const catacurses::window &w, const tripoint_bub_ms &p
     }
 }
 
-// Wrapper for sees_full. Helps prevent redundant calls.
+// Wrapper 1 for sees_full, when we don't have a slope candidate. Helps prevent redundant calls, and returns a bool.
 bool map::sees( const tripoint_bub_ms &F, const tripoint_bub_ms &T, const int range,
                 bool with_fields, bool allow_cached ) const
 {
     return sees_full( F, T, range, with_fields, allow_cached ).visible;
 }
 
+// Internal function used by Wrapper 1.
 visibility_result map::sees_full( const tripoint_bub_ms &F, const tripoint_bub_ms &T,
                                   const int range,
                                   bool with_fields, bool allow_cached ) const
 {
-    int dummy = 0;
+    // INT_MIN p
+    int dummy = INT_MIN;
     return sees_full( F, T, range, dummy, with_fields, allow_cached );
 }
 
@@ -8402,7 +8496,6 @@ visibility_result map::sees_full( const tripoint_bub_ms &F, const tripoint_bub_m
     if( std::abs( F.z() - T.z() ) > fov_3d_z_range ||
         ( range >= 0 && range < rl_dist( F, T ) ) ||
         !inbounds( T ) || !inbounds( F ) ) {
-        bresenham_slope = 0;
         return result; // Out of range. Visible is already false, no further checks needed.
     }
     const point key = sees_cache_key( F, T );
@@ -8417,13 +8510,15 @@ visibility_result map::sees_full( const tripoint_bub_ms &F, const tripoint_bub_m
     int found_concealment = -1;
     int lowest_concealment = -1;
 
-    const point a( std::abs( F.x() - T.x() ) * 2, std::abs( F.y() - T.y() ) * 2 );
-    int offset = std::min( a.x, a.y ) - ( std::max( a.x, a.y ) / 2 );
+    if( bresenham_slope == INT_MIN ) {
+        const point a( std::abs( F.x() - T.x() ) * 2, std::abs( F.y() - T.y() ) * 2 );
+        bresenham_slope = std::min( a.x, a.y ) - ( std::max( a.x, a.y ) / 2 );
+    }
 
     // 2D Bresenham
     if( F.z() == T.z() ) {
         point_bub_ms last_point = F.xy();
-        bresenham( F.xy(), T.xy(), offset,
+        bresenham( F.xy(), T.xy(), bresenham_slope,
                    [this, f_transparent, &visible, &T, &F, &found_concealment,
               &lowest_concealment, &allow_cached, &last_point]( const point_bub_ms & new_point ) {
             // Skip starting position, stop before checking target tile.
@@ -8492,7 +8587,7 @@ visibility_result map::sees_full( const tripoint_bub_ms &F, const tripoint_bub_m
         // 3D Bresenham
     } else {
         tripoint_bub_ms last_point = F;
-        bresenham( F, T, offset, 0,
+        bresenham( F, T, bresenham_slope, 0,
                    [this, f_transparent, &visible, &T, &F, &last_point,
               &found_concealment, &lowest_concealment, &allow_cached]( const tripoint_bub_ms & new_point ) {
             // Skip starting position, stop before checking target tile.
@@ -8970,9 +9065,12 @@ bool map::clear_path( const tripoint_bub_ms &f, const tripoint_bub_ms &t, const 
         [this, &is_clear, cost_min, cost_max, &t, &last_point]( const point_bub_ms & new_point ) {
             // Exit before checking the last square, it's still reachable even if it is an obstacle.
             if( new_point.x() == t.x() && new_point.y() == t.y() ) {
+                if( obstructed_by_vehicle_rotation(
+                        tripoint_bub_ms( last_point, t.z() ), t ) ) {
+                    is_clear = false;
+                }
                 return false;
             }
-
             const int cost = this->move_cost( new_point );
             if( ( cost < cost_min || cost > cost_max ) ||
                 obstructed_by_vehicle_rotation( tripoint_bub_ms( last_point, t.z() ), tripoint_bub_ms( new_point,
@@ -9153,20 +9251,17 @@ void map::for_each_reachable_item( const tripoint_bub_ms &center, int radius,
                                    const std::function<void( const item & )> &fn )
 {
     for( const tripoint_bub_ms &p : reachable_flood_steps( center, radius, 1, 100 ) ) {
-        if( accessible_items( p ) ) {
-            for( const item &it : i_at( p ) ) {
-                if( ch && !it.is_owned_by( *ch, true ) ) {
-                    continue;
-                }
-                if( !it.made_of( phase_id::LIQUID ) ) {
-                    fn( it );
-                }
-            }
-        }
-        if( const std::optional<vpart_reference> vp = veh_at( p ).cargo() ) {
-            for( const item &it : vp->items() ) {
-                fn( it );
-            }
+        for_each_item_at( *this, p, ch, false, true, fn );
+    }
+}
+
+void map::for_each_visible_item( const tripoint_bub_ms &center, int radius,
+                                 const Character *ch,
+                                 const std::function<void( const item & )> &fn )
+{
+    for( const tripoint_bub_ms &p : points_in_radius( center, radius ) ) {
+        if( ch == nullptr || ch->sees( *this, p ) ) {
+            for_each_item_at( *this, p, ch, true, false, fn );
         }
     }
 }
@@ -9490,6 +9585,7 @@ void map::shift( const point_rel_sm &sp )
         if( cache ) {
             shift_bitset_cache<MAPSIZE_X, SEEX>( cache->map_memory_cache_dec, sp );
             shift_bitset_cache<MAPSIZE_X, SEEX>( cache->map_memory_cache_ter, sp );
+            cache->map_memory_sweep_pending = true;
             shift_bitset_cache<MAPSIZE, 1>( cache->field_cache, sp );
         }
     }
@@ -11318,6 +11414,48 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
             }
         }
     }
+    // Detect character/NPC light changes reactively.
+    // Covers equipment, effects, trade/dialogue mutations, and position changes.
+    {
+        struct char_light_state {
+            float light;
+            tripoint_bub_ms pos;
+            bool operator==( const char_light_state &o ) const {
+                return light == o.light && pos == o.pos;
+            }
+            bool operator!=( const char_light_state &o ) const {
+                return !( *this == o );
+            }
+        };
+        auto compute = []( const Character & ch ) -> char_light_state {
+            float light = ch.active_light();
+            if( ch.has_effect( effect_onfire ) )
+            {
+                light += 8.0f;
+            } else if( ch.has_effect( effect_haslight ) )
+            {
+                light += 4.0f;
+            }
+            return { light, ch.pos_bub() };
+        };
+
+        static std::vector<char_light_state> cached_char_lights;
+        std::vector<char_light_state> current_lights;
+        current_lights.push_back( compute( get_player_character() ) );
+        for( const npc &guy : g->all_npcs() ) {
+            current_lights.push_back( compute( guy ) );
+        }
+        if( current_lights != cached_char_lights ) {
+            for( const char_light_state &s : cached_char_lights ) {
+                set_lightmap_cache_dirty( s.pos.z() );
+            }
+            for( const char_light_state &s : current_lights ) {
+                set_lightmap_cache_dirty( s.pos.z() );
+            }
+            cached_char_lights = std::move( current_lights );
+        }
+    }
+
     if( !skip_lightmap ) {
         generate_lightmap( zlev );
     }

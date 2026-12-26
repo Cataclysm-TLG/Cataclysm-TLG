@@ -480,7 +480,6 @@ void npc_template::load( const JsonObject &jsobj, std::string_view src )
         tem.personality = npc_personality();
         tem.personality->aggression = personality.get_int( "aggression" );
         tem.personality->bravery = personality.get_int( "bravery" );
-        tem.personality->collector = personality.get_int( "collector" );
         tem.personality->altruism = personality.get_int( "altruism" );
     }
     for( JsonValue jv : jsobj.get_array( "death_eocs" ) ) {
@@ -631,7 +630,6 @@ void npc::randomize( const npc_class_id &type, const npc_template_id &tem_id )
         if( tem.personality.has_value() ) {
             personality.aggression = tem.personality->aggression;
             personality.bravery = tem.personality->bravery;
-            personality.collector = tem.personality->collector;
             personality.altruism = tem.personality->altruism;
         }
         if( tem.str.has_value() ) {
@@ -669,12 +667,10 @@ void npc::randomize( const npc_class_id &type, const npc_template_id &tem_id )
     if( myclass.is_valid() ) {
         personality.aggression += myclass->roll_aggression();
         personality.bravery += myclass->roll_bravery();
-        personality.collector += myclass->roll_collector();
         personality.altruism += myclass->roll_altruism();
     } else {
         personality.aggression += prof->roll_aggression();
         personality.bravery += prof->roll_bravery();
-        personality.collector += prof->roll_collector();
         personality.altruism += prof->roll_altruism();
     }
 
@@ -682,8 +678,6 @@ void npc::randomize( const npc_class_id &type, const npc_template_id &tem_id )
                              NPC_PERSONALITY_MIN, NPC_PERSONALITY_MAX );
     personality.bravery = std::clamp<int8_t>( personality.bravery,
                           NPC_PERSONALITY_MIN, NPC_PERSONALITY_MAX );
-    personality.collector = std::clamp<int8_t>( personality.collector,
-                            NPC_PERSONALITY_MIN, NPC_PERSONALITY_MAX );
     personality.altruism = std::clamp<int8_t>( personality.altruism,
                            NPC_PERSONALITY_MIN, NPC_PERSONALITY_MAX );
 
@@ -804,7 +798,6 @@ void npc::generate_personality_traits()
             // This looks intimidating, but it's really just a bounds check, repeated for every personality score.
             if( ( required->min_aggression <= ur.aggression && ur.aggression <= required->max_aggression ) &&
                 ( required->min_bravery <= ur.bravery && ur.bravery <= required->max_bravery ) &&
-                ( required->min_collector <= ur.collector && ur.collector <= required->max_collector ) &&
                 ( required->min_altruism <= ur.altruism && ur.altruism <= required->max_altruism ) ) {
                 set_mutation( mdata.id );
             }
@@ -816,7 +809,6 @@ void npc::randomize_personality()
 {
     personality.aggression = rng( NPC_PERSONALITY_MIN, NPC_PERSONALITY_MAX );
     personality.bravery = rng( -3, NPC_PERSONALITY_MAX );
-    personality.collector = rng( -1, NPC_PERSONALITY_MAX );
     // Normal distribution. Mean = 0, stddev = 3, clamp at NPC_PERSONALITY_MIN and NPC_PERSONALITY_MAX. Rounded to return integer value.
     personality.altruism = std::round( std::clamp( normal_roll( 0, 3 ),
                                        static_cast<double>( NPC_PERSONALITY_MIN ), static_cast<double>( NPC_PERSONALITY_MAX ) ) );
@@ -841,7 +833,7 @@ void npc::learn_ma_styles_from_traits()
 
 void npc::randomize_from_faction( faction *fac )
 {
-    // Personality = aggression, bravery, altruism, collector
+    // Personality = aggression, bravery, altruism
     set_fac( fac->id );
     randomize( npc_class_id::NULL_ID() );
 }
@@ -1225,15 +1217,15 @@ void npc::place_on_map( map *here )
     if( g->is_empty( here, pos_abs() ) || is_mounted() ) {
         return;
     }
-    const tripoint_bub_ms pos = pos_bub( *here );
-    for( const tripoint_bub_ms &p : closest_points_first( pos, 1, SEEX + 1 ) ) {
+
+    for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 1, SEEX + 1 ) ) {
         if( g->is_empty( p ) ) {
             setpos( *here, p );
             return;
         }
     }
 
-    debugmsg( "Failed to place NPC in a valid location near %s", pos.to_string() );
+    debugmsg( "Failed to place NPC in a valid location near %s", pos_bub().to_string() );
 }
 
 std::pair<skill_id, int> npc::best_combat_skill( combat_skills subset, bool randomize ) const
@@ -1383,6 +1375,8 @@ bool npc::can_read( const item &book, std::vector<std::string> &fail_reasons )
     // Check for conditions that disqualify us
     if( condition & read_condition_result::ILLITERATE ) {
         fail_reasons.emplace_back( _( "I can't read!" ) );
+    } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+        fail_reasons.emplace_back( _( "I'm trying to play an instrument here." ) );
     } else if( condition & read_condition_result::NEED_GLASSES ) {
         fail_reasons.emplace_back( _( "I can't read without my glasses." ) );
     } else if( condition & read_condition_result::TOO_DARK ) {
@@ -1998,7 +1992,11 @@ void npc::decide_needs()
     }
 
     const item &weap = weapon ? *weapon : null_item_reference();
-    needrank[need_weapon] = weapon_value( weap );
+    if( !weap.is_null() ) {
+        needrank[need_weapon] = weapon_value( weap );
+    } else {
+        needrank[need_weapon] = unarmed_value();
+    }
     needrank[need_food] = 15 - get_hunger();
     needrank[need_drink] = 15 - get_thirst();
     cache_visit_items_with( "is_food", &item::is_food, [&]( const item & it ) {
@@ -2354,7 +2352,7 @@ int npc::minimum_item_value() const
 {
     // TODO: Base on inventory
     int ret = 20;
-    ret -= personality.collector;
+    ret -= personality.altruism;
     return ret;
 }
 
@@ -2381,7 +2379,7 @@ double npc::value( const item &it ) const
 double npc::value( const item &it, double market_price ) const
 {
     if( is_shopkeeper() ||
-        // faction currency trades at market price
+        // Faction currency trades at market price.
         ( my_fac != nullptr && my_fac->currency == it.typeId() ) ) {
         return market_price;
     }
@@ -2389,8 +2387,8 @@ double npc::value( const item &it, double market_price ) const
     const item_location weapon = get_wielded_item();
     float ret = 1;
     if( it.is_maybe_melee_weapon() || it.is_gun() ) {
-        // todo: remove when weapon_value takes an item_location
-        double wield_val = weapon ? weapon_value( *weapon ) : weapon_value( null_item_reference() );
+        // todo: remove when weapon_value takes an item_location.
+        double wield_val = weapon ? weapon_value( *weapon ) : unarmed_value();
         double weapon_val = weapon_value( it ) - wield_val;
 
         if( weapon_val > 0 ) {
@@ -3096,6 +3094,7 @@ void npc::reboot()
     ai_cache.stuck = 0;
     ai_cache.guard_pos = std::nullopt;
     ai_cache.my_weapon_value = 0;
+    ai_cache.my_unarmed_value = 0;
     ai_cache.friends.clear();
     ai_cache.dangerous_explosives.clear();
     ai_cache.threat_map.clear();
@@ -3212,7 +3211,9 @@ void npc::die( map *here, Creature *nkiller )
         murder = true;
     }
     // if this NPC was the only member of a micro-faction, clean it up.
+
     if( my_fac ) {
+        fac_id = my_fac->id;
         if( !is_fake() && !is_hallucination() ) {
             if( my_fac->members.size() == 1 ) {
                 for( const item *elem : inv_dump() ) {
@@ -3277,7 +3278,7 @@ void npc::die( map *here, Creature *nkiller )
     }
 
     if( spawn_corpse ) {
-        place_corpse( here );
+        place_corpse( here, fac_id );
     }
 }
 
@@ -3482,7 +3483,7 @@ void npc::on_load( map *here )
     last_updated = calendar::turn;
     time_point cur = calendar::turn - dt;
     add_msg_debug( debugmode::DF_NPC, "on_load() by %s, %d turns", get_name(), to_turns<int>( dt ) );
-    // First update with 30 minute granularity, then 5 minutes, then turns
+    // First update with 30 minute granularity, then 5 minutes, then turns.
     for( ; cur < calendar::turn - 30_minutes; cur += 30_minutes + 1_turns ) {
         update_body( cur, cur + 30_minutes );
         advance_effects( 30_minutes );
@@ -4141,13 +4142,14 @@ std::string npc::describe_mission() const
     } // switch (mission)
 }
 
-std::string npc::display_name() const
+std::string npc::display_name( bool possessive ) const
 {
     const std::string profession = disp_profession();
     if( profession.empty() ) {
-        return get_name();
+        return possessive ? string_format( _( "%1$s's" ), get_name() ) : get_name();
     }
-    return string_format( _( "%1$s, %2$s" ), get_name(), profession );
+    return possessive ? string_format( _( "%1$s, %2$s's" ), get_name(),
+                                       profession ) : string_format( _( "%1$s, %2$s" ), get_name(), profession );
 }
 
 std::string npc::name_and_activity() const

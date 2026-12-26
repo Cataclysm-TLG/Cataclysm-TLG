@@ -382,7 +382,6 @@
       { "item": "soldering_iron", "prob": 15, "damage": [ -1, 5 ] },
       { "item": "soldering_iron_portable", "prob": 15, "charges": [ 0, 50 ] },
       { "item": "xacto", "prob": 15, "damage": [ -1, 5 ] },
-      { "item": "kevlar_shears", "prob": 10, "damage": [ -1, 5 ] },
       { "item": "tin_snips", "prob": 10, "damage": [ -1, 5 ] },
       { "item": "wristwatch", "prob": 15, "damage": [ -1, 5 ] },
       { "item": "light_battery_cell", "count": 4, "prob": 25, "charges": 300 },
@@ -1077,7 +1076,7 @@
     "entries": [
       {
         "distribution": [
-          { "item": "plunger_toilet", "prob": 90 },
+          { "item": "plunger_toilet", "prob": 50 },
           { "item": "plunger_futuristic", "prob": 10 },
           { "item": "plunger_toilet", "prob": 10, "custom-flags": [ "FILTHY" ] },
           { "item": "plunger_futuristic", "prob": 3, "custom-flags": [ "FILTHY" ] }
@@ -1087,12 +1086,12 @@
       {
         "distribution": [
           { "item": "brush_toilet", "prob": 10, "custom-flags": [ "FILTHY" ], "damage": [ -1, 5 ] },
-          { "item": "brush_toilet", "prob": 90, "damage": [ -1, 5 ] }
+          { "item": "brush_toilet", "prob": 50, "damage": [ -1, 5 ] }
         ],
         "prob": 75
       },
       { "item": "toilet_paper", "prob": 95, "container-item": "wrapper" },
-      { "item": "bathroom_scale", "prob": 50 }
+      { "item": "bathroom_scale", "prob": 10 }
     ]
   },
   {

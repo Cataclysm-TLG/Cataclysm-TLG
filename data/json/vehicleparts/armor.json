@@ -21,29 +21,6 @@
     "variants": [ { "symbols": "X", "symbols_broken": "*" } ]
   },
   {
-    "id": "spring_plate",
-    "type": "vehicle_part",
-    "name": { "str": "shock absorber" },
-    "item": "spring_plate",
-    "location": "armor",
-    "categories": [ "warfare" ],
-    "color": "dark_gray",
-    "broken_color": "dark_gray",
-    "durability": 340,
-    "bonus": 50,
-    "description": "A system of springs and pads, intended to cushion the effects of driving over rough terrain.",
-    "//": "1 m x 1 m sq metal plate + 3 9 cm springs ~= 400 cm weld or so, 50 cm per damage quadrant to repair",
-    "breaks_into": [ { "item": "scrap", "count": [ 1, 5 ] }, { "item": "spring", "count": [ 0, 4 ] } ],
-    "requirements": {
-      "install": { "skills": [ [ "mechanics", 4 ] ], "time": "70 m", "using": [ [ "welding_standard", 400 ] ] },
-      "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "20 m", "using": [ [ "vehicle_weld_removal", 1 ] ] },
-      "repair": { "skills": [ [ "mechanics", 5 ] ], "time": "10 m", "using": [ [ "repair_welding_standard", 5 ] ] }
-    },
-    "flags": [ "SHOCK_ABSORBER", "NO_COVER" ],
-    "damage_reduction": { "all": 25 },
-    "variants": [ { "symbols": "X", "symbols_broken": "*" } ]
-  },
-  {
     "type": "vehicle_part",
     "id": "plating_wood",
     "name": { "str": "wooden armor" },
@@ -94,39 +71,6 @@
     },
     "flags": [ "ARMOR" ],
     "breaks_into": "ig_vp_steel_plate",
-    "damage_reduction": { "all": 56 },
-    "variants": [ { "symbols": ")", "symbols_broken": ")" } ]
-  },
-  {
-    "type": "vehicle_part",
-    "id": "plating_superalloy",
-    "name": { "str": "superalloy plating" },
-    "categories": [ "warfare" ],
-    "color": "dark_gray",
-    "broken_color": "dark_gray",
-    "durability": 600,
-    "item": "alloy_plate",
-    "location": "armor",
-    "//": "240 cm weld to install, 60 cm weld per damage quadrant",
-    "requirements": {
-      "install": {
-        "skills": [ [ "mechanics", 4 ] ],
-        "time": "50 m",
-        "using": [ [ "welding_standard", 240 ], [ "vehicle_bolt_install", 3 ] ]
-      },
-      "removal": {
-        "skills": [ [ "mechanics", 2 ] ],
-        "time": "30 m",
-        "using": [ [ "vehicle_weld_removal", 1 ], [ "vehicle_wrench_2", 1 ] ]
-      },
-      "repair": { "skills": [ [ "mechanics", 5 ] ], "time": "10 m", "using": [ [ "repair_welding_standard", 6 ] ] }
-    },
-    "flags": [ "ARMOR" ],
-    "breaks_into": [
-      { "item": "steel_chunk", "count": [ 4, 6 ] },
-      { "item": "steel_fragment", "count": [ 4, 6 ] },
-      { "item": "scrap", "count": [ 4, 6 ] }
-    ],
     "damage_reduction": { "all": 56 },
     "variants": [ { "symbols": ")", "symbols_broken": ")" } ]
   },

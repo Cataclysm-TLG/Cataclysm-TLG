@@ -194,12 +194,12 @@
       },
       {
         "distribution": [
-          { "item": "meth", "prob": 5 },
-          { "item": "pure_meth", "prob": 5 },
-          { "item": "coke", "prob": 5 },
-          { "item": "lsd", "prob": 2 },
+          { "item": "meth", "prob": 4 },
+          { "item": "pure_meth", "prob": 3 },
+          { "item": "coke", "prob": 6 },
+          { "item": "lsd", "prob": 1 },
           { "item": "heroin", "prob": 5 },
-          { "item": "naloxone", "prob": 2 },
+          { "item": "naloxone", "prob": 4 },
           { "collection": [ { "item": "crackpipe" }, { "item": "crack" } ], "prob": 5 },
           { "collection": [ { "item": "weed" }, { "item": "pipe_glass", "prob": 50 } ], "prob": 10 },
           { "distribution": [ { "item": "joint", "prob": 80 }, { "item": "joint_roach", "prob": 20 } ], "prob": 10 }
@@ -213,9 +213,11 @@
           { "item": "cigar", "prob": 5 },
           { "group": "pocket_cigar", "prob": 1 },
           { "item": "handrolled_cig", "prob": 10 },
-          { "item": "nic_gum", "prob": 3 },
-          { "group": "box_small_nicotine_patch_1_10", "prob": 2 },
-          { "item": "ecig", "prob": 15 },
+          { "item": "nic_gum", "prob": 4 },
+          { "group": "box_small_nicotine_patch_1_10", "prob": 3 },
+          { "group": "ecig", "prob": 20 },
+          { "group": "empty_ecig", "prob": 5 },
+          { "group": "advanced_ecig", "prob": 15 },
           {
             "collection": [
               { "item": "tobacco" },

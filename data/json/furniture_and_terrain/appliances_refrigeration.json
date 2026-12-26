@@ -15,6 +15,7 @@
     "size": "311 L",
     "item": "apartment_fridge",
     "requirements": {
+      "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
@@ -43,7 +44,7 @@
     "//1": "20 cm weld per quadrant of damage",
     "requirements": {
       "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
-      "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "30 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
+      "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
         "time": "20 m",
@@ -59,7 +60,7 @@
     "type": "vehicle_part",
     "id": "ap_glass_fridge",
     "copy-from": "ap_apartment_fridge",
-    "name": { "str": "single glass door fridge" },
+    "name": { "str": "drink fridge" },
     "looks_like": "f_glass_fridge",
     "categories": [ "cargo" ],
     "durability": 50,
@@ -76,16 +77,17 @@
     "type": "vehicle_part",
     "id": "ap_glass_fridge_double",
     "copy-from": "ap_apartment_fridge",
-    "name": { "str": "double glass door fridge" },
+    "name": { "str": "heavy-duty drink fridge" },
     "looks_like": "f_glass_fridge",
     "categories": [ "cargo" ],
     "durability": 50,
-    "description": "A commercial refrigerator with two glass doors.  When turned on, it will cool the food inside, extending the time until the food spoils.",
+    "description": "A large commercial refrigerator sporting two glass doors.  When turned on, it will cool the food inside, extending the time until the food spoils.",
     "//2": "Rated 240 kwh on average, but since you use it, and it's upright, 1.5x as much",
     "epower": "-360 W",
     "size": "991 L",
     "item": "glass_fridge_double",
     "requirements": {
+      "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
@@ -110,6 +112,7 @@
     "size": "700 L",
     "item": "heavy_duty_fridge",
     "requirements": {
+      "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
@@ -134,6 +137,7 @@
     "size": "600 L",
     "item": "display_fridge",
     "requirements": {
+      "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
@@ -157,6 +161,7 @@
     "epower": "-45 W",
     "item": "apartment_freezer",
     "requirements": {
+      "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
       "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
@@ -182,7 +187,7 @@
     "//1": "20 cm weld per quadrant of damage",
     "requirements": {
       "install": { "skills": [ [ "mechanics", 3 ] ], "time": "60 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
-      "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "30 m", "using": [ [ "vehicle_wrench_2", 1 ] ] },
+      "removal": { "time": "2 m" },
       "repair": {
         "skills": [ [ "mechanics", 4 ] ],
         "time": "20 m",
@@ -197,7 +202,7 @@
     "id": "ap_chest_minifreezer",
     "copy-from": "ap_apartment_freezer",
     "name": { "str": "mini chest freezer" },
-    "description": "A small chest freezer.  When turned on, it will freeze the food inside, preventing any further expiration.",
+    "description": "A small chest freezer.  Its top-loading design makes it far more efficient than an upright model.  When turned on, it will freeze the food inside, preventing any further expiration.",
     "looks_like": "minifridge",
     "epower": "-26 W",
     "//": "22 kwh, but since you open it and use it, 1.2 as much",
@@ -214,7 +219,7 @@
     "id": "ap_chest_freezer",
     "copy-from": "ap_apartment_freezer",
     "name": { "str": "chest freezer" },
-    "description": "A big chest freezer.  When turned on, it will freeze the food inside, preventing any further expiration.  Don't fall in!",
+    "description": "A big chest freezer.  Its top-loading design makes it far more efficient than an upright model.  When turned on, it will freeze the food inside, preventing any further expiration.  Don't fall in!",
     "looks_like": "fridge",
     "epower": "-36 W",
     "//": "30 kwh, but since you open it and use it, 1.2 as much",
@@ -243,8 +248,8 @@
     "type": "vehicle_part",
     "id": "ap_glass_freezer",
     "copy-from": "ap_apartment_freezer",
-    "name": { "str": "glass door freezer" },
-    "description": "A glass door freezer.  When turned on, it will freeze the food inside, preventing any further expiration.",
+    "name": { "str": "display freezer" },
+    "description": "An upight freezer with a glass door for display.  When turned on, it will freeze the food inside, preventing any further expiration.",
     "looks_like": "fridge",
     "epower": "-456 W",
     "//": "304 kwh, but since you open it and use it, and because it's upright, 1.5 as much",
@@ -258,8 +263,8 @@
     "type": "vehicle_part",
     "id": "ap_display_freezer",
     "copy-from": "ap_apartment_freezer",
-    "name": { "str": "display freezer" },
-    "description": "A display freezer.  When turned on, it will freeze the food inside, preventing any further expiration.",
+    "name": { "str": "display chest freezer" },
+    "description": "A chest freezer with a glass lid for display.  When turned on, it will freeze the food inside, preventing any further expiration.",
     "looks_like": "fridge",
     "epower": "-27 W",
     "//": "23 kwh, but since you open it and use it, 1.2 as much",

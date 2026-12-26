@@ -35,7 +35,7 @@
       "L": "t_door_metal_locked",
       "#": "t_rock"
     },
-    "items": { "T": { "item": "SUS_toilet", "chance": 50 } },
+    "items": { "T": { "item": "SUS_toilet", "chance": 70 } },
     "toilets": { "T": {  } }
   },
   {

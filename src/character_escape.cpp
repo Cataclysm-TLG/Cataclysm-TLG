@@ -402,15 +402,15 @@ bool Character::try_remove_grab( bool attacking )
                     add_msg_if_player( m_info, martial_arts_data->get_grab_break( *this ).avatar_message.translated(),
                                        grabber->disp_name() );
                 } else {
-                    add_msg_player_or_npc( m_good, _( "You break the grab by %s on your %s!" ),
-                                           _( "<npcname> breaks the grab by %s on their %s!" ), grabber->disp_name(),
+                    add_msg_player_or_npc( m_good, _( "You break %s grab on your %s!" ),
+                                           _( "<npcname> breaks %s grab on their %s!" ), grabber->disp_name( true ),
                                            eff.get_bp()->name );
                 }
                 // Remove only this one grab
                 remove_effect( eff.get_id(), eff.get_bp() );
             } else {
-                add_msg_player_or_npc( m_bad, _( "You try to break the grab by %s on your %s, but fail!" ),
-                                       _( "<npcname> tries to break the grab by %s on their %s, but fails!" ), grabber->disp_name(),
+                add_msg_player_or_npc( m_bad, _( "You try to break %s grab on your %s, but fail!" ),
+                                       _( "<npcname> tries to break out of the grab, but fails!" ), grabber->disp_name( true ),
                                        eff.get_bp()->name );
             }
         }
@@ -497,8 +497,13 @@ bool Character::move_effects( bool attacking, tripoint_bub_ms dest_loc )
         trap trap_here = here.tr_at( pos_bub() );
         trap trap_there = here.tr_at( dest_loc );
         const ter_id target_ter = here.ter( dest_loc );
-
+        const ter_id source_ter = here.ter( pos_bub() );
+        // Somehow we got moved. Free us!
+        if( source_ter != ter_t_pit && source_ter != ter_t_pit_spiked && source_ter != ter_t_pit_glass ) {
+            remove_effect( effect_in_pit );
+        }
         // Adjacent pits are contiguous. We're not climbing out, we're just walking around at the bottom.
+        // Recheck effect in case it was removed above.
         if( has_effect( effect_in_pit ) && !trap_there.has_flag( json_flag_PIT ) &&
             target_ter != ter_t_pit && target_ter != ter_t_pit_spiked && target_ter != ter_t_pit_glass ) {
             /** @EFFECT_DEX increases chance to escape pit, slightly.
@@ -591,3 +596,4 @@ void Character::wait_effects( bool attacking )
     // On-pause effects for martial arts.
     martial_arts_data->ma_onpause_effects( *this );
 }
+

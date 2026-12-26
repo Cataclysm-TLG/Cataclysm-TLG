@@ -52,10 +52,14 @@
 class item;
 struct mutation_branch;
 
+static const addiction_id addiction_nicotine( "nicotine" );
+
 static const bionic_id bio_sleep_shutdown( "bio_sleep_shutdown" );
 
 static const character_modifier_id
 character_modifier_stamina_recovery_breathing_mod( "stamina_recovery_breathing_mod" );
+
+static const damage_type_id damage_heat( "heat" );
 
 static const efftype_id effect_adrenaline( "adrenaline" );
 static const efftype_id effect_bandaged( "bandaged" );
@@ -329,9 +333,7 @@ void Character::update_body( const time_point &from, const time_point &to )
         reset_daily_sleep();
     }
     set_value( "was_sleeping", in_sleep_state() ? "true" : "false" );
-
     activity_history.new_turn( in_sleep_state() );
-
     // Lifestyle and cardio stuff.
     if( calendar::once_every( 1_days ) ) {
         // not getting below half stamina even once in a whole day is not healthy
@@ -359,7 +361,6 @@ void Character::update_body( const time_point &from, const time_point &to )
         if( cardio_accumultor >= get_cardio_acc_base() ) {
             mod_daily_health( 1, 200 );
         }
-
         // Low morale flags last a day, unless their morale still meets the threshold throughout days.
         if( !get_value( "got_to_low_morale" ).is_empty() ) {
             mod_daily_health( -1, -100 );
@@ -373,7 +374,6 @@ void Character::update_body( const time_point &from, const time_point &to )
                 remove_value( "got_to_very_low_morale" );
             }
         }
-
         // Being badly injured is not healthy, though your immune system might be able to handle it.
         bool wounded = false;
         for( const bodypart_id &bp : get_all_body_parts( get_body_part_flags::only_main ) ) {
@@ -390,12 +390,10 @@ void Character::update_body( const time_point &from, const time_point &to )
                 mod_daily_health( -1, -200 );
             }
         }
-
         if( worn_with_flag( flag_FILTHY ) ) {
             mod_daily_health( -1, -200 );
         }
     }
-
     for( const auto &v : vitamin::all() ) {
         const time_duration rate = vitamin_rate( v.first );
 
@@ -403,7 +401,6 @@ void Character::update_body( const time_point &from, const time_point &to )
         if( v.first == vitamin_blood && has_effect( effect_hypovolemia ) && get_thirst() > 240 ) {
             continue;
         }
-
         if( rate > 0_turns ) {
             int qty = ticks_between( from, to, rate );
             if( qty > 0 ) {
@@ -437,28 +434,23 @@ void Character::update_body( const time_point &from, const time_point &to )
                     mod_daily_health( std::max( -5, -toxin_malus ), -200 );
                 }
             }
-
             // Once we've checked daily intake we should reset it.
             reset_daily_vitamin( v.first );
         }
     }
-
     const int thirty_mins = ticks_between( from, to, 30_minutes );
     if( thirty_mins > 0 ) {
         update_health();
     }
-
     if( calendar::once_every( 1_minutes ) ) {
         update_bloodvol_index();
         update_heartrate_index();
         update_circulation();
     }
-
     if( is_avatar() && ticks_between( from, to, 24_hours ) > 0 ) {
         as_avatar()->update_cardio_acc();
         as_avatar()->advance_daily_calories();
     }
-
 }
 
 /* Here lies the intended effects of body temperature
@@ -541,8 +533,8 @@ void Character::update_bodytemp()
     }
     const oter_id &cur_om_ter = overmap_buffer.ter( pos_abs_omt() );
     bool sheltered = g->is_sheltered( pos_bub() );
-    int bp_windpower = get_local_windpower( weather_man.windspeed + vehwindspeed, cur_om_ter,
-                                            pos_abs(), weather_man.winddirection, sheltered );
+    const int windpower = get_local_windpower( weather_man.windspeed + vehwindspeed, cur_om_ter,
+                          pos_abs(), weather_man.winddirection, sheltered );
     // Let's cache this not to check it for every bodyparts
     const bool has_bark = has_flag( json_flag_BARKY );
     const bool has_sleep = has_effect( effect_sleep );
@@ -609,10 +601,6 @@ void Character::update_bodytemp()
     const int radiation_blister_count = h_radiation > 44_C_delta ? static_cast<int>( std::sqrt(
                                             units::to_fahrenheit_delta( h_radiation - 44_C_delta ) ) ) : 0;
 
-    std::map<bodypart_id, std::vector<const item *>> clothing_map;
-    for( const bodypart_id &bp : get_all_body_parts() ) {
-        clothing_map.emplace( bp, std::vector<const item *>() );
-    }
     // fat insulates and increases total heat production of body, but it should have a diminishing effect.
     // at 5 over healthy bmi (obese), it is ~5 warmth, at 20 over healthy bmi (morbid obesity) it is ~12 warmth
     // effects start to kick in halfway through overweightness
@@ -620,7 +608,7 @@ void Character::update_bodytemp()
             ( get_bmi_fat() - 8.0f ) ) );
     std::map<bodypart_id, int> warmth_per_bp = worn.warmth( *this );
     std::map<bodypart_id, int> bonus_warmth_per_bp = bonus_item_warmth();
-    std::map<bodypart_id, int> wind_res_per_bp = get_wind_resistance( clothing_map );
+    std::map<bodypart_id, int> wind_res_per_bp = get_wind_resistance();
     // We might not use this at all, so leave it empty
     // If we do need to use it, we'll initialize it (once) there
     std::map<bodypart_id, int> fire_armor_per_bp;
@@ -649,8 +637,8 @@ void Character::update_bodytemp()
                 bonus_warmth_per_bp[bp];
         // WINDCHILL
 
-        bp_windpower = static_cast<int>( static_cast<float>( bp_windpower ) *
-                                         ( 1 - wind_res_per_bp[bp] / 100.0 ) );
+        const int bp_windpower = static_cast<int>( static_cast<float>( windpower ) *
+                                 ( 1 - wind_res_per_bp[bp] / 100.0 ) );
         // Calculate windchill
         units::temperature_delta windchill = get_local_windchill( player_local_temp,
                                              get_local_humidity( weather.humidity, get_weather().weather_id, sheltered ),
@@ -714,7 +702,7 @@ void Character::update_bodytemp()
             blister_count -= 20;
         }
         if( fire_armor_per_bp.empty() && blister_count > 0 ) {
-            fire_armor_per_bp = get_all_armor_type( STATIC( damage_type_id( "heat" ) ), clothing_map );
+            fire_armor_per_bp = get_all_armor_type( damage_heat );
         }
         if( blister_count - fire_armor_per_bp[bp] > 0 ) {
             add_effect( effect_blisters, 1_turns, bp );
@@ -1401,8 +1389,14 @@ bodypart_id Character::body_window( const std::string &menu_header,
             if( bleed > 0 ) {
                 int percent = static_cast<int>( bleed * 100 / bleeding_intensity );
                 percent = std::min( percent, 100 );
-                desc += " -> " + colorize( string_format( _( "%d %% improvement" ), percent ), c_green );
-                treatment_rank += 70 + bleeding_intensity;
+                if( 3 * bleed > bleeding_intensity ) {
+                    int percent = static_cast<int>( bleed * 100 / bleeding_intensity );
+                    percent = std::min( percent, 100 );
+                    desc += " -> " + colorize( string_format( _( "%d%% improvement" ), percent ), c_green );
+                    treatment_rank += 70 + bleeding_intensity;
+                } else {
+                    desc += colorize( _( " (no improvement)" ), c_red );
+                }
             }
             desc += "\n";
         }
@@ -1487,7 +1481,7 @@ bodypart_id Character::body_window( const std::string &menu_header,
     if( !is_valid_choice ) { // no body part can be chosen for this item/effect
         bmenu.init();
         bmenu.desc_enabled = false;
-        bmenu.text = _( "No limb would benefit from it." );
+        bmenu.text = _( "No body part would benefit from it." );
         bmenu.addentry( parts.size(), true, 'q', "%s", _( "Cancel" ) );
     } else {
         bmenu.set_selected( default_selection_idx );

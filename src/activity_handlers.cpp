@@ -666,7 +666,7 @@ static void set_up_butchery( player_activity &act, Character &you, butcher_type 
             // If it's player doing the butchery, ask them first.
             if( you.is_avatar() ) {
                 if( do_cannibalism_piss_people_off( you ) ) {
-                    //give the player a random message showing their disgust and cause morale penalty.
+                    // Give the player a random message showing their disgust and cause morale penalty.
                     switch( rng( 1, 3 ) ) {
                         case 1:
                             you.add_msg_if_player( m_bad, _( "You clench your teeth at the prospect of this gruesome job." ) );
@@ -1205,14 +1205,14 @@ static bool butchery_drops_harvest( item *corpse_item, const mtype &mt, Characte
         }
 
         if( drop != nullptr ) {
-            // divide total dropped weight by drop's weight to get amount
+            // Divide total dropped weight by drop's weight to get amount.
             if( entry.mass_ratio != 0.00f ) {
-                // apply skill before converting to items, but only if mass_ratio is defined
-                roll *= butchery_dissect_yield_mult( skill_level, std::min( you.per_cur, you.dex_cur ),
-                                                     tool_quality );
+                // Apply skill before converting to items, but only if mass_ratio is defined.
+                roll *= butchery_dissect_yield_mult( skill_level, you.get_dex(), tool_quality );
                 monster_weight_remaining -= roll;
-                roll = std::ceil( static_cast<double>( roll ) /
-                                  to_gram( drop->weight ) );
+                // Use milligrams to avoid truncation for sub-gram items.
+                roll = std::ceil( static_cast<double>( roll ) * 1000.0 /
+                                  to_milligram( drop->weight ) );
             } else {
                 monster_weight_remaining -= roll * to_gram( drop->weight );
             }

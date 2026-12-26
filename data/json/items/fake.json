@@ -55,6 +55,7 @@
     "use_action": [ "CAMERA", "PORTABLE_GAME", "EBOOKSAVE", "E_FILE_DEVICE" ],
     "etransfer_rate": "140 MB",
     "e_port": "phone",
+    "material": [ "plastic" ],
     "variables": { "browsed": "true" },
     "pocket_data": [
       {
@@ -89,9 +90,28 @@
     "description": "A system of surgical-grade scalpels.  They allow you to make precise cuts on corpses.",
     "to_hit": 2,
     "techniques": [ "PRECISE" ],
+    "material": [ "steel" ],
     "extend": { "flags": [ "TRADER_AVOID", "BIONIC_WEAPON", "UNBREAKABLE_MELEE", "CONDUCTIVE" ] },
     "qualities": [ [ "CUT", 2 ], [ "CUT_FINE", 5 ], [ "BUTCHER", 14 ] ],
     "melee_damage": { "stab": 8 }
+  },
+  {
+    "id": "bio_cable_link",
+    "copy-from": "fake_item",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str": "bionic power cable" },
+    "description": "A fast-charging cable connected to an internal power supply system.  It can be plugged into a vehicle, power bank, or power grid to charge.",
+    "to_hit": { "grip": "bad", "length": "long", "surface": "line", "balance": "clumsy" },
+    "material": [ "copper", "plastic" ],
+    "extend": { "flags": [ "TRADER_AVOID", "CONDUCTIVE", "CABLE_SPOOL", "SINGLE_USE", "INTEGRATED", "BIONIC_CABLE" ] },
+    "max_charges": 4,
+    "initial_charges": 4,
+    "use_action": {
+      "type": "link_up",
+      "menu_text": "Attach / Manage connections",
+      "targets": [ "no_link", "bio_cable", "ups", "vehicle_battery" ]
+    }
   },
   {
     "id": "fake_sharp_metal_wreckage",
@@ -208,8 +228,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "drill press", "str_pl": "drill presses" },
     "copy-from": "fake_appliance_tool",
-    "charges_per_use": 25,
-    "charged_qualities": [ [ "DRILL", 3 ] ]
+    "charges_per_use": 25
   },
   {
     "id": "glassblowers_crucible_tool",

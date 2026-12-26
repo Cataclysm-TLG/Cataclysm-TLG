@@ -86,7 +86,7 @@
       "g": "f_trashcan",
       "z": "f_safe_l"
     },
-    "items": { "T": { "item": "SUS_toilet", "chance": 50 } },
+    "items": { "T": { "item": "SUS_toilet", "chance": 70 } },
     "toilets": { "T": {  } }
   },
   {

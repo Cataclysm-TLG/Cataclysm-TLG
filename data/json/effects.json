@@ -1132,7 +1132,7 @@
     "//": "In formal usage, 'nauseous' technically means 'to cause nausea [in others],' not 'feeling sick.'",
     "miss_messages": [ [ "Your stomach bothers you.", 1 ] ],
     "rating": "bad",
-    "resist_traits": [ "POISRESIST", "VOMITSTOMACH" ],
+    "resist_traits": [ "VOMITSTOMACH" ],
     "base_mods": {
       "per_mod": [ -1 ],
       "dex_mod": [ -1 ],
@@ -2812,6 +2812,14 @@
     "max_duration": 2400,
     "scaling_mods": { "str_mod": [ -0.1 ], "per_mod": [ -0.1 ] },
     "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "revived_marker",
+    "//COMMENT": "Hardcoded dummy effect to track a monster as revived. Applied and checked in C++ only.",
+    "name": [ "Revived" ],
+    "desc": [ "" ],
+    "show_in_info": false
   },
   {
     "type": "effect_type",
@@ -5123,7 +5131,7 @@
   {
     "type": "effect_type",
     "id": "hunger_full",
-    "name": [ { "ctxt": "hunger state", "str": "Full" } ],
+    "name": [ "Full" ],
     "desc": [ "You feel quite full, and a bit sluggish." ],
     "apply_message": "You feel quite full, and a bit sluggish.",
     "rating": "bad",

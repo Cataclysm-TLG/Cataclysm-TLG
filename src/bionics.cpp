@@ -1044,9 +1044,9 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
                     // Remove orphan grabs by running try_remove_grab() with attacking set to true.
                     try_remove_grab( true );
                     add_msg_player_or_npc( m_good,
-                                           _( "You escape the grasp of %s!" ),
-                                           _( "<npcname> escapes the grasp of %s!" ),
-                                           target->disp_name() );
+                                           _( "You are released from %s grasp!" ),
+                                           _( "<npcname> is released from %s grasp!" ),
+                                           target->disp_name( true ) );
                 }
                 if( target_size < 4 && one_in( target_size ) ) {
                     target->add_effect( effect_downed, 1_turns );
@@ -1229,50 +1229,39 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
             bio.powered = g->remoteveh() != nullptr || maybe_get_value( "remote_controlling" );
         }
     } else if( bio.info().is_remote_fueled ) {
-        std::vector<item *> cables = cache_get_items_with( flag_CABLE_SPOOL );
+        std::vector<item *> cables = cache_get_items_with( flag_BIONIC_CABLE );
         bool has_cable = !cables.empty();
-        bool free_cable = false;
         bool success = false;
         if( !has_cable ) {
-            add_msg_if_player( m_info,
-                               _( "You need a jumper cable connected to a power source to drain power from it." ) );
+            // This shouldn't happen currently, but if it does, uninstalling and reinstalling will fix it.
+            add_msg_if_player( m_info, _( "Your bionic cable charger is damaged and must be replaced." ) );
         } else {
-            for( const item *cable : cables ) {
-                if( cable->has_no_links() ) {
-                    free_cable = true;
-                } else if( cable->link_has_states( link_state::no_link, link_state::bio_cable ) ) {
-                    add_msg_if_player( m_info,
-                                       _( "You have a cable attached to your CBM but it also has to be connected to a power source." ) );
-                } else if( cable->link_has_states( link_state::solarpack, link_state::bio_cable ) ) {
+            for( item *cable : cables ) {
+                if( cable->has_no_links() ||
+                    cable->link_has_states( link_state::solarpack, link_state::automatic ) ||
+                    cable->link_has_states( link_state::ups, link_state::automatic ) ||
+                    cable->link_has_states( link_state::automatic, link_state::vehicle_battery ) ||
+                    cable->link_has_states( link_state::automatic, link_state::vehicle_port ) ) {
+                    cable->link().source = link_state::bio_cable;
+                    cable->update_link_traits();
+                }
+                if( cable->link_has_states( link_state::bio_cable, link_state::solarpack ) ) {
                     add_msg_activate();
                     success = true;
                     add_msg_if_player( m_info,
                                        _( "You are attached to a solar pack.  It will charge you if it's unfolded and in sunlight." ) );
-                } else if( cable->link_has_states( link_state::ups, link_state::bio_cable ) ) {
+                } else if( cable->link_has_states( link_state::bio_cable, link_state::ups ) ) {
                     add_msg_activate();
                     success = true;
                     add_msg_if_player( m_info,
-                                       _( "You are attached to a UPS.  It will charge you if it has some juice in it." ) );
+                                       _( "You are attached to a power bank.  It will charge you if it has some juice in it." ) );
                 } else if( cable->link_has_states( link_state::bio_cable, link_state::vehicle_battery ) ||
                            cable->link_has_states( link_state::bio_cable, link_state::vehicle_port ) ) {
                     add_msg_activate();
                     success = true;
                     add_msg_if_player( m_info,
-                                       _( "You are attached to a vehicle.  It will charge you if it has some juice in it." ) );
-                } else if( cable->link_has_states( link_state::solarpack, link_state::automatic ) ||
-                           cable->link_has_states( link_state::ups, link_state::automatic ) ) {
-                    add_msg_if_player( m_info,
-                                       _( "You have a cable attached to a portable power source, but you also need to connect it to your CBM." ) );
-                } else if( cable->link_has_states( link_state::automatic, link_state::vehicle_battery ) ||
-                           cable->link_has_states( link_state::automatic, link_state::vehicle_port ) ) {
-                    add_msg_if_player( m_info,
-                                       _( "You have a cable attached to a vehicle, but you also need to connect it to your CBM." ) );
+                                       _( "You are plugged in and will draw charge so long as it remains available." ) );
                 }
-            }
-
-            if( free_cable && !success ) {
-                add_msg_if_player( m_info,
-                                   _( "You have at least one free cable in your inventory that you could use to connect yourself." ) );
             }
         }
         if( !success && bio.auto_shutdown ) {
@@ -1460,6 +1449,7 @@ Character::bionic_fuels Character::bionic_fuel_check( bionic &bio,
                               bio.id->fuel_opts.front() == fuel_type_metabolism;
 
     if( metabolism_powered ) {
+        // TODO: Add a way to overclock this and bring the limit down.
         int metabolism_charges = get_stored_kcal() - static_cast<int>( 0.8f * get_healthy_kcal() );
         if( metabolism_charges <= 0 ) {
             if( start ) {
@@ -1484,8 +1474,8 @@ Character::bionic_fuels Character::bionic_fuel_check( bionic &bio,
                result.connected_fuel.empty() ) {
         if( bio.auto_shutdown ) {
             if( start ) {
-                add_msg_player_or_npc( m_bad, _( "Your %s does not have enough fuel to start." ),
-                                       _( "<npcname>'s %s does not have enough fuel to start." ),
+                add_msg_player_or_npc( m_bad, _( "Your %s has no available source to draw power from." ),
+                                       _( "<npcname>'s %s has no available source to draw power from." ),
                                        bio.info().name );
             } else if( bio.powered ) {
                 add_msg_player_or_npc( m_info,
@@ -2255,7 +2245,7 @@ bool Character::can_uninstall_bionic( const bionic &bio, Character &installer, b
     }
 
     if( bio.id->cant_remove_reason.has_value() ) {
-        popup( bio.id->cant_remove_reason.value().translated() );
+        popup( string_format( bio.id->cant_remove_reason.value(), disp_name( true ), disp_name() ) );
         return false;
     }
 
@@ -2629,7 +2619,7 @@ bool Character::install_bionics( const itype &type, Character &installer, bool a
         ( ( installer.has_proficiency( proficiency_prof_wp_cyborg ) ||
             installer.has_proficiency( proficiency_prof_intro_biology ) ) &&
           installer.has_proficiency( proficiency_prof_dissect_humans ) ) ) {
-        activity.str_values.push_back( installer.disp_name() );
+        activity.str_values.push_back( installer.disp_name( true ) );
     } else {
         activity.str_values.emplace_back( "NOT_MED" );
     }
@@ -2712,7 +2702,8 @@ void Character::bionics_install_failure( const bionic_id &bid, const std::string
 
     if( installer != "NOT_MED" ) {
         //~"Complications" is USian medical-speak for "unintended damage from a medical procedure".
-        add_msg( m_neutral, _( "Medical training helps to minimize the complications." ) );
+        add_msg( m_neutral, _( "%s training helps to minimize the complications." ),
+                 installer );
         // In addition to the bonus, medical residents know enough OR protocol to avoid botching.
         // Take MD and be immune to faulty bionics.
         if( fail_type > 3 ) {
@@ -2865,9 +2856,6 @@ int Character::get_used_bionics_slots( const bodypart_id &bp ) const
 std::map<bodypart_id, int> Character::bionic_installation_issues( const bionic_id &bioid ) const
 {
     std::map<bodypart_id, int> issues;
-    if( !get_option < bool >( "CBM_SLOTS_ENABLED" ) ) {
-        return issues;
-    }
     for( const std::pair<const string_id<body_part_type>, size_t> &elem : bioid->occupied_bodyparts ) {
         const int lacked_slots = elem.second - get_free_bionics_slots( elem.first );
         if( lacked_slots > 0 ) {
@@ -3418,9 +3406,9 @@ void Character::introduce_into_anesthesia( const time_duration &duration, Charac
         add_msg_if_player( m_mixed,
                            _( "You feel a tiny pricking sensation in your right arm, and lose all sensation before abruptly blacking out." ) );
 
-        //post-threshold medical mutants with Deadened don't need anesthesia due to their inability to feel pain
+        // Post-threshold medical mutants with Deadened don't need anesthesia due to their inability to feel pain
     } else {
-        //post-threshold medical mutants do not fear operations.
+        // Post-threshold medical mutants do not fear operations.
         if( has_trait( trait_THRESH_MEDICAL ) ) {
             add_msg_if_player( m_mixed,
                                _( "You feel excited as the Autodoc slices painlessly into you.  You enjoy the sight of scalpels slicing you apart." ) );
@@ -3430,7 +3418,7 @@ void Character::introduce_into_anesthesia( const time_duration &duration, Charac
         }
     }
 
-    //Pain junkies feel sorry about missed pain from operation.
+    // Pain junkies feel sorry about missed pain from operation.
     if( has_trait( trait_MASOCHIST_MED ) || has_trait( trait_CENOBITE ) ) {
         add_msg_if_player( m_mixed,
                            _( "As your consciousness slips away, you feel regret that you won't be able to enjoy the operation." ) );
@@ -3516,8 +3504,8 @@ std::vector<item *> Character::get_cable_ups()
 {
     std::vector<item *> stored_fuels;
 
-    int n = cache_get_items_with( flag_CABLE_SPOOL, []( const item & it ) {
-        return it.link_has_states( link_state::ups, link_state::bio_cable );
+    int n = cache_get_items_with( flag_BIONIC_CABLE, []( const item & it ) {
+        return it.link_has_states( link_state::bio_cable, link_state::ups );
     } ).size();
     if( n == 0 ) {
         return stored_fuels;
@@ -3548,8 +3536,8 @@ std::vector<item *> Character::get_cable_solar()
 {
     std::vector<item *> solar_sources;
 
-    int n = cache_get_items_with( flag_CABLE_SPOOL, []( const item & it ) {
-        return it.link_has_states( link_state::solarpack, link_state::bio_cable );
+    int n = cache_get_items_with( flag_BIONIC_CABLE, []( const item & it ) {
+        return it.link_has_states( link_state::bio_cable, link_state::solarpack );
     } ).size();
     if( n == 0 ) {
         return solar_sources;
@@ -3578,7 +3566,7 @@ std::vector<vehicle *> Character::get_cable_vehicle() const
 {
     std::vector<vehicle *> remote_vehicles;
 
-    std::vector<const item *> cables = cache_get_items_with( flag_CABLE_SPOOL,
+    std::vector<const item *> cables = cache_get_items_with( flag_BIONIC_CABLE,
     []( const item & it ) {
         return it.link_has_state( link_state::bio_cable ) &&
                ( it.link_has_state( link_state::vehicle_battery ) ||

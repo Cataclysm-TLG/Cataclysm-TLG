@@ -173,6 +173,7 @@
 #include "proficiency.h"
 #include "recipe.h"
 #include "recipe_dictionary.h"
+#include "regional_settings.h"
 #include "ret_val.h"
 #include "rng.h"
 #include "safemode_ui.h"
@@ -258,6 +259,7 @@ static const efftype_id effect_fake_flu( "fake_flu" );
 static const efftype_id effect_gliding( "gliding" );
 static const efftype_id effect_in_pit( "in_pit" );
 static const efftype_id effect_jumping( "jumping" );
+static const efftype_id effect_incorporeal( "incorporeal" );
 static const efftype_id effect_laserlocked( "laserlocked" );
 static const efftype_id effect_led_by_leash( "led_by_leash" );
 static const efftype_id effect_no_sight( "no_sight" );
@@ -265,6 +267,7 @@ static const efftype_id effect_onfire( "onfire" );
 static const efftype_id effect_pet( "pet" );
 static const efftype_id effect_playing_instrument( "playing_instrument" );
 static const efftype_id effect_psi_stunned( "psi_stunned" );
+static const efftype_id effect_revived_marker( "revived_marker" );
 static const efftype_id effect_ridden( "ridden" );
 static const efftype_id effect_riding( "riding" );
 static const efftype_id effect_stunned( "stunned" );
@@ -311,6 +314,7 @@ static const json_character_flag json_flag_BIONIC_TOGGLED( "BIONIC_TOGGLED" );
 static const json_character_flag json_flag_BLIND_CRAFT( "BLIND_CRAFT" );
 static const json_character_flag json_flag_BLIND_READ_FAST( "BLIND_READ_FAST" );
 static const json_character_flag json_flag_BLIND_READ_SLOW( "BLIND_READ_SLOW" );
+static const json_character_flag json_flag_CANNOT_USE_COMPUTERS( "CANNOT_USE_COMPUTERS" );
 static const json_character_flag json_flag_CLIMB_NO_LADDER( "CLIMB_NO_LADDER" );
 static const json_character_flag json_flag_GRAB( "GRAB" );
 static const json_character_flag json_flag_GRAB_FILTER( "GRAB_FILTER" );
@@ -318,6 +322,9 @@ static const json_character_flag json_flag_HYPEROPIC( "HYPEROPIC" );
 static const json_character_flag json_flag_INFECTION_IMMUNE( "INFECTION_IMMUNE" );
 static const json_character_flag json_flag_ITEM_WATERPROOFING( "ITEM_WATERPROOFING" );
 static const json_character_flag json_flag_NYCTOPHOBIA( "NYCTOPHOBIA" );
+static const json_character_flag json_flag_PHASE_MOVEMENT( "PHASE_MOVEMENT" );
+static const json_character_flag
+json_flag_TEMPORARY_SHAPESHIFT_NO_HANDS( "TEMPORARY_SHAPESHIFT_NO_HANDS" );
 static const json_character_flag json_flag_VINE_RAPPEL( "VINE_RAPPEL" );
 static const json_character_flag json_flag_WALL_CLING( "WALL_CLING" );
 static const json_character_flag json_flag_WEB_RAPPEL( "WEB_RAPPEL" );
@@ -470,7 +477,6 @@ game::game() :
     next_mission_id( 1 ),
     next_item_uid( 1 ),
     remoteveh_cache_time( calendar::before_time_starts ),
-    tileset_zoom( DEFAULT_TILESET_ZOOM ),
     last_mouse_edge_scroll( std::chrono::steady_clock::now() )
 {
     current_map.set( &m );
@@ -987,6 +993,12 @@ bool game::start_game()
     load_map( lev, /*pump_events=*/true );
 
     start_loc.place_player( u, omtstart );
+    // Set spawn location for starting items (maps need it to be readable)
+    const tripoint_abs_ms player_pos = u.pos_abs();
+    u.visit_items( [&player_pos]( item * it, item * ) {
+        it->preserve_location( player_pos );
+        return VisitResponse::NEXT;
+    } );
     map &here = reality_bubble();
     int level = here.get_abs_sub().z();
     // Rebuild map cache because we want visibility cache to avoid spawning monsters in sight
@@ -996,7 +1008,7 @@ bool game::start_game()
     overmap_buffer.reveal( u.pos_abs_omt().xy(),
                            get_scenario()->get_distance_initial_visibility(), 0 );
 
-    const int city_size = get_option<int>( "CITY_SIZE" );
+    const int city_size = overmap_buffer.get_settings( u.pos_abs_omt() ).get_settings_city().city_size;
     if( get_scenario()->get_reveal_locale() && city_size > 0 ) {
         city_reference nearest_city = overmap_buffer.closest_city( here.get_abs_sub() );
         const tripoint_abs_omt city_center_omt = project_to<coords::omt>( nearest_city.abs_sm_pos );
@@ -2628,7 +2640,7 @@ std::pair<tripoint_rel_omt, tripoint_rel_omt> game::mouse_edge_scrolling( input_
 tripoint_rel_ms game::mouse_edge_scrolling_terrain( input_context &ctxt )
 {
     std::pair<tripoint_rel_ms, tripoint_rel_ms> ret = mouse_edge_scrolling( ctxt,
-            std::max( DEFAULT_TILESET_ZOOM / tileset_zoom, 1 ),
+            std::max( DEFAULT_TILESET_ZOOM / uistate.tileset_zoom, 1 ),
             last_mouse_edge_scroll_vector_terrain, g->is_tileset_isometric() );
     last_mouse_edge_scroll_vector_terrain = ret.second;
     last_mouse_edge_scroll_vector_overmap = tripoint_rel_omt::zero;
@@ -2682,6 +2694,7 @@ input_context get_default_mode_input_context()
     ctxt.register_action( "loot" );
     ctxt.register_action( "examine" );
     ctxt.register_action( "examine_and_pickup" );
+    ctxt.register_action( "interact", to_translation( "Interact with tile" ) );
     ctxt.register_action( "advinv" );
     ctxt.register_action( "pickup" );
     ctxt.register_action( "pickup_all" );
@@ -2945,7 +2958,7 @@ bool game::is_game_over()
         if( u.in_vehicle ) {
             here.unboard_vehicle( u.pos_bub() );
         }
-        u.place_corpse( &here );
+        u.place_corpse( &here, get_player_character().get_faction()->id );
         return true;
     }
     if( uquit == QUIT_SUICIDE ) {
@@ -3427,10 +3440,14 @@ bool game::load( const save_t &name )
                                 time_played_it->second.get<std::chrono::seconds>();
                         }
                     }
-
                     effect_on_conditions::load_existing_character( u );
                     // recalculate light level for correctly resuming crafting and disassembly
                     here.build_map_cache( here.get_abs_sub().z() );
+#if defined(TILES)
+                    // Ensure tileset display is synced with loaded zoom level
+                    rescale_tileset( uistate.tileset_zoom );
+                    overmap_tilecontext->set_draw_scale( uistate.overmap_tileset_zoom );
+#endif
                 }
             },
         }
@@ -3456,7 +3473,7 @@ void game::load_world_modfiles( loading_ui &ui )
 {
     auto &mods = world_generator->active_world->active_mod_order;
 
-    // remove any duplicates whilst preserving order (fixes #19385)
+    // remove any duplicates while preserving order (fixes #19385)
     std::set<mod_id> found;
     mods.erase( std::remove_if( mods.begin(), mods.end(), [&found]( const mod_id & e ) {
         if( found.count( e ) ) {
@@ -4180,9 +4197,13 @@ void game::draw_async_anim_curses()
     }
 }
 
-void game::void_async_anim_curses()
+bool game::void_async_anim_curses()
 {
+    if( async_anim_layer_curses.empty() ) {
+        return false;
+    }
     async_anim_layer_curses.clear();
+    return true;
 }
 
 void game::init_draw_blink_curses( const tripoint_bub_ms &p, const std::string &ncstr,
@@ -4566,6 +4587,8 @@ Creature *game::is_hostile_within( int distance, bool dangerous )
             const monster *mon = critter->as_monster();
             if( u.attitude_to( *critter ) != Creature::Attitude::FRIENDLY &&
                 ( mon->type->has_anger_trigger( mon_trigger::HOSTILE_CLOSE ) ||
+                  mon->type->has_anger_trigger( mon_trigger::STALK )
+                  || mon->type->has_anger_trigger( mon_trigger::HOSTILE_SEEN ) ||
                   mon->type->has_anger_trigger( mon_trigger::HOSTILE_WEAK ) ) ) {
                 potential_danger = true;
             }
@@ -4725,6 +4748,7 @@ void game::mon_info_update( )
     static time_point previous_turn = calendar::turn_zero;
     const time_duration sm_ignored_turns =
         time_duration::from_turns( get_option<int>( "SAFEMODEIGNORETURNS" ) );
+    const bool sm_realert_on_approach = get_option<bool>( "SAFEMODEIGNOREAPPROACH" );
 
     for( Creature *c : u.get_visible_creatures( MAPSIZE_X ) ) {
         monster *m = dynamic_cast<monster *>( c );
@@ -4821,7 +4845,7 @@ void game::mon_info_update( )
                         } else if( ( sm_ignored_turns == time_duration() ||
                                      ( critter.lastseen_turn &&
                                        *critter.lastseen_turn > calendar::turn - sm_ignored_turns ) ) &&
-                                   ( mon_dist > critter.ignoring / 2 || mon_dist < 6 ) ) {
+                                   ( !sm_realert_on_approach || mon_dist > critter.ignoring / 3 || mon_dist < 5 ) ) {
                             passmon = true;
                         }
                         critter.lastseen_turn = calendar::turn;
@@ -4890,7 +4914,7 @@ void game::mon_info_update( )
                                                  _( "Hostile survivor spotted!" ) );
             }
         } else {
-            cancel_activity_or_ignore_query( distraction_type::hostile_spotted_far, _( "Monsters spotted!" ) );
+            cancel_activity_or_ignore_query( distraction_type::hostile_spotted_far, _( "Hostiles spotted!" ) );
         }
         turnssincelastmon = 0_turns;
         if( safe_mode == SAFE_MODE_ON ) {
@@ -5220,6 +5244,18 @@ void game::use_computer( const tripoint_bub_ms &p )
             add_msg( m_info, _( "You'll need to put on reading glasses before you can see the screen." ) );
             return;
         }
+    }
+    if( u.has_flag( json_flag_TEMPORARY_SHAPESHIFT_NO_HANDS ) ) {
+        add_msg( m_info, _( "Without hands, you can't use a computer." ) );
+        return;
+    }
+    if( u.has_effect( effect_incorporeal ) ) {
+        add_msg( m_info, _( "You lack the substance to use the computer." ) );
+        return;
+    }
+    if( u.has_flag( json_flag_CANNOT_USE_COMPUTERS ) ) {
+        add_msg( m_info, _( "You don't have any idea how to use this thing." ) );
+        return;
     }
 
     computer *used = here.computer_at( p );
@@ -5802,7 +5838,6 @@ bool game::revive_corpse( const tripoint_bub_ms &p, item &it, int radius )
         // Failed reanimation due to corpse being too burned.
         return false;
     }
-
     const item_location loc = get_item_location( g->u, it, &m, p );
     const item_location::type loc_type = loc.where();
     bool avoid_vehicle = loc_type != item_location::type::vehicle &&
@@ -5818,11 +5853,13 @@ bool game::revive_corpse( const tripoint_bub_ms &p, item &it, int radius )
             ammo.second = 0;
         }
     }
-
     if( it.get_var( "times_combatted", 0.0 ) > 0.0 ) {
-        critter.times_combatted_player = it.get_var( "times_combatted", 0.0 );
+        critter.times_combatted_player = std::numeric_limits<short>::max();
     }
-
+    // Add a permanent effect marking this as a revived creature. Every time they revive they will have this effect forever.
+    // This effect currently just prevents farming kill xp (currently unused in main) from revived creatures.
+    critter.add_effect( effect_source(), effect_revived_marker, calendar::INDEFINITELY_LONG_DURATION,
+                        true );
     return place_critter_around( newmon_ptr, p, radius, false, avoid_vehicle );
 }
 
@@ -5986,20 +6023,26 @@ void game::moving_vehicle_dismount( const tripoint_bub_ms &dest_loc )
     }
 }
 
-void game::control_vehicle()
+void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
 {
     map &here = get_map();
 
-    if( vehicle *remote_veh = remoteveh() ) { // remote controls have priority
-        for( const vpart_reference &vpr : remote_veh->get_avail_parts( "REMOTE_CONTROLS" ) ) {
-            remote_veh->interact_with( &here, vpr.pos_bub( here ) );
-            return;
+    if( !p && !here.veh_at( u.pos_bub() ) ) {
+        if( vehicle *remote_veh = remoteveh() ) { // remote controls have priority
+            for( const vpart_reference &vpr : remote_veh->get_avail_parts( "REMOTE_CONTROLS" ) ) {
+                remote_veh->interact_with( &here, vpr.pos_bub( here ) );
+                return;
+            }
         }
     }
+
     vehicle *veh = nullptr;
     bool controls_ok = false;
     bool reins_ok = false;
-    if( const optional_vpart_position vp = here.veh_at( u.pos_bub() ) ) {
+    const tripoint_bub_ms player_pos = u.pos_bub();
+    const tripoint_bub_ms target_pos = p.value_or( player_pos );
+
+    if( const optional_vpart_position vp = here.veh_at( target_pos ) ) {
         veh = &vp->vehicle();
         const int controls_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROLS" );
         const int reins_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROL_ANIMAL" );
@@ -6007,18 +6050,23 @@ void game::control_vehicle()
         reins_ok = reins_idx >= 0 // reins + animal available to "drive"
                    && veh->has_engine_type( fuel_type_animal, false )
                    && veh->get_harnessed_animal( here );
-        if( veh->player_in_control( here, u ) ) {
-            // player already "driving" - offer ways to leave
-            if( controls_ok ) {
-                veh->interact_with( &here, u.pos_bub() );
-            } else if( reins_idx >= 0 ) {
-                u.controlling_vehicle = false;
-                add_msg( m_info, _( "You let go of the reins." ) );
+
+        if( target_pos == player_pos ) {
+            if( veh->player_in_control( here, u ) ) {
+                // player already "driving" - offer ways to leave
+                if( controls_ok ) {
+                    veh->interact_with( &here, u.pos_bub() );
+                } else if( reins_idx >= 0 ) {
+                    u.controlling_vehicle = false;
+                    add_msg( m_info, _( "You let go of the reins." ) );
+                }
+                return;
             }
-        } else if( u.in_vehicle && ( controls_ok || reins_ok ) ) {
-            // player not driving but has controls or reins on tile
+        }
+
+        if( controls_ok || reins_ok ) {
             if( veh->is_locked ) {
-                veh->interact_with( &here, u.pos_bub() );
+                veh->interact_with( &here, target_pos );
                 return; // interact_with offers to hotwire
             }
             if( !veh->handle_potential_theft( u ) ) {
@@ -6040,7 +6088,8 @@ void game::control_vehicle()
                     } else {
                         return;
                     }
-                } else if( weapon->is_two_handed( u ) ) {
+                } else if( ( weapon->is_two_handed( u ) || weapon->has_flag( flag_FIRE_TWOHAND ) ) &&
+                           !vp.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) {
                     if( query_yn(
                             _( "You can't drive because you have to wield a %s with both hands.\n\nPut it away?" ),
                             weapon->tname() ) ) {
@@ -6058,13 +6107,27 @@ void game::control_vehicle()
             } else {
                 veh->start_engines( here, &u, true );
             }
+            // Success!
+            if( u.controlling_vehicle ) {
+                for( const tripoint_abs_ms &target : veh->get_points() ) {
+                    u.memorize_clear_decoration( target, "vp_" );
+                    here.memory_cache_dec_set_dirty( here.get_bub( target ), true );
+                }
+                veh->is_following = false;
+                veh->is_patrolling = false;
+                veh->autopilot_on = false;
+                veh->is_autodriving = false;
+            }
+            return;
         }
     }
-    if( !controls_ok && !reins_ok ) { // no controls or reins under player position, search nearby
+
+    if( !p ) {
+        // Fallback search nearby if no target point provided and no controls at player position
         int num_valid_controls = 0;
         std::optional<tripoint_bub_ms> vehicle_position;
         std::optional<vpart_reference> vehicle_controls;
-        for( const tripoint_bub_ms &elem : here.points_in_radius( get_player_character().pos_bub(), 1 ) ) {
+        for( const tripoint_bub_ms &elem : here.points_in_radius( u.pos_bub(), 1 ) ) {
             if( const optional_vpart_position vp = here.veh_at( elem ) ) {
                 const std::optional<vpart_reference> controls = vp.value().part_with_feature( "CONTROLS", true );
                 if( controls ) {
@@ -6095,7 +6158,6 @@ void game::control_vehicle()
                 return;
             }
         }
-        // If we hit neither of those, there's only one set of vehicle controls, which should already have been found.
         if( vehicle_controls ) {
             veh = &vehicle_controls->vehicle();
             if( !veh->handle_potential_theft( u ) ) {
@@ -6103,6 +6165,8 @@ void game::control_vehicle()
             }
             veh->interact_with( &here, *vehicle_position );
         }
+    } else {
+        add_msg( _( "No vehicle controls found there." ) );
     }
     if( veh ) {
         // If we reached here, we gained control of a vehicle.
@@ -7414,7 +7478,7 @@ look_around_result game::look_around(
     is_looking = true;
     const tripoint_rel_ms prev_offset = u.view_offset;
 #if defined(TILES)
-    const int prev_tileset_zoom = tileset_zoom;
+    const int prev_tileset_zoom = uistate.tileset_zoom;
     while( is_moving_zone && square_dist( start_point, end_point ) > 256 / get_zoom() &&
            get_zoom() != 4 ) {
         zoom_out();
@@ -7768,65 +7832,77 @@ static constexpr int MAXIMUM_ZOOM_LEVEL = 4;
 void game::zoom_out()
 {
 #if defined(TILES)
-    if( tileset_zoom > MAXIMUM_ZOOM_LEVEL ) {
-        tileset_zoom = tileset_zoom / 2;
+    if( uistate.tileset_zoom > MAXIMUM_ZOOM_LEVEL ) {
+        uistate.tileset_zoom = uistate.tileset_zoom / 2;
     } else {
-        tileset_zoom = 64;
+        uistate.tileset_zoom = 64;
     }
-    rescale_tileset( tileset_zoom );
+    rescale_tileset( uistate.tileset_zoom );
 #endif
 }
 
 void game::zoom_out_overmap()
 {
 #if defined(TILES)
-    if( overmap_tileset_zoom > MAXIMUM_ZOOM_LEVEL ) {
-        overmap_tileset_zoom /= 2;
+    if( uistate.overmap_tileset_zoom > MAXIMUM_ZOOM_LEVEL ) {
+        uistate.overmap_tileset_zoom /= 2;
     } else {
-        overmap_tileset_zoom = 64;
+        uistate.overmap_tileset_zoom = 64;
     }
-    overmap_tilecontext->set_draw_scale( overmap_tileset_zoom );
+    overmap_tilecontext->set_draw_scale( uistate.overmap_tileset_zoom );
 #endif
 }
 
 void game::zoom_in()
 {
 #if defined(TILES)
-    if( tileset_zoom == 64 ) {
-        tileset_zoom = MAXIMUM_ZOOM_LEVEL;
+    if( uistate.tileset_zoom == 64 ) {
+        uistate.tileset_zoom = MAXIMUM_ZOOM_LEVEL;
     } else {
-        tileset_zoom = tileset_zoom * 2;
+        uistate.tileset_zoom = uistate.tileset_zoom * 2;
     }
-    rescale_tileset( tileset_zoom );
+    rescale_tileset( uistate.tileset_zoom );
 #endif
 }
 
 void game::zoom_in_overmap()
 {
 #if defined(TILES)
-    if( overmap_tileset_zoom == 64 ) {
-        overmap_tileset_zoom = MAXIMUM_ZOOM_LEVEL;
+    if( uistate.overmap_tileset_zoom == 64 ) {
+        uistate.overmap_tileset_zoom = MAXIMUM_ZOOM_LEVEL;
     } else {
-        overmap_tileset_zoom *= 2;
+        uistate.overmap_tileset_zoom *= 2;
     }
-    overmap_tilecontext->set_draw_scale( overmap_tileset_zoom );
+    overmap_tilecontext->set_draw_scale( uistate.overmap_tileset_zoom );
 #endif
 }
 
 void game::reset_zoom()
 {
 #if defined(TILES)
-    tileset_zoom = DEFAULT_TILESET_ZOOM;
-    rescale_tileset( tileset_zoom );
+    uistate.tileset_zoom = DEFAULT_TILESET_ZOOM;
+    rescale_tileset( uistate.tileset_zoom );
 #endif // TILES
 }
 
 void game::set_zoom( const int level )
 {
 #if defined(TILES)
-    if( tileset_zoom != level ) {
-        tileset_zoom = level;
-        rescale_tileset( tileset_zoom );
+    if( uistate.tileset_zoom != level ) {
+        uistate.tileset_zoom = level;
+        rescale_tileset( uistate.tileset_zoom );
+    }
+#else
+    static_cast<void>( level );
+#endif // TILES
+}
+
+void game::set_overmap_zoom( const int level )
+{
+#if defined(TILES)
+    if( uistate.overmap_tileset_zoom != level ) {
+        uistate.overmap_tileset_zoom = level;
+        overmap_tilecontext->set_draw_scale( uistate.overmap_tileset_zoom );
     }
 #else
     static_cast<void>( level );
@@ -7836,7 +7912,7 @@ void game::set_zoom( const int level )
 int game::get_zoom() const
 {
 #if defined(TILES)
-    return tileset_zoom;
+    return uistate.tileset_zoom;
 #else
     return DEFAULT_TILESET_ZOOM;
 #endif
@@ -8884,9 +8960,13 @@ void game::insert_item()
     game_menus::inv::insert_items( item_loc );
 }
 
-void game::unload_container()
+void game::unload_container( const std::optional<tripoint_bub_ms> &p )
 {
-    if( const std::optional<tripoint_bub_ms> pnt = choose_adjacent( _( "Unload where?" ) ) ) {
+    std::optional<tripoint_bub_ms> pnt = p;
+    if( !pnt ) {
+        pnt = choose_adjacent( _( "Unload where?" ) );
+    }
+    if( pnt ) {
         u.drop( game_menus::inv::unload_container(), *pnt );
     }
 }
@@ -9289,7 +9369,7 @@ static void butcher_submenu( const std::vector<map_stack::iterator> &corpses, in
     }
 }
 
-void game::butcher()
+void game::butcher( const std::optional<tripoint_bub_ms> &p )
 {
     map &here = get_map();
 
@@ -9299,14 +9379,16 @@ void game::butcher()
         return;
     }
 
+    const tripoint_bub_ms pos = p.value_or( u.pos_bub() );
+
     const int factor = u.max_quality( qual_BUTCHER, PICKUP_RANGE );
     const int factorD = u.max_quality( qual_CUT_FINE, PICKUP_RANGE );
     const std::string no_knife_msg = _( "You don't have a butchering tool." );
     const std::string no_corpse_msg = _( "There are no corpses here to butcher." );
 
     //You can't butcher on sealed terrain- you have to smash/shovel/etc it open first
-    if( here.has_flag( ter_furn_flag::TFLAG_SEALED, u.pos_bub() ) ) {
-        if( here.sees_some_items( u.pos_bub(), u ) ) {
+    if( here.has_flag( ter_furn_flag::TFLAG_SEALED, pos ) ) {
+        if( here.sees_some_items( pos, u ) ) {
             add_msg( m_info, _( "You can't access the items here." ) );
         } else if( factor > INT_MIN || factorD > INT_MIN ) {
             add_msg( m_info, no_corpse_msg );
@@ -9321,7 +9403,7 @@ void game::butcher()
     std::vector<map_stack::iterator> corpses;
     std::vector<map_stack::iterator> disassembles;
     std::vector<map_stack::iterator> salvageables;
-    map_stack items = here.i_at( u.pos_bub() );
+    map_stack items = here.i_at( pos );
     const inventory &crafting_inv = u.crafting_inventory();
 
     // TODO: Properly handle different material whitelists
@@ -9551,7 +9633,7 @@ void game::butcher()
         case BUTCHER_DISASSEMBLE: {
             // Pick index of first item in the disassembly stack
             item *const target = &*disassembly_stacks[indexer_index].first;
-            u.disassemble( item_location( map_cursor( u.pos_abs() ), target ), true );
+            u.disassemble( item_location( map_cursor( pos ), target ), true );
         }
         break;
         case BUTCHER_SALVAGE: {
@@ -9560,7 +9642,7 @@ void game::butcher()
             } else {
                 // Pick index of first item in the salvage stack
                 item *const target = &*salvage_stacks[indexer_index].first;
-                item_location item_loc( map_cursor( u.pos_abs() ), target );
+                item_location item_loc( map_cursor( pos ), target );
                 salvage_iuse->try_to_cut_up( u, *salvage_tool, item_loc );
             }
         }
@@ -10230,7 +10312,7 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
         return false;
     }
     if( u.is_mounted() && !pushing && vp_there ) {
-        add_msg( m_warning, _( "You cannot board a vehicle whilst riding." ) );
+        add_msg( m_warning, _( "You cannot board a vehicle while riding." ) );
         return false;
     }
     u.set_underwater( false );
@@ -10295,10 +10377,15 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
             here.has_flag_ter_or_furn( ter_furn_flag::TFLAG_OPENCLOSE_INSIDE, dest_loc ) ||
             here.has_flag_ter_or_furn( ter_furn_flag::TFLAG_BARRICADABLE_DOOR_DAMAGED, dest_loc ) ||
             here.has_flag_ter_or_furn( ter_furn_flag::TFLAG_BARRICADABLE_DOOR_REINFORCED, dest_loc ) ) {
-            add_msg( m_warning, _( "You cannot pass obstacles whilst mounted." ) );
+            add_msg( m_warning, _( "You cannot pass obstacles while mounted." ) );
             return false;
         }
-        const double base_moves = u.run_cost( mcost, diag ) * 100.0 / crit->get_speed();
+        double crit_speed;
+
+        // Approximate animal walk speed by halving base speed
+        crit_speed = crit->get_speed() / 2.0;
+
+        const double base_moves = u.run_cost( mcost, diag ) * 100.0 / crit_speed;
         const double encumb_moves = u.get_weight() / 4800.0_gram;
         u.mod_moves( -static_cast<int>( std::ceil( base_moves + encumb_moves ) ) );
     } else {
@@ -10879,6 +10966,7 @@ void game::place_player_overmap( const tripoint_abs_omt &om_dest, bool move_play
     here.rebuild_vehicle_level_caches();
     here.access_cache( here.get_abs_sub().z() ).map_memory_cache_dec.reset();
     here.access_cache( here.get_abs_sub().z() ).map_memory_cache_ter.reset();
+    here.access_cache( here.get_abs_sub().z() ).map_memory_sweep_pending = true;
     // offset because load_map expects the coordinates of the top left corner, but the
     // player will be centered in the middle of the map.
     const tripoint_abs_sm map_sm_pos =
@@ -10977,7 +11065,8 @@ bool game::phasing_move_enchant( const tripoint_bub_ms &dest_loc, const int phas
     }
 
     // phasing only applies to impassible tiles such as walls
-
+    // enforce a height cost for z level changes
+    const int z_level_height = 4;
     int tunneldist = 0;
     tripoint_bub_ms dest = dest_loc;
     const tripoint_rel_ms d( sgn( dest.x() - pos.x() ), sgn( dest.y() - pos.y() ),
@@ -10986,8 +11075,7 @@ bool game::phasing_move_enchant( const tripoint_bub_ms &dest_loc, const int phas
 
     while( here.impassable( dest ) ||
            ( creatures.creature_at( dest ) != nullptr && tunneldist > 0 ) ) {
-        // add 1 to tunnel distance for each impassable tile in the line
-        tunneldist += 1;
+        tunneldist += d.z() != 0 ? z_level_height : 1;
         if( tunneldist > phase_distance ) {
             return false;
         }
@@ -10999,10 +11087,10 @@ bool game::phasing_move_enchant( const tripoint_bub_ms &dest_loc, const int phas
 
     // vertical handling for adjacent tiles
     if( d.z() != 0 && !here.impassable( dest_loc ) && tunneldist == 0 ) {
-        tunneldist += 1;
+        tunneldist += z_level_height;
     }
 
-    if( tunneldist != 0 ) {
+    if( tunneldist != 0 && tunneldist <= phase_distance ) {
         if( u.in_vehicle ) {
             here.unboard_vehicle( pos );
         }
@@ -11012,6 +11100,10 @@ bool game::phasing_move_enchant( const tripoint_bub_ms &dest_loc, const int phas
             vertical_shift( dest.z() );
         }
 
+        const bool is_diagonal = d.x() != 0 && d.y() != 0;
+        const int phase_move_cost = u.run_cost( 100, is_diagonal );
+        u.mod_moves( -phase_move_cost );
+        u.burn_move_stamina( phase_move_cost );
         u.setpos( here, dest );
 
         if( here.veh_at( pos ).part_with_feature( "BOARDABLE", true ) ) {
@@ -11419,7 +11511,8 @@ void game::on_move_effects()
     }
 
     if( u.is_running() ) {
-        if( !u.can_run() ) {
+        // If mounted, don't break trot
+        if( !u.is_mounted() && !u.can_run() ) {
             u.toggle_run_mode();
         }
         if( u.get_stamina() <= 0 ) {
@@ -11436,8 +11529,9 @@ void game::on_move_effects()
 void game::on_options_changed()
 {
 #if defined(TILES)
-    tilecontext->on_options_changed();
+    on_tiles_options_changed();
 #endif
+    refresh_mouse_config();
 }
 
 void game::water_affect_items( Character &ch ) const
@@ -11450,19 +11544,14 @@ void game::water_affect_items( Character &ch ) const
         }
         // check flag first because its cheaper
         if( loc->has_flag( flag_WATER_DISSOLVE ) && !loc.protected_from_liquids() ) {
-            ch.add_msg_player_or_npc( m_bad,
-                                      _( "One of your items dissolves in the water: %s!" ),
-                                      _( "<npcname> loses an item as it dissolves "
-                                         "in the water: %s!" ),
-                                      loc->display_name() );
+            add_msg_if_player_sees( ch.pos_bub(), m_bad, _( "%1$s %2$s dissolved in the water!" ),
+                                    ch.disp_name( true, true ), loc->display_name() );
             loc.remove_item();
         } else if( loc->has_flag( flag_WATER_BREAK ) && !loc->is_broken()
                    && !loc.protected_from_liquids() ) {
 
-            ch.add_msg_player_or_npc( m_bad,
-                                      _( "The water destroys one of your items: %s!" ),
-                                      _( "<npcname> loses an item to water damage: %s!" ),
-                                      loc->display_name() );
+            add_msg_if_player_sees( ch.pos_bub(), m_bad, _( "The water destroyed %1$s %2$s!" ),
+                                    ch.disp_name( true ), loc->display_name() );
             loc->deactivate();
             // TODO: Maybe different types of wet faults? But I can't think of any.
             // This just means it's still too wet to use.
@@ -11591,7 +11680,7 @@ bool game::fling_creature( Creature *c, const units::angle &dir, float flvel, bo
                     const int damage = rng( force, force * 2.0f ) / 6;
                     // zed_damage uses flvel because they take damage based on c's velocity, not their own size.
                     int zed_damage = rng( flvel, flvel * 2.0f ) / 6;
-                    add_msg_if_player_sees( pt, _( "%1s collides with %2s!" ), c->disp_name( true ),
+                    add_msg_if_player_sees( pt, _( "%1s collides with %2s!" ), c->disp_name( false, true ),
                                             critter.disp_name() );
                     c->impact( damage, pt );
                     zed_damage = std::max( 0, ( zed_damage - critter.get_armor_type( damage_bash,
@@ -11612,7 +11701,7 @@ bool game::fling_creature( Creature *c, const units::angle &dir, float flvel, bo
                     const int damage = rng( force, force * 2.0f ) / 6;
                     // guy_damage uses flvel because they take damage based on c's velocity, not their own size.
                     int guy_damage = rng( flvel, flvel * 2.0f ) / 6;
-                    add_msg_if_player_sees( pt, _( "%1s collides with %2s!" ), c->disp_name( true ),
+                    add_msg_if_player_sees( pt, _( "%1s collides with %2s!" ), c->disp_name( false, true ),
                                             guy.disp_name() );
                     c->impact( damage, pt );
                     guy_damage = std::max( 0, ( guy_damage - guy.get_armor_type( damage_bash,
@@ -13346,34 +13435,36 @@ void game::animate_weather()
     creature_tracker &creatures = get_creature_tracker();
 
     if( weather_info.static_overlay && use_tiles ) {
-        const int width = iEnd.x + 1 - iStart.x;
-        const int height = iEnd.y + 1 - iStart.y;
-        const int max_x = width + iStart.x;
-        const int max_y = height + iStart.y;
+        const int max_x = iEnd.x + 1;
+        const int max_y = iEnd.y + 1;
+
+        const auto &visibility_cache = m.get_cache_ref( u.posz() ).visibility_cache;
+        const visibility_variables &cache = m.get_visibility_variables_cache();
+
+        const bool player_outside = m.is_outside( u.pos_bub( here ) );
+        // FIXME: Why are we special casing underground roofed here?
+        const bool underground_roofed = u.pos_bub().z() < 0 &&
+                                        m.is_roofed( u.pos_bub( here ) );
 
         for( int local_y = iStart.y; local_y <= max_y; ++local_y ) {
             for( int local_x = iStart.x; local_x <= max_x; ++local_x ) {
                 const point_bub_ms screen_point( local_x, local_y );
                 const point_bub_ms map_point = screen_point + offset;
                 const tripoint_bub_ms mapp( map_point, u.posz() );
-
+                if( underground_roofed ) {
+                    continue;
+                }
                 if( !m.inbounds( mapp ) ) {
                     continue;
                 }
-
-                const auto &visibility_cache = m.get_cache_ref( u.posz() ).visibility_cache;
-                const visibility_variables &cache = m.get_visibility_variables_cache();
+                // Don't display fog on indoor tiles when the player is indoors.
+                if( !player_outside && !m.is_outside( mapp ) ) {
+                    continue;
+                }
                 const auto &vis_cache_row = visibility_cache[mapp.x()];
                 const visibility_type vis = m.get_visibility( vis_cache_row[mapp.y()], cache );
-
-                // Don't display fog on indoor tiles when the player is indoors.
-                if( vis != visibility_type::CLEAR ) {
-                    continue;
-                }
-                if( !m.is_outside( u.pos_bub( here ) ) && !m.is_outside( mapp ) ) {
-                    continue;
-                }
-                if( u.pos_bub().z() < 0 && m.is_roofed( u.pos_bub( here ) ) ) {
+                if( vis != visibility_type::CLEAR &&
+                    !u.has_memory_at( m.get_abs( mapp ) ) ) {
                     continue;
                 }
                 wPrint.vdrops.emplace_back( screen_point.x(), screen_point.y() );
@@ -13383,8 +13474,6 @@ void game::animate_weather()
         // Ensure that rain doesn't animate faster than it's supposed to.
         static std::chrono::steady_clock::time_point last_reroll = std::chrono::steady_clock::now();
         static std::vector<std::pair<int, int>> cached_drops;
-
-
         const auto now = std::chrono::steady_clock::now();
         if( now - last_reroll >= std::chrono::milliseconds( 125 ) ) {
             last_reroll = now;

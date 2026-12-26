@@ -136,7 +136,7 @@
     "id": "hobbleberries",
     "name": { "str": "handful of hobbleberries", "str_pl": "handfuls of hobbleberries" },
     "copy-from": "blueberries",
-    "color": "black",
+    "color": "dark_gray",
     "description": "Some black hobbleberries.  They are quite sweet.  Before they ripened, they were deceptively red and utterly bitter.",
     "fun": 3
   },
@@ -191,7 +191,7 @@
     "material": [ "fruit" ],
     "volume": "250 ml",
     "fun": -1,
-    "flags": [ "SMOKABLE", "EDIBLE_FROZEN", "BIRD", "RABBIT", "CATTLE", "RAT", "MOUSE" ],
+    "flags": [ "SMOKABLE", "EDIBLE_FROZEN" ],
     "smoking_result": "dry_fruit",
     "vitamins": [ [ "vitC", "13300 μg" ], [ "iron", "300 μg" ], [ "calcium", "8 mg" ], [ "fruit_allergen", 1 ] ]
   },
@@ -358,7 +358,7 @@
     "use_action": [  ],
     "quench": 0,
     "fun": 2,
-    "color": "black"
+    "color": "blue"
   },
   {
     "type": "ITEM",
@@ -366,8 +366,22 @@
     "id": "tupelo_fruit",
     "name": { "str": "handful of tupelo fruits", "str_pl": "handfuls of tupelo fruits" },
     "description": "Some dark blue tupelo fruits.  They are tart and feature a hard seed but are still enjoyable.",
-    "fun": 1,
-    "copy-from": "nannyberries"
+    "weight": "145 g",
+    "color": "red",
+    "spoils_in": "2 days 12 hours",
+    "comestible_type": "FOOD",
+    "symbol": "%",
+    "quench": 2,
+    "use_action": [ "POISON" ],
+    "calories": 106,
+    "price": "45 cent",
+    "price_postapoc": "45 cent",
+    "material": [ "fruit" ],
+    "volume": "250 ml",
+    "fun": -2,
+    "flags": [ "SMOKABLE", "RAW", "EDIBLE_FROZEN" ],
+    "smoking_result": "dry_fruit",
+    "vitamins": [ [ "vitC", "52200 μg" ], [ "iron", "2300 μg" ], [ "calcium", "55100 μg" ], [ "fruit_allergen", 1 ] ]
   },
   {
     "type": "ITEM",
@@ -377,9 +391,19 @@
     "description": "A handful of black chokeberries.  They look similar to blackcurrant.  Big and juicy but actually exceedingly sour.",
     "copy-from": "cranberries",
     "calories": 46,
-    "color": "black",
+    "color": "dark_gray",
     "price": "0 cent",
     "price_postapoc": "10 cent",
+    "weight": "100 g",
+    "spoils_in": "27 days",
+    "comestible_type": "FOOD",
+    "symbol": "%",
+    "quench": 2,
+    "material": [ "fruit" ],
+    "volume": "250 ml",
+    "fun": -1,
+    "flags": [ "SMOKABLE", "EDIBLE_FROZEN" ],
+    "smoking_result": "dry_fruit",
     "vitamins": [ [ "vitC", "21000 μg" ], [ "iron", "600 μg" ], [ "calcium", "30 μg" ], [ "fruit_allergen", 1 ] ]
   },
   {
