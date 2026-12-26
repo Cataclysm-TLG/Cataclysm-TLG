@@ -98,12 +98,6 @@ static const efftype_id effect_tapeworm( "tapeworm" );
 static const efftype_id effect_took_thorazine( "took_thorazine" );
 static const efftype_id effect_visuals( "visuals" );
 
-static const flag_id json_flag_ALLERGEN_CHEESE( "ALLERGEN_CHEESE" );
-static const flag_id json_flag_ALLERGEN_EGG( "ALLERGEN_EGG" );
-static const flag_id json_flag_ALLERGEN_MEAT( "ALLERGEN_MEAT" );
-static const flag_id json_flag_ALLERGEN_MILK( "ALLERGEN_MILK" );
-static const flag_id json_flag_ANIMAL_PRODUCT( "ANIMAL_PRODUCT" );
-
 static const item_category_id item_category_chems( "chems" );
 
 static const itype_id itype_apparatus( "apparatus" );
@@ -126,6 +120,8 @@ static const json_character_flag json_flag_SPIRITUAL( "SPIRITUAL" );
 
 static const material_id material_alcohol( "alcohol" );
 static const material_id material_all( "all" );
+static const material_id material_honey( "honey" );
+static const material_id material_milk( "milk" );
 
 static const morale_type morale_antifruit( "morale_antifruit" );
 static const morale_type morale_antijunk( "morale_antijunk" );
@@ -195,7 +191,6 @@ static const trait_id trait_VEGAN( "VEGAN" );
 static const trait_id trait_VEGETARIAN( "VEGETARIAN" );
 static const trait_id trait_WATERSLEEP( "WATERSLEEP" );
 
-static const vitamin_id vitamin_bread_allergen( "bread_allergen" );
 static const vitamin_id vitamin_egg_allergen( "egg_allergen" );
 static const vitamin_id vitamin_fruit_allergen( "fruit_allergen" );
 static const vitamin_id vitamin_human_flesh_vitamin( "human_flesh_vitamin" );
@@ -206,16 +201,17 @@ static const vitamin_id vitamin_nut_allergen( "nut_allergen" );
 static const vitamin_id vitamin_vegetable_allergen( "vegetable_allergen" );
 static const vitamin_id vitamin_wheat_allergen( "wheat_allergen" );
 
-// note: cannot use constants from flag.h (e.g. flag_ALLERGEN_VEGETABLE) here, as they
-// might be uninitialized at the time these const arrays are created
 static const std::array<vitamin_id, 5> carnivore_blacklist {{
         vitamin_vegetable_allergen, vitamin_fruit_allergen,
-        vitamin_wheat_allergen, vitamin_nut_allergen,
-        vitamin_bread_allergen
+        vitamin_wheat_allergen, vitamin_nut_allergen
     }};
 
 static const std::array<vitamin_id, 2> herbivore_blacklist{ {
         vitamin_meat_allergen, vitamin_egg_allergen
+    }};
+
+static const std::array<vitamin_id, 3> vegan_blacklist{ {
+        vitamin_meat_allergen, vitamin_egg_allergen, vitamin_milk_allergen
     }};
 
 // TODO: Move pizza scraping here.
@@ -235,9 +231,8 @@ static int compute_default_effective_kcal( const item &comest, const Character &
         kcal *= 0.75f;
     }
 
-    if( you.has_trait( trait_CARNIVORE ) && comest.has_flag( flag_CARNIVORE_OK ) &&
-        comest.has_any_vitamin( carnivore_blacklist ) ) {
-        // TODO: Comment pizza scrapping
+    // We don't get here unless the food has something we can eat in it, so no need to check again.
+    if( you.has_trait( trait_CARNIVORE ) && comest.has_any_vitamin( carnivore_blacklist ) ) {
         kcal *= 0.5f;
     }
 
@@ -577,7 +572,7 @@ std::pair<int, int> Character::fun_for( const item &comest, bool ignore_already_
     }
 
     // Non junk food is less enjoyable to sweet tooth/snackaholic characters.
-    if( !comest.has_flag( flag_ALLERGEN_JUNK ) ) {
+    if( !comest.has_vitamin( vitamin_junk_allergen ) ) {
         if( has_trait( trait_PROJUNK ) || has_trait( trait_PROJUNK2 ) ) {
             if( fun > 0.f ) {
                 fun *= 0.75f;
@@ -902,17 +897,19 @@ ret_val<edible_rating> Character::can_eat( const item &food ) const
         return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION, _( "Ugh, you can't drink that!" ) );
     }
 
-    if( has_trait( trait_CARNIVORE ) && compute_effective_nutrients( food ).kcal() > 0 &&
-        food.has_any_vitamin( carnivore_blacklist ) && !food.has_flag( flag_CARNIVORE_OK ) ) {
+    const bool carnivore = has_trait( trait_CARNIVORE );
+    if( carnivore && compute_effective_nutrients( food ).kcal() > 0 &&
+        food.has_any_vitamin( carnivore_blacklist ) && !food.has_vitamin( vitamin_meat_allergen ) &&
+        !food.has_vitamin( vitamin_milk_allergen ) && !food.has_vitamin( vitamin_egg_allergen ) ) {
         return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION,
-                _( "Eww.  Inedible plant stuff!" ) );
+                _( "You can't digest that." ) );
     }
 
     if( ( has_trait( trait_HERBIVORE ) || has_trait( trait_RUMINANT ) ) &&
         food.has_any_vitamin( herbivore_blacklist ) ) {
         // Like non-cannibal, but more strict!
         return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION,
-                _( "The thought of eating that makes you feel sick." ) );
+                _( "You can't digest that." ) );
     }
 
     if( !has_flag( json_flag_SAPIOVORE ) &&
@@ -929,27 +926,25 @@ ret_val<edible_rating> Character::can_eat( const item &food ) const
     }
 
     if( has_trait( trait_SQUEAMISH ) && food.has_flag( flag_HEMOVORE_FUN ) &&
-        !has_flag( json_flag_HEMOVORE ) && !has_trait( trait_CARNIVORE ) &&
+        !has_flag( json_flag_HEMOVORE ) && !carnivore &&
         !food.is_medication() && !has_effect( effect_hunger_near_starving ) &&
         !has_effect( effect_hunger_starving ) && !has_effect( effect_hunger_famished ) ) {
         return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION,
                 _( "No way, that's disgusting!" ) );
     }
 
-    const std::array<flag_id, 6> vegan_blacklist {{
-            json_flag_ALLERGEN_MEAT, json_flag_ALLERGEN_EGG,
-            json_flag_ALLERGEN_MILK, json_flag_ANIMAL_PRODUCT,
-            json_flag_ALLERGEN_CHEESE, flag_URSINE_HONEY
-        }};
-    if( has_trait( trait_VEGAN ) &&
-        food.has_any_flag( vegan_blacklist ) ) {
+    // We use (for now) material_milk here because some milk products don't contain lactose, which the milk vitamin represents, and said products lack.
+    if( has_trait( trait_VEGAN ) && !food.is_medication() &&
+        ( food.made_of( material_honey ) || food.made_of( material_milk ) ||
+          food.has_any_vitamin( vegan_blacklist ) ) && !has_effect( effect_hunger_near_starving ) &&
+        !has_effect( effect_hunger_starving ) && !has_effect( effect_hunger_famished ) ) {
         return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION,
-                _( "You're still not going to eat animal products." ) );
+                _( "You refuse to consume animal products." ) );
     }
 
     for( const trait_id &mut : get_functioning_mutations() ) {
         if( !food.made_of_any( mut.obj().can_only_eat ) && !mut.obj().can_only_eat.empty() ) {
-            return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION, _( "You can't eat this." ) );
+            return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION, _( "You can't digest that." ) );
         }
     }
 
@@ -963,7 +958,7 @@ ret_val<edible_rating> Character::can_eat( const item &food ) const
     if( has_trait( trait_PICKYEATER ) && drinkable && !food.is_medication() &&
         fun_for( food ).first < 0 && get_thirst() < 240 ) {
         return ret_val<edible_rating>::make_failure( INEDIBLE_MUTATION,
-                _( "You are not going to drink this." ) );
+                _( "You are not going to drink that." ) );
     }
 
     return ret_val<edible_rating>::make_success();
@@ -1000,7 +995,6 @@ ret_val<edible_rating> Character::will_eat( const item &food, bool interactive )
         }
     }
 
-    const bool carnivore = has_trait( trait_CARNIVORE );
     const bool food_is_human_flesh = food.has_vitamin( vitamin_human_flesh_vitamin );
     if( ( food_is_human_flesh && !has_flag( json_flag_CANNIBAL ) &&
           !has_flag( json_flag_PSYCHOPATH ) && !has_flag( json_flag_SAPIOVORE ) ) &&
@@ -1023,15 +1017,13 @@ ret_val<edible_rating> Character::will_eat( const item &food, bool interactive )
         add_consequence( _( "You still feel nauseated and will probably puke it all up again." ), NAUSEA );
     }
 
-    if( ( allergy_type( food ) != morale_type::NULL_ID() ) || ( carnivore &&
-            food.has_flag( flag_ALLERGEN_JUNK ) &&
-            !food.has_flag( flag_CARNIVORE_OK ) ) ) {
-        add_consequence( _( "Your stomach won't be happy (allergy)." ), ALLERGY );
+    if( ( allergy_type( food ) != morale_type::NULL_ID() ) ) {
+        add_consequence( _( "You have trouble digesting this sort of food." ), ALLERGY );
     }
 
     if( saprophage && edible && !food.rotten() && !food.has_flag( flag_FERTILIZER ) ) {
         // Note: We're allowing all non-solid "food". This includes drugs.
-        add_consequence( _( "Your stomach won't be happy (not rotten enough)." ), ALLERGY_WEAK );
+        add_consequence( _( "This isn't rotten." ), ALLERGY_WEAK );
     }
 
     units::volume in_stomach_volume =
@@ -1439,7 +1431,7 @@ void Character::modify_morale( item &food, const int nutr )
             add_msg_if_player( m_bad, _( "Your stomach begins gurgling and you feel bloated and ill." ) );
             add_morale( allergy, -35, -75, 2_hours, 1_hours, true );
         }
-        if( food.has_flag( flag_ALLERGEN_JUNK ) ) {
+        if( food.has_vitamin( vitamin_junk_allergen ) ) {
             if( has_trait( trait_PROJUNK ) ) {
                 add_msg_if_player( m_good, _( "Mmm, junk food." ) );
                 add_morale( morale_sweettooth, 5, 15, 2_hours, 30_minutes, true );
@@ -1452,12 +1444,6 @@ void Character::modify_morale( item &food, const int nutr )
                     add_msg_if_player( m_good, _( "Snack attack!" ) );
                 }
                 add_morale( morale_sweettooth, 5, 30, 2_hours, 30_minutes, true );
-            }
-            // Carnivores CAN eat junk food, but they won't like it much.
-            // Pizza-scraping happens in consume_effects.
-            if( has_trait( trait_CARNIVORE ) && !food.has_flag( flag_CARNIVORE_OK ) ) {
-                add_msg_if_player( m_bad, _( "Your stomach begins gurgling and you feel bloated and ill." ) );
-                add_morale( morale_no_digest, -30, -60, 2_hours, 1_hours, true );
             }
         }
     }

@@ -231,7 +231,7 @@
       { "item": "pants_army", "prob": 10 },
       { "item": "pants_costume", "variant": "pants_striped", "prob": 10 },
       { "item": "pants_faux_fur", "prob": 5 },
-      { "item": "pants_leather", "prob": 15 },
+      { "item": "pants_leather", "prob": 10 },
       { "item": "hot_pants_leather", "prob": 15 },
       { "item": "postman_shorts", "prob": 10 }
     ]

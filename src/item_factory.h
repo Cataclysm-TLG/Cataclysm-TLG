@@ -322,7 +322,6 @@ class Item_factory
 
         // declared here to have friendship status with itype
         static void npc_implied_flags( itype &item_template );
-        static void set_allergy_flags( itype &item_template );
 
         void clear();
 

@@ -177,8 +177,7 @@
     "price": "4 USD 20 cent",
     "price_postapoc": "50 cent",
     "material": [ "milk" ],
-    "phase": "solid",
-    "flags": "ANIMAL_PRODUCT"
+    "phase": "solid"
   },
   {
     "type": "ITEM",

@@ -243,8 +243,7 @@
     "components": [ [ [ "fur_patch", 2 ] ], [ [ "plastic_chunk", 3 ] ] ],
     "proficiencies": [
       { "proficiency": "prof_plasticworking" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_leatherworking_basic" }
     ]
   },
   {
@@ -261,9 +260,7 @@
     "tools": [ [ [ "surface_heat", 5, "LIST" ] ] ],
     "components": [ [ [ "faux_fur_patch", 2 ] ], [ [ "plastic_chunk", 3 ] ] ],
     "proficiencies": [
-      { "proficiency": "prof_plasticworking" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_plasticworking" }
     ]
   },
   {
@@ -388,8 +385,7 @@
     "using": [ [ "tailoring_fur_sheet", 1 ] ],
     "proficiencies": [
       { "proficiency": "prof_millinery" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_leatherworking_basic" }
     ]
   },
   {
@@ -404,9 +400,7 @@
     "book_learn": [ [ "textbook_tailor", 2 ], [ "recipe_fauxfur", 1 ] ],
     "using": [ [ "tailoring_faux_fur_sheet", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_millinery" },
-      { "proficiency": "prof_leatherworking_basic" },
-      { "proficiency": "prof_furriery" }
+      { "proficiency": "prof_millinery" }
     ]
   },
   {
@@ -928,7 +922,6 @@
     "components": [ [ [ "faux_fur_patch", 8 ] ], [ [ "hood_rain", 1 ], [ "plastic_sheet_small", 2 ] ] ],
     "proficiencies": [
       { "proficiency": "prof_millinery" },
-      { "proficiency": "prof_leatherworking_basic" },
       { "proficiency": "prof_plasticworking" },
       { "proficiency": "prof_polymerworking" }
     ]
@@ -1010,7 +1003,6 @@
     "qualities": [ { "id": "LEATHER_AWL", "level": 1 }, { "id": "FABRIC_CUT", "level": 1 } ],
     "components": [ [ [ "fur_patch", 8 ], [ "fur_sheet", 1 ] ], [ [ "hood_rain", 1 ], [ "plastic_sheet_small", 2 ], [ "hood_gut", 1 ] ] ],
     "proficiencies": [
-      { "proficiency": "prof_furriery" },
       { "proficiency": "prof_millinery" },
       { "proficiency": "prof_leatherworking_basic" },
       { "proficiency": "prof_plasticworking" },
@@ -1847,7 +1839,7 @@
     "reversible": true,
     "autolearn": true,
     "using": [ [ "tailoring_fur_sheet_simple", 1 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ]
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "straw_fedora",

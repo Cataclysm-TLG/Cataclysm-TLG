@@ -15,7 +15,7 @@
     "material": [ "plastic", "aluminum", "steel" ],
     "symbol": "!",
     "color": "white",
-    "flags": [ "WATER_BREAK", "ELECTRONIC" ],
+    "flags": [ "WATER_BREAK", "ELECTRONIC", "NO_UNLOAD" ],
     "charges_per_use": 1,
     "use_action": [ 
       { "type": "link_up", "cable_length": 5, "charge_rate": "140 W" }, "ECIG" ],
@@ -41,12 +41,12 @@
     "volume": "45 ml",
     "price": "15 USD",
     "longest_side": "8 cm",
-    "price_postapoc": "10 cent",
+    "price_postapoc": "0 cent",
     "to_hit": -1,
     "material": [ "plastic", "aluminum", "steel" ],
     "symbol": "!",
     "color": "white",
-    "flags": [ "WATER_BREAK", "ELECTRONIC" ],
+    "flags": [ "WATER_BREAK", "ELECTRONIC", "NO_UNLOAD", "NO_RELOAD" ],
     "charges_per_use": 1,
     "use_action": [ "ECIG" ],
     "pocket_data": [

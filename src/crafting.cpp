@@ -1374,6 +1374,38 @@ static std::optional<tripoint_bub_ms> craft_loc_for_complete( const item_locatio
     return get_map().get_bub( loc.pos_abs() );
 }
 
+// Checks the main result and byproducts.
+static bool recipe_result_is_liquid( const recipe &rec )
+{
+    if( item::find_type( rec.result() )->phase == phase_id::LIQUID ) {
+        return true;
+    }
+    for( const std::pair<const itype_id, int> &bp : rec.get_byproducts() ) {
+        if( item::find_type( bp.first )->phase == phase_id::LIQUID ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Clear passive timing and wakeups so nothing re-arms the step; the craft holds
+// at full progress until the player collects it via an explicit continue/activate.
+static void park_craft_for_collection( item &craft )
+{
+    craft.set_awaiting_collection( true );
+    craft.item_counter = 10000000;
+    craft.set_passive_started_at( calendar::before_time_starts );
+    craft.set_ready_at( calendar::before_time_starts );
+    craft.set_alarm_at( calendar::before_time_starts );
+    craft.set_fail_at( calendar::before_time_starts );
+    craft.set_pause_started_at( calendar::before_time_starts );
+    craft.set_saved_ready_at( calendar::before_time_starts );
+    craft.set_saved_alarm_at( calendar::before_time_starts );
+    craft.set_saved_fail_at( calendar::before_time_starts );
+    craft.set_env_check_at( calendar::before_time_starts );
+    get_item_wakeups().cancel_all( craft.uid().get_value() );
+}
+
 static void craft_actualize_fail( item &craft, time_point now,
                                   const item_location &loc )
 {
@@ -1615,6 +1647,17 @@ static void craft_actualize_ready( item &craft, time_point now, const item_locat
 
     if( was_last_step ) {
         const bool was_on_craft = activity_targets_loc( get_avatar(), loc );
+        // A liquid result has no non-interactive home: auto-finalizing pops a pour
+        // prompt while the player is away.  Park for explicit collection.  NPCs
+        // finalize silently (handle_npc_liquid).
+        const bool crafter_is_avatar = craft.get_crafter_id() == get_avatar().getID();
+        if( crafter_is_avatar && recipe_result_is_liquid( rec ) ) {
+            park_craft_for_collection( craft );
+            if( !was_on_craft ) {
+                fire_step_complete_distraction( completion_msg, flavor_msg, loc );
+            }
+            return;
+        }
         finalize_passive_craft( craft, loc );
         if( !was_on_craft ) {
             fire_step_complete_distraction( completion_msg, flavor_msg, loc );
@@ -1669,6 +1712,16 @@ void craft_resolve_overdue_passive( item &craft, time_point now, item_location &
     }
 }
 
+void craft_collect_finalized( item_location &loc )
+{
+    item *craft = loc.get_item();
+    if( craft == nullptr || !craft->is_craft() || !craft->is_awaiting_collection() ) {
+        return;
+    }
+    craft->set_awaiting_collection( false );
+    finalize_passive_craft( *craft, loc );
+}
+
 void craft_stamp_passive_entry( item &craft, const Character &crafter, time_point now,
                                 const item_location &loc )
 {
@@ -1714,11 +1767,24 @@ void craft_stamp_passive_entry( item &craft, const Character &crafter, time_poin
     craft.set_passive_started_at( entry_time );
     craft.set_ready_at( entry_time + time_duration::from_moves( step_moves ) );
     if( cur_step.max_time.has_value() ) {
-        time_duration fail_dur = *cur_step.max_time;
-        if( cur_step.grace_period.has_value() ) {
-            fail_dur += *cur_step.grace_period;
-        }
-        craft.set_fail_at( entry_time + fail_dur );
+        const int batch = craft.get_making_batch_size();
+        const time_duration raw_max = *cur_step.max_time;
+        const time_duration raw_fail = raw_max + cur_step.grace_period.value_or( 0_turns );
+        // Scale max_time+grace by batch like ready_at, ignoring tool/prof
+        // speed.  One apply() call: linear setup offset is not distributive.
+        const int64_t fail_moves = static_cast<int64_t>( cur_step.batch_info.apply(
+                                       static_cast<double>( to_moves<int64_t>( raw_fail ) ), batch ) );
+        const int64_t max_moves = static_cast<int64_t>( cur_step.batch_info.apply(
+                                      static_cast<double>( to_moves<int64_t>( raw_max ) ), batch ) );
+        time_point fail_pt = entry_time + time_duration::from_moves( fail_moves );
+        // Keep ruin strictly after completion; grace window is the marginal
+        // scaled difference, or a floor when there is no grace_period.
+        const int64_t grace_moves = fail_moves - max_moves;
+        const time_duration min_window = grace_moves > 0
+                                         ? time_duration::from_moves( grace_moves )
+                                         : 1_turns;
+        fail_pt = std::max( fail_pt, craft.get_ready_at() + min_window );
+        craft.set_fail_at( fail_pt );
     }
     if( plan.choice == step_choice::set_timer && plan.alarm_offset.has_value() ) {
         craft.set_alarm_at( entry_time + *plan.alarm_offset );
@@ -3272,7 +3338,7 @@ Character::select_tool_component( const std::vector<tool_comp> &tools, int batch
             if( map_inv.has_charges( type, count ) ) {
                 map_has.push_back( *it );
             }
-            // Needed for tools that can have power in a different location, such as a UPS.
+            // Needed for tools that can have power in a different location, such as a power bank.
             // Will only populate if no other options were found.
             if( player_inv && player_has.size() + map_has.size() == 0 &&
                 crafting_inventory().has_charges( type, count ) ) {
@@ -3688,7 +3754,7 @@ void Character::consume_tools( map &m, const comp_selection<tool_comp> &tool, in
         use_charges( tool.comp.type, quantity );
     } else if( tool.use_from == usage_from::map ) {
         m.use_charges( origin, radius, tool.comp.type, quantity, return_true<item>, bcp );
-        // Map::use_charges() does not handle UPS charges.
+        // Map::use_charges() does not handle power bank charges.
         if( quantity > 0 ) {
             use_charges( tool.comp.type, quantity, radius );
         }
@@ -3711,7 +3777,7 @@ void Character::consume_tools( map &m, const comp_selection<tool_comp> &tool, in
     }
     if( tool.use_from == usage_from::map || tool.use_from == usage_from::both ) {
         m.use_charges( reachable_pts, tool.comp.type, quantity, return_true<item>, bcp );
-        // Map::use_charges() does not handle UPS charges.
+        // Map::use_charges() does not handle power bank charges.
         if( quantity > 0 ) {
             m.consume_ups( reachable_pts, units::from_kilojoule( static_cast<std::int64_t>( quantity ) ) );
         }

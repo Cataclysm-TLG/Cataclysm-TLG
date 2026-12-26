@@ -492,7 +492,8 @@ enum class read_condition_result {
     NEED_GLASSES = 1 << 5,
     TOO_DARK = 1 << 6,
     MORALE_LOW = 1 << 7,
-    BLIND = 1 << 8
+    BLIND = 1 << 8,
+    PLAYING_INSTRUMENT = 1 << 9
 };
 
 template<>
@@ -702,12 +703,14 @@ class Character : public Creature, public visitable
         std::vector<speed_bonus_effect> get_speed_bonus_effects() const;
         int get_speed() const override;
         int get_enchantment_speed_bonus() const;
-        // Strength modified by limb lifting score
+        // Strength modified by limb lifting score.
         int get_arm_str() const;
         // Perception modified by vision score (or NV, if it's dark).
         int get_vision_per() const;
-        // Defines distance from which CAMOUFLAGE mobs are visible
+        // Defines distance from which CAMOUFLAGE mobs are visible.
         int spot_check() const override;
+        // Gets throwing skill modified by posture,
+        float throwing_skill_adjusted() const;
 
         // Penalty modifiers applied for ranged attacks due to low stats
         int ranged_dex_mod() const;
@@ -2278,7 +2281,7 @@ class Character : public Creature, public visitable
          */
         std::vector<item_location> find_reloadables();
         /**
-         * Counts ammo and UPS charges (lower of) for a given gun on the character.
+         * Counts ammo and power bank charges (lower of) for a given gun on the character.
          */
         int ammo_count_for( const item_location &gun ) const;
 
@@ -2318,9 +2321,10 @@ class Character : public Creature, public visitable
         int item_reload_cost( const item &it, const item &ammo, int qty ) const;
 
         projectile thrown_item_projectile( const item &thrown ) const;
-        int thrown_item_adjusted_damage( const item &thrown ) const;
-        // calculates the total damage possible from a thrown item, without resistances and such.
-        int thrown_item_total_damage_raw( const item &thrown ) const;
+
+        /** Returns bonus bash damage on an item thrown by this character. */
+        float thrown_item_bonus_damage( const item &thrown, bool railgun = false ) const;
+
         /** Maximum thrown range with a given item, taking all active effects into account. */
         int throw_range( const item & ) const;
         /** Maximum thrown range with a given item, taking all active effects into account. */
@@ -3096,15 +3100,15 @@ class Character : public Creature, public visitable
         bool use_charges_if_avail( const itype_id &it, int quantity );
 
         /**
-        * Available ups from all sources
-        * Sum of mech, bionic UPS and UPS
-        * @return amount of UPS available
+        * Available power banks from all sources
+        * Sum of mech, bionic, and power banks
+        * @return amount of power banks available
         */
         units::energy available_ups() const;
 
         /**
-        * Consume UPS charges.
-        * Consume order: mech, Bionic UPS, UPS.
+        * Consume power bank charges.
+        * Consume order: mech, Bionics, power bank.
         * @param qty amount of energy to consume. Is rounded down to kJ precision. Do not use negative values.
         * @return Actual amount of energy consumed
         */

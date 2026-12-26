@@ -1283,7 +1283,7 @@ class map
         /** Keeps bashing a square until there is no more furniture */
         void destroy_furn( const tripoint_bub_ms &, bool silent = false );
         void crush( const tripoint_bub_ms &p );
-        void shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
+        bool shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
                     bool hit_items, double dispersion );
         /** Checks if a square should collapse, returns the X for the one_in(X) collapse chance */
         int collapse_check( const tripoint_bub_ms &p ) const;
@@ -1372,6 +1372,7 @@ class map
         map_stack i_at( const point_bub_ms &p ) {
             return i_at( tripoint_bub_ms( p, abs_sub.z() ) );
         }
+        // Gets liquids from water sources where they are considered infinite, e.g. "shallow water" but not a toilet with finite_water_source.
         item liquid_from( const tripoint_bub_ms &p ) const;
         void i_clear( const tripoint_bub_ms &p );
         void i_clear( const point_bub_ms &p ) {
@@ -1500,9 +1501,9 @@ class map
                                              const std::function<bool( const item & )> &filter );
 
         /**
-        * Consume UPS from UPS sources from area centered at origin.
+        * Consume power from power banks from area centered at origin.
         * @param origin the position of player
-        * @param range how far the UPS can be used from
+        * @param range how far the power bank can be used from
         * @param qty amount of energy to consume. Is rounded down to kJ precision. Do not use negative values.
         * @return Actual amount of energy consumed
         */

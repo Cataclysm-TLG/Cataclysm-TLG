@@ -1032,6 +1032,11 @@
   },
   {
     "type": "construction_group",
+    "id": "install_glass_onto_barred_window_frame",
+    "name": "Install Glass Onto Barred Window Frame"
+  },
+  {
+    "type": "construction_group",
     "id": "jackhammer_resin_cage",
     "name": "Jackhammer Resin Cage"
   },
@@ -1178,12 +1183,12 @@
   {
     "type": "construction_group",
     "id": "place_glass_fridge",
-    "name": "Place Single Glass Door Fridge"
+    "name": "Place Drink Fridge"
   },
   {
     "type": "construction_group",
     "id": "place_glass_fridge_double",
-    "name": "Place Double Glass Door Fridge"
+    "name": "Place Heavy-Duty Drink Fridge"
   },
   {
     "type": "construction_group",
@@ -1223,12 +1228,12 @@
   {
     "type": "construction_group",
     "id": "place_glass_freezer",
-    "name": "Place Glass Door Freezer"
+    "name": "Place Display Freezer"
   },
   {
     "type": "construction_group",
     "id": "place_display_freezer",
-    "name": "Place Display Freezer"
+    "name": "Place Display Chest Freezer"
   },
   {
     "type": "construction_group",
@@ -1728,7 +1733,7 @@
   {
     "type": "construction_group",
     "id": "remove_glass_door",
-    "name": "Remove glass door"
+    "name": "Remove Glass Door"
   },
   {
     "type": "construction_group",

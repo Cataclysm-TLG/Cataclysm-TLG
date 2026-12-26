@@ -143,13 +143,11 @@ ret_val<void> Character::can_wear( const item &it, bool with_equip_change ) cons
         }
     }
 
-    if( has_trait( trait_WOOLALLERGY ) && ( it.made_of( material_wool ) ||
-                                            it.has_own_flag( flag_wooled ) ) ) {
+    if( has_trait( trait_WOOLALLERGY ) && ( it.made_of( material_wool ) ) ) {
         return ret_val<void>::make_failure( _( "Can't wear that, it's made of wool!" ) );
     }
 
     if( has_trait( trait_VEGAN ) && ( it.made_of( material_leather ) ||
-                                      it.has_own_flag( flag_ANIMAL_PRODUCT ) ||
                                       it.made_of( material_fur ) ||
                                       it.made_of( material_wool ) ||
                                       it.made_of( material_chitin ) ||

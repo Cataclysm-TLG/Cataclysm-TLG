@@ -593,7 +593,7 @@ std::optional<int> iuse::ecig( Character *p, item *it, const tripoint_bub_ms & )
         p->add_msg_if_player( m_bad, _( "Your %s is out of battery." ), it->tname() );
         return std::nullopt;
     }
-    item *liquid = it->get_contents().get_item_with( []( const item &contained ) {
+    item *liquid = it->get_contents().get_item_with( []( const item & contained ) {
         return contained.typeId() == itype_nicotine_liquid;
     } );
 
@@ -4486,7 +4486,8 @@ std::optional<int> iuse::hacksaw( Character *p, item *it, const tripoint_bub_ms 
     query += "\n";
     query += _( "Time to complete: " );
     int required_moves = p->activity.moves_left;
-    add_msg_debug( debugmode::DF_ACTIVITY, "iuse hacksaw required_moves: %d.", required_moves );
+    add_msg_debug( debugmode::DF_ACTIVITY,
+                   "iuse hacksaw required_moves before exertion and speed adjustment: %d.", required_moves );
 
     // We must exceed 15x the number of minutes required for the terrain/furniture.
     if( it->has_quality( qual_SAW_M ) && it->get_quality( qual_SAW_M ) * 90000 < required_moves ) {
@@ -4497,7 +4498,7 @@ std::optional<int> iuse::hacksaw( Character *p, item *it, const tripoint_bub_ms 
 
     const float weary_mult = p->exertion_adjusted_move_multiplier( p->activity.exertion_level() );
     time_duration required_time = time_duration::from_turns( required_moves * weary_mult /
-                                  p->get_speed() );
+                                  ( p->get_speed() / 100.f ) );
     const std::string time_string = colorize( to_string( required_time, true ), c_light_gray );
     query += time_string;
 
@@ -8088,6 +8089,9 @@ static item *wield_before_use( Character *const p, item *const it, const std::st
 
 std::optional<int> iuse::craft( Character *p, item *it, const tripoint_bub_ms & )
 {
+    if( p->controlling_vehicle ) {
+        return std::nullopt;
+    }
     if( p->cant_do_mounted() ) {
         return std::nullopt;
     }
@@ -8109,6 +8113,10 @@ std::optional<int> iuse::craft( Character *p, item *it, const tripoint_bub_ms & 
         return std::nullopt;
     }
     it = craft_loc.get_item();
+    if( it->is_awaiting_collection() ) {
+        craft_collect_finalized( craft_loc );
+        return 0;
+    }
     const recipe &rec = it->get_making();
     std::optional<std::vector<attention_plan>> chosen;
     if( rec.has_remaining_attention_steps( it->get_current_step() ) && p->is_avatar() ) {

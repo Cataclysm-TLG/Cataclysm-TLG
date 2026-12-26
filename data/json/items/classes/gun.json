@@ -27,6 +27,7 @@
     "subtypes": [ "GUN" ],
     "range": 5,
     "name": { "str": "base SMG" },
+    "extend": { "flags": [ "HOLSTER_LARGE" ] },
     "skill": "smg"
   },
   {
@@ -70,6 +71,7 @@
     "range": 3,
     "//": "default handling for anything without a stock",
     "handling": 10,
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
     "valid_mod_locations": [
       [ "barrel", 1 ],
       [ "brass catcher", 1 ],
@@ -130,7 +132,7 @@
     "subtypes": [ "GUN" ],
     "name": { "str": "revolver" },
     "//proportional": { "reload": 0.7 },
-    "extend": { "flags": [ "RELOAD_ONE", "RELOAD_EJECT", "NEVER_JAMS", "EASY_CLEAN" ] },
+    "extend": { "flags": [ "RELOAD_ONE", "RELOAD_EJECT", "NEVER_JAMS", "EASY_CLEAN", "HOLSTER_SMALL" ] },
     "//": "Revolvers exclude the muzzle location preventing installation of suppressors",
     "faults": [ { "fault": "fault_gun_blackpowder" }, { "fault": "fault_gun_dirt" } ],
     "valid_mod_locations": [
@@ -151,7 +153,7 @@
     "name": { "str": "cap & ball revolver" },
     "reload": 150,
     "range": 2,
-    "extend": { "flags": [ "RELOAD_ONE", "NO_UNLOAD", "EASY_CLEAN", "SINGLE_ACTION" ] },
+    "extend": { "flags": [ "RELOAD_ONE", "NO_UNLOAD", "EASY_CLEAN", "SINGLE_ACTION", "HOLSTER_SMALL" ] },
     "//": "Slower reloads, no unloading.  Base, unskilled person should take 1.5 seconds per chamber.  No underbarrel mods, that's where the ram goes.",
     "valid_mod_locations": [ [ "barrel", 1 ], [ "grip", 1 ], [ "stock", 1 ], [ "rail mount", 1 ], [ "sights mount", 1 ] ],
     "faults": [ { "fault": "fault_gun_blackpowder" }, { "fault": "fault_gun_dirt" } ]
@@ -162,7 +164,7 @@
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "name": { "str": "base rifle" },
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "range": 7,
     "skill": "rifle",
     "valid_mod_locations": [
@@ -248,7 +250,7 @@
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "name": { "str": "base shotgun" },
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "skill": "shotgun",
     "range": 4,
     "ammo": [ "shot" ],
@@ -273,7 +275,7 @@
     "subtypes": [ "GUN" ],
     "name": { "str": "pump-action shotgun" },
     "reload_noise": "chuk chuk.",
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "PUMP_ACTION", "PUMP_RAIL" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "PUMP_ACTION", "PUMP_RAIL", "HOLSTER_LARGE" ],
     "faults": [ { "fault": "fault_gun_blackpowder" }, { "fault": "fault_gun_dirt" } ]
   },
   {

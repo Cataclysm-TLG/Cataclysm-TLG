@@ -30,7 +30,7 @@
       [ "stock accessory", 1 ],
       [ "stock", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "melee_damage": { "bash": 12 }
   },
   {
@@ -65,7 +65,7 @@
       [ "stock", 1 ]
     ],
     "weapon_category": [ "AUTOMATIC_PISTOLS" ],
-    "flags": [ "NO_TURRET" ],
+    "flags": [ "NO_TURRET", "HOLSTER_LARGE", "HOLSTER_SMALL" ],
     "pocket_data": [
       {
         "pocket_type": "MAGAZINE_WELL",
@@ -116,6 +116,8 @@
     "range": -6,
     "dispersion": 300,
     "durability": 6,
+    "delete": { "flags": [ "HOLSTER_LARGE", "FIRE_TWOHAND" ] },
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
     "weapon_category": [ "AUTOMATIC_PISTOLS" ],
     "min_cycle_recoil": 1350,
     "valid_mod_locations": [
@@ -248,7 +250,7 @@
       [ "stock", 1 ]
     ],
     "melee_damage": { "bash": 12 },
-    "flags": [ "FIRE_TWOHAND" ]
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ]
   },
   {
     "id": "scar_l",
@@ -479,7 +481,7 @@
       [ "stock", 1 ],
       [ "grip", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "melee_damage": { "bash": 12 }
   },
   {
@@ -522,7 +524,7 @@
       [ "stock", 1 ],
       [ "grip", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "melee_damage": { "bash": 12 }
   },
   {
@@ -547,7 +549,7 @@
       }
     ],
     "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "AUTO", "auto", 4 ] ],
-    "flags": [ "FIRE_TWOHAND" ]
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ]
   },
   {
     "id": "m231pfw",
@@ -631,6 +633,8 @@
     "color": "dark_gray",
     "ammo": [ "223" ],
     "skill": "pistol",
+    "delete": { "flags": [ "HOLSTER_LARGE", "FIRE_TWOHAND" ] },
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
     "weapon_category": [ "AUTOMATIC_PISTOLS" ],
     "range": -6,
     "dispersion": 380,
@@ -880,6 +884,7 @@
     "dispersion": 240,
     "durability": 7,
     "min_cycle_recoil": 1350,
+    "extend": { "flags": [ "HOLSTER_LARGE" ] },
     "valid_mod_locations": [
       [ "barrel", 1 ],
       [ "bore", 1 ],
@@ -929,7 +934,7 @@
       [ "stock accessory", 2 ],
       [ "underbarrel", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND" ],
+    "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ],
     "pocket_data": [
       {
         "pocket_type": "MAGAZINE_WELL",
@@ -1056,7 +1061,7 @@
       [ "stock", 1 ],
       [ "grip", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "EASY_CLEAN", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "melee_damage": { "bash": 10 }
   },
   {

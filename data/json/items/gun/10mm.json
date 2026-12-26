@@ -325,29 +325,18 @@
     "looks_like": "TDI",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
-    "//": [
-      "Yes, I know it's not really a glock smg.",
-      "It takes glock magazines, and it's own special one that I am also renaming to a glock magazine",
-      "so, I'm calling it a glock smg."
-    ],
-    "name": { "str": "Glock submachine gun" },
-    "description": "A submachine gun chambered in 10mm, accepting Glock magazines.",
-    "variant_type": "gun",
-    "variants": [
-      {
-        "id": "TDI_10",
-        "name": { "str": "KRISS Vector SDP pistol" },
-        "description": "The Vector SDP is a delayed blowback \"pistol\" with a unique, downward reciprocating bolt that helps combat muzzle climb.  This one is chambered in 10mm Auto."
-      }
-    ],
+    "name": { "str": "KRISS Vector SDP pistol" },
+    "description": "The Vector SDP is a delayed blowback \"pistol\" with a unique, downward reciprocating bolt that helps combat muzzle climb.",
     "weight": "2867 g",
     "volume": "4386 ml",
     "longest_side": "429 mm",
     "price": "1429 USD",
     "price_postapoc": "23 USD",
     "skill": "pistol",
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
     "ammo": [ "10mm" ],
     "min_cycle_recoil": 675,
+    "flags": [ "HOLSTER_SMALL" ],
     "weapon_category": [ "AUTOMATIC_PISTOLS" ],
     "modes": [ [ "DEFAULT", "semi-auto", 1 ] ],
     "valid_mod_locations": [ [ "barrel", 1 ], [ "mechanism", 2 ], [ "muzzle", 1 ], [ "rail", 1 ], [ "sights", 1 ], [ "stock mount", 1 ] ],
@@ -359,17 +348,8 @@
     "looks_like": "m1911_10",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
-    "name": { "str": "double-stack 10mm 1911 pistol" },
-    "description": "An updated version of the M1911 pistol, chambered in 10mm Auto, that uses double-stack magazines for greater capacity.",
-    "variant_type": "gun",
-    "variants": [
-      {
-        "id": "STI_DS_10",
-        "name": { "str": "STI Tactical 2011 DS pistol" },
-        "description": "A next-gen model of the venerable 1911, ready to win World War Z.  Modernized and manufactured by Staccato, sporting a double-stack magwell, sleek solid-steel frame, and ergonomic grip; favored by certain dog-loving assassins.  This model is chambered in 10mm Auto.",
-        "weight": 1
-      }
-    ],
+    "name": { "str": "STI Tactical 2011 DS pistol" },
+    "description": "A next-gen model of the venerable 1911, ready to win World War Z.  Modernized and manufactured by Staccato, sporting a double-stack magwell, sleek solid-steel frame, and ergonomic grip; favored by certain dog-loving assassins.  This model is chambered in 10mm Auto.",
     "weight": "1191 g",
     "volume": "430 ml",
     "longest_side": "231 mm",

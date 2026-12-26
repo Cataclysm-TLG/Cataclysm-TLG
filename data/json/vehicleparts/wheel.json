@@ -219,7 +219,7 @@
     "categories": [ "movement" ],
     "color": "dark_gray",
     "durability": 200,
-    "description": "A wheel.",
+    "description": "A wheel sized for a standard automobile, consisting of a rubber tire fitted over a steel rim.",
     "damage_modifier": 50,
     "wheel_offroad_rating": 0.35,
     "breaks_into": [
@@ -243,6 +243,7 @@
     "copy-from": "wheel",
     "type": "vehicle_part",
     "name": { "str": "racing slick" },
+    "description": "A wheel sized for a standard automobile, consisting of a rubber tire fitted over a steel rim.  Its tread is much smoother than a standard tire, resulting in increased performance on smooth surfaces and significantly worse offroad capability.",
     "item": "wheel_slick",
     "wheel_offroad_rating": 0.2,
     "wheel_terrain_modifiers": { "FLAT": [ 0, 5 ], "ROAD": [ 0, 2 ] },
@@ -660,7 +661,7 @@
     "categories": [ "movement" ],
     "color": "dark_gray",
     "durability": 400,
-    "description": "A wide wheel that provides more traction and better off-road performance.",
+    "description": "Sized for a standard automobile, this wheel is a bit wider than normal to better grip the road at a minor cost to fuel economy.",
     "damage_modifier": 50,
     "wheel_offroad_rating": 0.4,
     "breaks_into": [
@@ -685,6 +686,7 @@
     "copy-from": "wheel_wide",
     "type": "vehicle_part",
     "name": { "str": "off-road wide wheel" },
+    "description": "Sized for a standard automobile, this wheel's extra width, thich rubber, and deep grooves give it great traction and resistance to damage from offroading at significant cost to fuel economy.",
     "item": "wheel_wide_or",
     "wheel_offroad_rating": 0.7,
     "wheel_terrain_modifiers": { "FLAT": [ 0, 3 ], "ROAD": [ 0, 1 ] },

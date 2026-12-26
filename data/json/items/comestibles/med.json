@@ -389,6 +389,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "comestible_type": "MED",
     "name": { "str_sp": "naloxone" },
+    "looks_like": "inhaler",
     "description": "A small plastic device with a nozzle on one end and a plunger on the other.  The drug inside can be administered nasally to rapidly reverse and block the effect of opioids, which could save someone's life during an overdose.",
     "weight": "70 g",
     "volume": "80 ml",

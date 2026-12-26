@@ -95,6 +95,13 @@
       "effect": [
         { "npc_add_effect": "infection", "duration": "PERMANENT" },
         "assign_guard",
+        {
+          "npc_consume_item_sum": [
+            { "item": "antibiotics", "amount": 100 },
+            { "item": "strong_antibiotic", "amount": 100 },
+            { "item": "panacea", "amount": 100 }
+          ]
+        },
         { "clear_npc_rule": "investigate_noises" }
       ]
     },

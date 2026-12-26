@@ -30,7 +30,7 @@
     "id": "t_railroad_track",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -49,6 +49,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -60,7 +64,7 @@
     "id": "t_railroad_track_h",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -82,6 +86,10 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
     "connect_groups": "RAIL",
     "connects_to": "RAIL",
     "flags": [ "RAIL", "TRANSPARENT" ]
@@ -90,7 +98,7 @@
     "id": "t_railroad_track_v",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -109,6 +117,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -128,7 +140,7 @@
     "id": "t_railroad_track_d",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -147,6 +159,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -158,7 +174,7 @@
     "id": "t_railroad_track_d1",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -180,6 +196,10 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
     "connect_groups": "RAIL",
     "connects_to": "RAIL",
     "flags": [ "RAIL", "TRANSPARENT" ]
@@ -188,7 +208,7 @@
     "id": "t_railroad_track_d2",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -207,6 +227,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -314,7 +338,7 @@
     "id": "t_railroad_track_on_tie",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -336,6 +360,10 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
     "connect_groups": "RAIL",
     "connects_to": "RAIL",
     "flags": [ "RAIL", "TRANSPARENT" ]
@@ -344,7 +372,7 @@
     "id": "t_railroad_track_h_on_tie",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -363,6 +391,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -384,7 +416,7 @@
     "id": "t_railroad_track_v_on_tie",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -406,6 +438,10 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
     "connect_groups": "RAIL",
     "connects_to": "RAIL",
     "flags": [ "RAIL", "TRANSPARENT" ]
@@ -414,7 +450,7 @@
     "id": "t_railroad_track_d_on_tie",
     "type": "terrain",
     "name": "railroad track",
-    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.  You could probably reclaim lengths of the track itself with a metalcutting tool like a hacksaw.",
+    "description": "Trains used to chug along on these.  These rail tracks stand unused in the face of the Cataclysm.  A crosstie sits underneath, supporting the rails.",
     "symbol": "X",
     "color": "cyan",
     "move_cost": 3,
@@ -433,6 +469,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -664,6 +704,10 @@
     "hacksaw": {
       "result": "t_rock_floor",
       "duration": "40 minutes",
+      "message": "You finish cutting the metal.",
+      "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
+    },
+    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },

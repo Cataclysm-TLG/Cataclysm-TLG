@@ -1375,6 +1375,8 @@ bool npc::can_read( const item &book, std::vector<std::string> &fail_reasons )
     // Check for conditions that disqualify us
     if( condition & read_condition_result::ILLITERATE ) {
         fail_reasons.emplace_back( _( "I can't read!" ) );
+    } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+        fail_reasons.emplace_back( _( "I'm trying to play an instrument here." ) );
     } else if( condition & read_condition_result::NEED_GLASSES ) {
         fail_reasons.emplace_back( _( "I can't read without my glasses." ) );
     } else if( condition & read_condition_result::TOO_DARK ) {
@@ -1990,7 +1992,11 @@ void npc::decide_needs()
     }
 
     const item &weap = weapon ? *weapon : null_item_reference();
-    needrank[need_weapon] = weapon_value( weap );
+    if( !weap.is_null() ) {
+        needrank[need_weapon] = weapon_value( weap );
+    } else {
+        needrank[need_weapon] = unarmed_value();
+    }
     needrank[need_food] = 15 - get_hunger();
     needrank[need_drink] = 15 - get_thirst();
     cache_visit_items_with( "is_food", &item::is_food, [&]( const item & it ) {
@@ -2382,7 +2388,7 @@ double npc::value( const item &it, double market_price ) const
     float ret = 1;
     if( it.is_maybe_melee_weapon() || it.is_gun() ) {
         // todo: remove when weapon_value takes an item_location.
-        double wield_val = weapon ? weapon_value( *weapon ) : weapon_value( null_item_reference() );
+        double wield_val = weapon ? weapon_value( *weapon ) : unarmed_value();
         double weapon_val = weapon_value( it ) - wield_val;
 
         if( weapon_val > 0 ) {
@@ -3088,6 +3094,7 @@ void npc::reboot()
     ai_cache.stuck = 0;
     ai_cache.guard_pos = std::nullopt;
     ai_cache.my_weapon_value = 0;
+    ai_cache.my_unarmed_value = 0;
     ai_cache.friends.clear();
     ai_cache.dangerous_explosives.clear();
     ai_cache.threat_map.clear();

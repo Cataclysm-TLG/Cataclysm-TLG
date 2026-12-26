@@ -90,7 +90,7 @@
       [ "underbarrel mount", 1 ]
     ],
     "clip_size": 6,
-    "extend": { "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "EASY_CLEAN", "LEVER_ACTION" ] },
+    "extend": { "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "EASY_CLEAN", "LEVER_ACTION", "HOLSTER_LARGE" ] },
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 6 } } ],
     "melee_damage": { "bash": 10 }
   },
@@ -413,7 +413,7 @@
     "relative": { "weight": "625 g", "volume": "360 ml", "price": "50 USD" },
     "barrel_volume": "720 ml",
     "valid_mod_locations": [ [ "sling", 1 ], [ "sights mount", 1 ] ],
-    "extend": { "flags": [ "FIRE_TWOHAND", "RELOAD_ONE" ] },
+    "extend": { "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "HOLSTER_LARGE" ] },
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 2 } } ]
   },
   {
@@ -438,7 +438,7 @@
     "barrel_volume": "360 ml",
     "barrel_length": "600 mm",
     "valid_mod_locations": [ [ "sling", 1 ], [ "sights mount", 1 ] ],
-    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "RELOAD_EJECT", "EASY_CLEAN" ],
+    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "RELOAD_EJECT", "EASY_CLEAN", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 1 } } ],
     "melee_damage": { "bash": 12 }
   },
@@ -588,7 +588,7 @@
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "name": { "str": "Remington 870 MCS shotgun" },
-    "description": "This shotgun has a short barrel and no stock, and is set up for breaching doors.  It is small enough to carry as a secondary weapon, but has fairly unpleasant recoil and no sights.",
+    "description": "This shotgun has a short barrel and no stock, and is set up for breaching doors.  It is small enough to carry as a sidearm, but has fairly unpleasant recoil and no sights.",
     "weight": "2812 g",
     "volume": "1284 ml",
     "longest_side": "53 cm",
@@ -602,6 +602,8 @@
     "clip_size": 4,
     "price": "538 USD",
     "price_postapoc": "22 USD 50 cent",
+    "delete": { "flags": [ "HOLSTER_LARGE", "FIRE_TWOHAND" ] },
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
     "barrel_volume": "0 ml",
     "valid_mod_locations": [
       [ "barrel", 1 ],
@@ -670,7 +672,7 @@
     "reload": 200,
     "barrel_volume": "360 ml",
     "valid_mod_locations": [ [ "sling", 1 ], [ "sights mount", 1 ] ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "RELOAD_EJECT", "NEVER_JAMS", "EASY_CLEAN" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "RELOAD_EJECT", "NEVER_JAMS", "EASY_CLEAN", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 6 } } ],
     "melee_damage": { "bash": 12 }
   },
@@ -734,7 +736,7 @@
       [ "rail mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "extend": { "flags": [ "FIRE_TWOHAND", "RELOAD_ONE" ] },
+    "extend": { "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "HOLSTER_LARGE" ] },
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 2 } } ]
   },
   {
@@ -769,7 +771,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "RELOAD_EJECT", "EASY_CLEAN" ],
+    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "RELOAD_EJECT", "EASY_CLEAN", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 1 } } ],
     "melee_damage": { "bash": 12 }
   },
@@ -807,7 +809,7 @@
       [ "stock", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "RELOAD_EJECT", "NEVER_JAMS" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "RELOAD_EJECT", "NEVER_JAMS", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 12 } } ],
     "melee_damage": { "bash": 8 }
   },
@@ -843,7 +845,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 15 } } ],
     "melee_damage": { "bash": 12 }
   },
@@ -901,6 +903,8 @@
     "clip_size": 6,
     "reload": 120,
     "skill": "pistol",
+    "delete": { "flags": [ "HOLSTER_LARGE", "FIRE_TWOHAND" ] },
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
     "modes": [ [ "DEFAULT", "single", 1 ] ],
     "valid_mod_locations": [
       [ "barrel", 1 ],
@@ -913,7 +917,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NO_TURRET", "LEVER_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 6 } } ],
     "melee_damage": { "bash": 8 }
   },
@@ -948,7 +952,7 @@
       [ "underbarrel mount", 1 ]
     ],
     "default_mods": [ "sword_bayonet" ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 6 } } ],
     "melee_damage": { "bash": 11 }
   },
@@ -988,7 +992,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "NO_TURRET", "RELOAD_ONE" ],
+    "flags": [ "FIRE_TWOHAND", "NO_TURRET", "RELOAD_ONE", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 4 } } ]
   },
   {
@@ -1027,7 +1031,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "NO_TURRET", "RELOAD_ONE" ],
+    "flags": [ "FIRE_TWOHAND", "NO_TURRET", "RELOAD_ONE", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 4 } } ]
   },
   {
@@ -1113,7 +1117,7 @@
     "reload": 600,
     "modes": [ [ "DEFAULT", "single", 1 ] ],
     "valid_mod_locations": [ [ "sling", 1 ], [ "sights mount", 1 ] ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_EJECT", "EASY_CLEAN", "NO_TURRET" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_EJECT", "EASY_CLEAN", "NO_TURRET", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "shot": 1 } } ],
     "melee_damage": { "bash": 8 }
   },
