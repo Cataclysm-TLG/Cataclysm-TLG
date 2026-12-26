@@ -3486,7 +3486,7 @@ void npc::on_load( map *here )
     const time_duration dt = std::min( calendar::turn - last_updated, dt_cap );
     const time_duration interval = dt > 2_days ? 8_hours : 30_minutes;
 
-    // !!!!!! FIXME: Take available antibiotics or fungals as needed, heal wounds, mend bones
+    // !!!!!! FIXME: Take available antibiotics or fungals as needed, heal wounds, mend bones.
     
     last_updated = calendar::turn;
     time_point cur = calendar::turn - dt;
