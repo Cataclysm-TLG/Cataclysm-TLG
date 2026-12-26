@@ -24,7 +24,8 @@
     },
     "valid_mod_locations": [ [ "mechanism", 2 ], [ "sling", 1 ], [ "underbarrel mount", 1 ] ],
     "to_hit": { "grip": "solid", "length": "short", "surface": "any", "balance": "uneven" },
-    "delete": { "flags": [ "FIRE_TWOHAND" ] },
+    "extend": { "flags": [ "HOLSTER_SMALL" ] },
+    "delete": { "flags": [ "FIRE_TWOHAND", "HOLSTER_LARGE" ] },
     "melee_damage": { "bash": 6 }
   },
   {

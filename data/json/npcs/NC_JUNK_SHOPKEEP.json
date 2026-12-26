@@ -206,7 +206,6 @@
       { "item": "permanent_marker", "prob": 20, "charges": [ 0, 500 ] },
       { "item": "forge", "prob": 1 },
       { "item": "char_forge", "prob": 1 },
-      { "item": "char_kiln", "prob": 1 },
       { "item": "crucible", "prob": 1 },
       { "item": "anvil", "prob": 2 },
       { "item": "apron_leather", "prob": 10 },

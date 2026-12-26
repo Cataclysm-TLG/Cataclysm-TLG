@@ -259,7 +259,7 @@
         { "item": "chem_home", "chance": 50, "repeat": [ 1, 2 ] },
         { "item": "camping", "chance": 10 }
       ],
-      "T": { "item": "SUS_toilet", "chance": 50, "repeat": [ 1, 3 ] },
+      "T": { "item": "SUS_toilet", "chance": 70, "repeat": [ 1, 3 ] },
       "S": [ { "item": "SUS_bathroom_sink", "chance": 50 }, { "item": "SUS_bathroom_medicine", "chance": 50 } ],
       "Y": { "item": "unisex_coat_rack", "chance": 35, "repeat": [ 1, 4 ] },
       "u": [ { "item": "SUS_pantry", "chance": 20 }, { "item": "cannedfood", "chance": 25, "repeat": [ 1, 2 ] } ]

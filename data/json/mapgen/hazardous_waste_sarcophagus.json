@@ -116,7 +116,7 @@
         "9": { "item": "cleaning", "chance": 85, "repeat": [ 1, 2 ] },
         "r": { "item": "trash_cart", "chance": 50 },
         "d": { "item": "office", "chance": 50 },
-        "&": { "item": "SUS_toilet", "chance": 50 },
+        "&": { "item": "SUS_toilet", "chance": 70 },
         "c": { "item": "office_supplies", "chance": 60 },
         "b": { "item": "lab_bookshelves", "chance": 60, "repeat": 2 },
         "l": { "item": "cleaning", "chance": 85, "repeat": 2 },
@@ -351,7 +351,7 @@
         "c": { "item": "office_supplies", "chance": 60 },
         "l": { "item": "cleaning", "chance": 60, "repeat": 2 },
         "F": { "item": "office_paper", "chance": 50 },
-        "&": { "item": "SUS_toilet", "chance": 50 },
+        "&": { "item": "SUS_toilet", "chance": 70 },
         "~": [
           { "item": "trash", "chance": 15 },
           { "item": "sewer", "chance": 15 },

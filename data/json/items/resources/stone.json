@@ -31,7 +31,7 @@
     "id": "flint",
     "copy-from": "rock_flaking",
     "name": { "str": "flint" },
-    "description": "A chunk of flint, the kind of rock that can make sparks if stuck against steel.  It chips in a semi-predictable way if struck, making it suitable for knapping itno edged tools."
+    "description": "A chunk of flint, the kind of rock that can make sparks if stuck against steel.  It chips in a semi-predictable way if struck, making it suitable for knapping into edged tools."
   },
   {
     "type": "ITEM",

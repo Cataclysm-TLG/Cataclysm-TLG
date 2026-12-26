@@ -35,7 +35,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 60 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -50,7 +51,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 60 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "carabiner pocket",
@@ -65,7 +67,8 @@
         "ripoff": 2,
         "description": "Attached with a carabiner or strap.",
         "activity_noise": { "volume": 8, "chance": 60 },
-        "transparent": true
+        "transparent": true,
+        "flag_restriction": [ "BELT_CLIP" ]
       },
       {
         "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",

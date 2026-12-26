@@ -765,7 +765,7 @@ bool is_in_menu()
 {
     // If the UI stack has more than 1 element, it usually means a menu is open
     // on top of the main game UI.
-    return ui_adaptor::ui_stack_size() > 1;
+    return ui_adaptor::ui_stack_size() > 2;
 }
 
 bool is_active()

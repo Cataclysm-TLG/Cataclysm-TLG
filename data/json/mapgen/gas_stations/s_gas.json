@@ -127,7 +127,7 @@
       "place_furniture": [ { "furn": "f_gas_tank", "x": 5, "y": 10 }, { "furn": "f_diesel_tank", "x": 18, "y": 10 } ],
       "vendingmachines": { "D": { "item_group": "vending_drink" }, "F": { "item_group": "vending_food" } },
       "items": {
-        "T": { "item": "SUS_toilet", "chance": 50 },
+        "T": { "item": "SUS_toilet", "chance": 70 },
         "l": { "item": "SUS_janitors_closet", "chance": 70 },
         "&": { "item": "trash_cart", "chance": 50 }
       },

@@ -33,7 +33,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "NO_TURRET", "LEVER_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "NO_TURRET", "LEVER_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "blrmag" ] } ],
     "melee_damage": { "bash": 12 }
   },
@@ -109,7 +109,7 @@
       [ "stock accessory", 1 ],
       [ "stock mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "EASY_CLEAN", "NO_TURRET" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "EASY_CLEAN", "NO_TURRET", "HOLSTER_LARGE" ],
     "pocket_data": [
       { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "3006": 5 }, "allowed_speedloaders": [ "3006_clip" ] }
     ],
@@ -185,7 +185,7 @@
     ],
     "clip_size": 4,
     "barrel_volume": "750 ml",
-    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NEVER_JAMS", "EASY_CLEAN", "NO_TURRET" ],
+    "flags": [ "FIRE_TWOHAND", "RELOAD_ONE", "NEVER_JAMS", "EASY_CLEAN", "NO_TURRET", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "3006": 4 } } ],
     "melee_damage": { "bash": 12 }
   },

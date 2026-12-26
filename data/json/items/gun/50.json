@@ -35,7 +35,7 @@
     ],
     "default_mods": [ "rifle_scope" ],
     "built_in_mods": [ "bipod", "muzzle_brake" ],
-    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS" ],
+    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "m107a1mag" ] } ],
     "melee_damage": { "bash": 12 }
   },
@@ -103,7 +103,7 @@
       [ "stock accessory", 1 ],
       [ "stock mount", 1 ]
     ],
-    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS" ],
+    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "as50mag" ] } ],
     "melee_damage": { "bash": 13 }
   },
@@ -144,7 +144,7 @@
     "barrel_volume": "1250 ml",
     "default_mods": [ "rifle_scope" ],
     "built_in_mods": [ "bipod", "muzzle_brake", "high_end_folding_stock" ],
-    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "tac50mag" ] } ],
     "melee_damage": { "bash": 12 }
   },
@@ -183,7 +183,7 @@
     "default_mods": [ "rifle_scope" ],
     "built_in_mods": [ "bipod", "muzzle_brake" ],
     "clip_size": 1,
-    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "RELOAD_EJECT", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION" ],
+    "flags": [ "FIRE_TWOHAND", "NEVER_JAMS", "RELOAD_EJECT", "EASY_CLEAN", "NO_TURRET", "BOLT_ACTION", "HOLSTER_LARGE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "50": 1 } } ],
     "melee_damage": { "bash": 12 }
   }

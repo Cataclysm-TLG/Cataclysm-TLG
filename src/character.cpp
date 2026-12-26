@@ -268,6 +268,7 @@ static const efftype_id effect_onfire( "onfire" );
 static const efftype_id effect_paincysts( "paincysts" );
 static const efftype_id effect_pre_conjunctivitis_bacterial( "pre_conjunctivitis_bacterial" );
 static const efftype_id effect_pre_conjunctivitis_viral( "pre_conjunctivitis_viral" );
+static const efftype_id effect_playing_instrument( "playing_instrument" );
 static const efftype_id effect_quadruped_full( "quadruped_full" );
 static const efftype_id effect_quadruped_half( "quadruped_half" );
 static const efftype_id effect_recover( "recover" );
@@ -4542,41 +4543,17 @@ std::pair<int, int> Character::climate_control_strength() const
     return { power_heat, power_chill };
 }
 
-std::map<bodypart_id, int> Character::get_wind_resistance( const std::map <bodypart_id,
-        std::vector<const item *>> &clothing_map ) const
+std::map<bodypart_id, int> Character::get_wind_resistance() const
 {
-
-    std::map<bodypart_id, int> ret;
-    for( const bodypart_id &bp : get_all_body_parts() ) {
-        ret.emplace( bp, 0 );
-    }
-    bool in_shell = has_active_mutation( trait_SHELL2 ) ||
-                    has_active_mutation( trait_SHELL3 );
-    // Your shell provides complete wind protection if you're inside it
-    if( in_shell ) { // NOLINT(bugprone-branch-clone)
+    std::map<bodypart_id, int> ret = worn.wind_resistance( *this );
+    const bool in_shell = has_active_mutation( trait_SHELL2 ) ||
+                          has_active_mutation( trait_SHELL3 );
+    // Your shell provides complete wind protection if you're inside it.
+    if( in_shell ) {
         for( std::pair<const bodypart_id, int> &this_bp : ret ) {
             this_bp.second = 100;
         }
-        return ret;
     }
-
-    for( const std::pair<const bodypart_id, std::vector<const item *>> &on_bp : clothing_map ) {
-        const bodypart_id &bp = on_bp.first;
-
-        int coverage = 0;
-        float totalExposed = 1.0f;
-        int penalty = 100;
-
-        for( const item *it : on_bp.second ) {
-            const item &i = *it;
-            penalty = 100 - i.wind_resist();
-            coverage = std::max( 0, i.get_coverage( bp ) - penalty );
-            totalExposed *= ( 1.0 - coverage / 100.0 ); // Coverage is between 0 and 1?
-        }
-
-        ret[bp] = 100 - totalExposed * 100;
-    }
-
     return ret;
 }
 
@@ -5924,7 +5901,7 @@ void Character::check_needs_extremes()
                         category = "emaciated";
                     } else if( get_kcal_percent() < 0.5f ) {
                         category = "malnourished";
-                    } else if( get_kcal_percent() < 0.8f ) {
+                    } else if( get_kcal_percent() < 0.75f ) {
                         category = "low_cal";
                     }
                 } else {
@@ -5934,7 +5911,7 @@ void Character::check_needs_extremes()
                         category = "empty_emaciated";
                     } else if( get_kcal_percent() < 0.5f ) {
                         category = "empty_malnourished";
-                    } else if( get_kcal_percent() < 0.8f ) {
+                    } else if( get_kcal_percent() < 0.75f ) {
                         category = "empty_low_cal";
                     }
                 }
@@ -7587,8 +7564,8 @@ bool Character::invoke_item( item *used, const std::string &method, const tripoi
         std::string it_name = used->tname();
         if( used->has_flag( flag_USE_UPS ) ) {
             add_msg_if_player( m_info,
-                               n_gettext( "Your %s needs %d charge from some UPS.",
-                                          "Your %s needs %d charges from some UPS.",
+                               n_gettext( "Your %s needs %d kJ from a power bank.",
+                                          "Your %s needs %d kJ from a power bank.",
                                           ammo_req ),
                                it_name, ammo_req );
         } else if( used->has_flag( flag_USES_BIONIC_POWER ) ) {
@@ -8442,7 +8419,6 @@ ret_val<void> Character::can_wield( const item &it ) const
         return ret_val<void>::make_failure(
                    _( "You can't wield this.  It looks like it has to be attached to a bionic." ) );
     }
-
     if( is_armed() && !can_unwield( weapon ).success() ) {
         return ret_val<void>::make_failure( _( "The %s prevents you from wielding the %s." ),
                                             weapname(), it.tname() );
@@ -8451,35 +8427,25 @@ ret_val<void> Character::can_wield( const item &it ) const
     bool item_twohand = it.has_flag( flag_ALWAYS_TWOHAND );
     bool missing_arms = !has_two_arms_lifting();
     bool two_handed = it.is_two_handed( *this );
-
-    if( two_handed &&
-        ( missing_arms || armor_restricts_hands ) ) {
-        if( armor_restricts_hands ) {
-            return ret_val<void>::make_failure(
-                       _( "Something you are wearing hinders the use of both hands." ) );
-        } else if( item_twohand ) {
-            return ret_val<void>::make_failure( _( "You can't wield the %s with only one arm." ),
-                                                it.tname() );
-        } else {
-            return ret_val<void>::make_failure( _( "You are too weak to wield the %s with only one arm." ),
-                                                it.tname() );
+    if( two_handed || item_twohand ) {
+        if( controlling_vehicle ) {
+            map &here = get_map();
+            const optional_vpart_position veh_part = here.veh_at( pos_abs() );
+            if( !veh_part.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) {
+                return ret_val<void>::make_failure( _( "You need both hands to wield the %s but are driving." ),
+                                                    it.tname() );
+            }
+        }
+        if( missing_arms || armor_restricts_hands ) {
+            if( armor_restricts_hands ) {
+                return ret_val<void>::make_failure(
+                           _( "Something you are wearing hinders the use of both hands." ) );
+            } else {
+                return ret_val<void>::make_failure( _( "You are too weak to wield the %s with only one good arm." ),
+                                                    it.tname() );
+            }
         }
     }
-    if( controlling_vehicle ) {
-        if( two_handed ) {
-            return ret_val<void>::make_failure( _( "You need both hands to wield the %s but are driving." ),
-                                                it.tname() );
-        }
-        if( armor_restricts_hands ) {
-            return ret_val<void>::make_failure(
-                       _( "Something you are wearing hinders the use of both hands." ) );
-        }
-        if( missing_arms || item_twohand ) {
-            return ret_val<void>::make_failure( _( "You can't wield your %s while driving." ),
-                                                it.tname() );
-        }
-    }
-
     return ret_val<void>::make_success();
 }
 
@@ -8699,7 +8665,6 @@ void Character::on_hit( map *here, Creature *source, bodypart_id bp_hit,
 
     const optional_vpart_position veh_part = here->veh_at( pos_abs() );
     bool in_skater_vehicle = in_vehicle && veh_part.part_with_feature( "SEAT_REQUIRES_BALANCE", false );
-
     if( ( worn_with_flag( flag_REQUIRES_BALANCE ) || in_skater_vehicle ) && !is_on_ground() &&
         !has_effect_with_flag( json_flag_LEVITATION ) ) {
         int rolls = 4;
@@ -8715,7 +8680,6 @@ void Character::on_hit( map *here, Creature *source, bodypart_id bp_hit,
         if( has_trait( trait_CLUMSY ) ) {
             rolls++;
         }
-
         if( stability_roll() < dice( rolls, 10 ) ) {
             if( !is_avatar() ) {
                 if( u_see ) {
@@ -10307,7 +10271,7 @@ std::list<item> Character::use_charges( const itype_id &what, int qty, const int
 
     } else if( what == itype_UPS ) {
         // Fairly sure that nothing comes here. But handle it anyways.
-        debugmsg( _( "This UPS use needs updating.  Create issue on github." ) );
+        debugmsg( _( "This power bank use needs updating.  Please report this bug." ) );
         consume_ups( units::from_kilojoule( static_cast<std::int64_t>( qty ) ), radius );
         return res;
     }
@@ -12910,6 +12874,10 @@ read_condition_result Character::check_read_condition( const item &book ) const
             result |= read_condition_result::DRIVING;
         }
 
+        if( has_effect( effect_playing_instrument ) ) {
+            result |= read_condition_result::PLAYING_INSTRUMENT;
+        }
+
         if( !fun_to_read( book ) && !has_morale_to_read() && has_identified( book.typeId() ) ) {
             result |= read_condition_result::MORALE_LOW;
         }
@@ -12990,6 +12958,9 @@ const Character *Character::get_book_reader( const item &book,
     if( condition & read_condition_result::ILLITERATE ) {
         reasons.emplace_back( is_avatar() ? _( "You're illiterate!" ) : string_format(
                                   _( "%s is illiterate!" ), disp_name() ) );
+    } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+        reasons.emplace_back( is_avatar() ? _( "You are too busy playing an instrument." ) :
+                              string_format( _( "%s is too busy playing an instrument." ), disp_name() ) );
     } else if( condition & read_condition_result::NEED_GLASSES ) {
         reasons.emplace_back( is_avatar() ? _( "Your eyes won't focus without reading glasses." ) :
                               string_format( _( "%s's eyes won't focus without reading glasses." ), disp_name() ) );
@@ -13026,6 +12997,9 @@ const Character *Character::get_book_reader( const item &book,
             reasons.push_back( string_format( _( "%s %d needed to understand.  %s has %d" ),
                                               book_skill->name(), book_skill_requirement, elem->disp_name(),
                                               elem->get_knowledge_level( book_skill ) ) );
+        } else if( condition & read_condition_result::PLAYING_INSTRUMENT ) {
+            reasons.push_back( string_format( _( "%s is busy playing an instrument." ),
+                                              elem->disp_name() ) );
         } else if( condition & read_condition_result::NEED_GLASSES ) {
             reasons.push_back( string_format( _( "%s needs reading glasses!" ),
                                               elem->disp_name() ) );

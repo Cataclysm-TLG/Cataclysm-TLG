@@ -2958,7 +2958,7 @@ void iexamine::arcfurnace_empty( Character &you, const tripoint_bub_ms &examp )
     }
     //arc furnaces require a huge amount of current, so 1 full storage battery would work as a stand in
     if( you.available_ups() < 1250_kJ ) {
-        add_msg( _( "This furnace is ready to be turned on, but you lack a UPS with sufficient power." ) );
+        add_msg( _( "This furnace is ready to be turned on, but you lack a power bank with sufficient power." ) );
         return;
     } else {
         add_msg( _( "This furnace contains %s %s of material, and is ready to be turned on." ),
@@ -7144,6 +7144,10 @@ void iexamine::workbench_internal( Character &you, const tripoint_bub_ms &examp,
                     break;
                 }
                 selected_craft = crafts[amenu2.ret].get_item();
+                if( selected_craft->is_awaiting_collection() ) {
+                    craft_collect_finalized( crafts[amenu2.ret] );
+                    break;
+                }
                 const recipe &rec = selected_craft->get_making();
                 std::optional<std::vector<attention_plan>> chosen;
                 if( rec.has_remaining_attention_steps( selected_craft->get_current_step() )

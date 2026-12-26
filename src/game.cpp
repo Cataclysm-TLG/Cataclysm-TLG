@@ -6082,7 +6082,18 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
                 // Power armor needs two free hands. Most other vehicles just need one.
                 if( power_armor_controls_ok || ( !u.has_two_arms_lifting() || weapon->is_two_handed( u ) ) ) {
                     if( query_yn(
-                            _( "You can't operate the controls because you're holding a %s.\n\nPut it away?" ),
+                            _( "You can't drive because you have to wield a %s.\n\nPut it away?" ),
+                            weapon->tname() ) ) {
+                        if( !u.unwield() ) {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                } else if( ( weapon->is_two_handed( u ) || weapon->has_flag( flag_FIRE_TWOHAND ) ) &&
+                           !vp.part_with_feature( "SEAT_REQUIRES_BALANCE", false ) ) {
+                    if( query_yn(
+                            _( "You can't drive because you have to wield a %s with both hands.\n\nPut it away?" ),
                             weapon->tname() ) ) {
                         if( !u.unwield() ) {
                             return;

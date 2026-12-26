@@ -359,7 +359,7 @@
     "mode_modifier": [ [ "DEFAULT", "semi-auto", 1 ] ],
     "use_action": {
       "type": "transform",
-      "msg": "You tug down on the trigger guard whilst swinging the barrel assembly up and over onto the receiver, locking it into place by the buttplate.",
+      "msg": "You tug down on the trigger guard while swinging the barrel assembly up and over onto the receiver, locking it into place by the buttplate.",
       "menu_text": "Fold",
       "target": "sub2000_folding_mechanism_folded",
       "moves": 300

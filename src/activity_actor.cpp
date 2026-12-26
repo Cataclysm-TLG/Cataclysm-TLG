@@ -5085,6 +5085,13 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
     if( rec.has_steps() ) {
         const recipe_step &cur_step = rec.steps()[craft.get_current_step()];
         if( cur_step.attention == step_attention::unattended ) {
+            // Parked awaiting collection: stop the actor instead of re-stamping a
+            // fresh passive entry.  The player collects via an explicit activate.
+            if( craft.is_awaiting_collection() ) {
+                act.set_to_null();
+                crafter.set_moves( 0 );
+                return;
+            }
             const std::vector<attention_plan> &plans = craft.get_step_plans();
             const int idx = craft.get_current_step();
             const attention_plan plan = idx < static_cast<int>( plans.size() ) ? plans[idx] :
@@ -7092,7 +7099,10 @@ void oxytorch_activity_actor::start( player_activity &act, Character &who )
         act.set_to_null();
         return;
     }
-    if( tool->ammo_sufficient( &who, act.moves_total / 100 ) ||
+
+    const int charges_needed = tool->ammo_required() * ( act.moves_total / 100 );
+
+    if( tool->ammo_sufficient( &who, charges_needed ) ||
         query_yn(
             _( "Your %1$s doesn't have enough charges to complete the job.  Continue anyway?" ), tool->tname()
         ) ||

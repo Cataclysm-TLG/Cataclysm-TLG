@@ -275,6 +275,18 @@
   },
   {
     "type": "construction",
+    "id": "constr_window_bars_glass",
+    "group": "install_glass_onto_barred_window_frame",
+    "//": "For placing glass into a barred window frame",
+    "category": "WINDOWS",
+    "required_skills": [ [ "fabrication", 3 ] ],
+    "time": "30 m",
+    "components": [ [ [ "glass_sheet", 1 ] ] ],
+    "pre_terrain": "t_window_bars_noglass",
+    "post_terrain": "t_window_bars"
+  },
+  {
+    "type": "construction",
     "id": "constr_window_boarded",
     "group": "board_up_window",
     "//": "Board up normal window",

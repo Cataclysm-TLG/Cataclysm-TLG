@@ -2982,10 +2982,11 @@ double Character::melee_value( const item &weap ) const
         if( !martial_arts_data->enumerate_known_styles( weap.type->get_id() ).empty() ) {
             my_value *= 1.2;
         }
-        add_msg_debug( debugmode::DF_MELEE, "%s as melee: %.1f", weap.type->get_id().str(), my_value );
+        add_msg_debug( debugmode::DF_NPC_ITEMAI, "%s melee value: %.1f", weap.type->get_id().str(),
+                       my_value );
         return std::max( 0.0, my_value );
     } else {
-        return unarmed_value();
+        return 0.0;
     }
 }
 
@@ -2998,8 +2999,43 @@ double Character::unarmed_value() const
     int dmg = 1 + get_arm_str() / 2;
     total += dmg;
     my_value += total;
-    my_value += get_skill_level( skill_unarmed );
-    add_msg_debug( debugmode::DF_MELEE, "Unarmed as melee: %.1f", my_value );
+    double skill_level = get_skill_level( skill_unarmed );
+    my_value += skill_level < 5 ? 0.8f + 0.08f * skill_level : 0.96f + 0.04f * skill_level;
+    // Look for the best worn item and count that, then add a small amount for every additional item.
+    // This is not nearly as comprehensive as it could be, but at present we don't have any reasonable way
+    // to guess at what percentage of attacks would use which attack vectors.
+
+    // TODO: Add flags to venom-delivering integrated items and bonus those if we have venom to deliver.
+
+    int worn_value = 0;
+    std::vector<const item *> worn_items;
+    worn.inv_dump( worn_items );
+
+    for( const item *worn_item : worn_items ) {
+        if( !worn_item->has_flag( flag_NATURAL_WEAPON ) && !worn_item->has_flag( flag_WORN_WEAPON ) ) {
+            continue;
+        }
+        int total = 0;
+        std::map<damage_type_id, int> dmg_vals;
+        for( const damage_type &dt : damage_type::get_all() ) {
+            if( !dt.melee_only ) {
+                continue;
+            }
+            total += worn_item->damage_melee( dt.id );
+            dmg_vals[dt.id] = dmg;
+            total += dmg;
+        }
+        if( worn_item->weight() > 0_gram ) {
+            total *= 1.0 / ( 1.0 + ( worn_item->weight() / ( get_str() * 400_gram ) ) );
+        }
+        if( total > worn_value ) {
+            worn_value = total;
+        } else {
+            worn_value += 2;
+        }
+    }
+    my_value += worn_value;
+    add_msg_debug( debugmode::DF_NPC_ITEMAI, "%s unarmed value: %.1f", disp_name( true ), my_value );
     return std::max( 0.0, my_value );
 }
 

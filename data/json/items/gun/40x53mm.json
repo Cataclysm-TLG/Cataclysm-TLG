@@ -21,6 +21,7 @@
     "dispersion": 180,
     "durability": 8,
     "min_cycle_recoil": 16875,
+    "use_action": [ "GUN_REPAIR" ],
     "reload": 400,
     "valid_mod_locations": [
       [ "barrel", 1 ],

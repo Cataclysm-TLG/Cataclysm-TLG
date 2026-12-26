@@ -293,7 +293,7 @@
     "time": "30 m",
     "book_learn": [ [ "mag_animecon", 3 ] ],
     "using": [ [ "sewing_standard", 10 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ],
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ],
     "tools": [ [ [ "surface_heat", 5, "LIST" ] ] ],
     "components": [
       [ [ "fur_patch", 4 ] ],
@@ -312,7 +312,6 @@
     "time": "30 m",
     "book_learn": [ [ "mag_animecon", 3 ] ],
     "using": [ [ "sewing_standard", 10 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ],
     "tools": [ [ [ "surface_heat", 5, "LIST" ] ] ],
     "components": [
       [ [ "faux_fur_patch", 4 ] ],
@@ -331,7 +330,7 @@
     "time": "20 m",
     "book_learn": [ [ "mag_animecon", 3 ] ],
     "using": [ [ "sewing_standard", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ],
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ],
     "tools": [ [ [ "soldering_standard", 10, "LIST" ], [ "surface_heat", 10, "LIST" ] ] ],
     "components": [ [ [ "fur_patch", 2 ] ], [ [ "scrap", 1 ] ] ]
   },
@@ -346,7 +345,6 @@
     "time": "20 m",
     "book_learn": [ [ "mag_animecon", 3 ] ],
     "using": [ [ "sewing_standard", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ],
     "tools": [ [ [ "soldering_standard", 10, "LIST" ], [ "surface_heat", 10, "LIST" ] ] ],
     "components": [ [ [ "faux_fur_patch", 2 ] ], [ [ "scrap", 1 ] ] ]
   },
@@ -361,7 +359,7 @@
     "time": "30 m",
     "book_learn": [ [ "mag_animecon", 3 ] ],
     "using": [ [ "sewing_standard", 10 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_leatherworking" } ],
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ],
     "tools": [ [ [ "surface_heat", 5, "LIST" ] ] ],
     "components": [
       [ [ "leather_patch", 4 ] ],
@@ -618,7 +616,7 @@
     "autolearn": true,
     "book_learn": [ [ "textbook_survival", 1 ], [ "trappers_companion", 3 ], [ "survival_book", 2 ], [ "pocket_survival", 1 ] ],
     "using": [ [ "tailoring_cotton_sheet", 17 ], [ "sewing_standard", 10 ] ],
-    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_furriery" } ],
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ],
     "components": [ [ [ "fur_sheet", 3 ], [ "wool_staple", 12 ] ] ],
     "byproducts": [ [ "cotton_patch", 1 ] ]
   },

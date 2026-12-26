@@ -2301,6 +2301,8 @@ class item : public visitable
         int get_warmth() const;
         /** Returns the warmth on the body part of the item on a specific bp. */
         int get_warmth( const bodypart_id &bp ) const;
+        /** Clears and fills @p result with the warmth provided by this item for each covered body part. */
+        void get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &result ) const;
         /**
          * Returns the @ref islot_armor::thickness value, or 0 for non-armor. Thickness is are
          * relative value that affects the items resistance against bash / cutting / bullet damage.
@@ -3099,6 +3101,9 @@ class item : public visitable
         int get_passive_end_counter() const;
         void set_passive_end_counter( int c );
 
+        bool is_awaiting_collection() const;
+        void set_awaiting_collection( bool v );
+
         std::vector<enchant_cache> get_proc_enchantments() const;
         std::vector<enchantment> get_defined_enchantments() const;
         // calculates the enchantment value as if this item were wielded.
@@ -3397,6 +3402,10 @@ class item : public visitable
                 // projects linearly between them without mutation.
                 int passive_start_counter = 0;
                 int passive_end_counter = 0;
+
+                // Terminal unattended liquid step finished; held at full progress
+                // until the player explicitly collects (pours) it.
+                bool awaiting_collection = false;
 
                 // Original crafter (for env-check fallback when craft is on
                 // map/vehicle and the crafter is no longer on top of it).

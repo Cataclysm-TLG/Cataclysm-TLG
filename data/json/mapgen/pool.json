@@ -41,13 +41,13 @@
         "+": "t_chaingate_c",
         "-": "t_chainfence",
         ".": "t_concrete",
-        "O": "t_water_pool",
+        "O": "t_water_pool_outdoors",
         "T": "t_thconc_floor",
         " ": "t_region_groundcover_urban",
         "d": "t_door_c",
         "s": "t_sidewalk",
         "t": "t_thconc_floor",
-        "w": "t_water_pool"
+        "w": "t_water_pool_outdoors"
       },
       "furniture": {
         "b": "f_bench",
@@ -158,7 +158,7 @@
         "f": { "param": "linoleum_color", "fallback": "t_linoleum_gray" },
         "r": "t_laminated_door_glass_c",
         "s": "t_sidewalk",
-        "w": "t_water_pool",
+        "w": "t_water_pool_outdoors",
         "4": "t_gutter_downspout"
       },
       "furniture": { "b": "f_bench", "&": "f_toilet", "S": "f_sink", "t": "f_trashcan", "{": "f_locker" },
@@ -592,7 +592,7 @@
         " ______________________ ",
         "                        "
       ],
-      "terrain": { "_": "t_concrete", " ": "t_region_groundcover_urban", "n": "t_concrete", "w": "t_water_pool", "s": "t_sidewalk" },
+      "terrain": { "_": "t_concrete", " ": "t_region_groundcover_urban", "n": "t_concrete", "w": "t_water_pool_outdoors", "s": "t_sidewalk" },
       "furniture": { "n": "f_dive_block" },
       "place_monster": [ { "group": "GROUP_MAPGEN_POOL", "x": [ 5, 18 ], "y": [ 5, 18 ], "repeat": [ 2, 6 ] } ]
     }
@@ -633,11 +633,11 @@
         "-": "t_chainfence",
         "x": "t_region_groundcover_urban",
         " ": "t_region_groundcover_urban",
-        "W": "t_water_pool",
+        "W": "t_water_pool_outdoors",
         "c": "t_concrete",
         "s": "t_sidewalk",
         "o": [ "t_chaingate_c", "t_chaingate_o" ],
-        "w": "t_water_pool"
+        "w": "t_water_pool_outdoors"
       },
       "furniture": { "c": "f_camp_chair", "n": "f_dive_block", "x": "f_region_flower_decorative" },
       "place_monster": [ { "group": "GROUP_MAPGEN_POOL", "x": [ 5, 18 ], "y": [ 5, 18 ], "repeat": [ 2, 6 ] } ]

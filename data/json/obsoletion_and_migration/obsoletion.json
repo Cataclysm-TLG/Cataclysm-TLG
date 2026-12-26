@@ -5,12 +5,9 @@
     "category": "prof_combat",
     "name": { "str": "Mace Familiarity" },
     "description": "You've got the gist of bludgeoning your enemies.",
-    "can_learn": true,
+    "can_learn": false,
     "default_time_multiplier": 1.5,
-    "default_skill_penalty": 0.2,
-    "bonuses": { "melee_attack": [ { "type": "stamina", "value": 0.025 } ] },
-    "//": "Code assumes each attack is 1s",
-    "time_to_learn": "800 s"
+    "default_skill_penalty": 0.2
   },
   {
     "type": "proficiency",
@@ -18,12 +15,9 @@
     "category": "prof_combat",
     "name": { "str": "Mace Proficiency" },
     "description": "You swing your mace with dead efficiency.",
-    "can_learn": true,
+    "can_learn": false,
     "default_time_multiplier": 1.5,
     "default_skill_penalty": 0.2,
-    "bonuses": { "melee_attack": [ { "type": "stamina", "value": 0.025 } ] },
-    "//": "Code assumes each attack is 1s",
-    "time_to_learn": "1600 s",
     "required_proficiencies": [ "prof_maces_familiar" ]
   },
   {
@@ -32,13 +26,21 @@
     "category": "prof_combat",
     "name": { "str": "Mace Mastery" },
     "description": "Your strikes with a mace shatter skulls and pulp brains.",
-    "can_learn": true,
+    "can_learn": false,
     "default_time_multiplier": 1.5,
     "default_skill_penalty": 0.2,
-    "bonuses": { "melee_attack": [ { "type": "stamina", "value": 0.05 } ] },
-    "//": "Code assumes each attack is 1s",
-    "time_to_learn": "3200 s",
     "required_proficiencies": [ "prof_maces_pro" ]
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_furriery",
+    "category": "prof_tailoring",
+    "name": { "str": "Furriery" },
+    "description": "Working with fur is a skill all its own.",
+    "can_learn": false,
+    "default_time_multiplier": 2,
+    "default_skill_penalty": 0.25,
+    "required_proficiencies": [ "prof_leatherworking_basic" ]
   },
   {
     "type": "mutation",
@@ -222,6 +224,24 @@
     "id": "morale_perm_badtemper",
     "type": "morale_type",
     "text": "Pessimist"
+  },
+  {
+    "type": "mutation",
+    "id": "personality_collector",
+    "name": { "str": "Greedy" },
+    "description": "Obsoleted NPC personality trait.",
+    "points": 0,
+    "valid": false,
+    "player_display": false
+  },
+  {
+    "id": "personality_collector_plus",
+    "type": "mutation",
+    "name": { "str": "Scrooge" },
+    "description": "Obsoleted NPC personality trait.",
+    "points": 0,
+    "valid": false,
+    "player_display": false
   },
   {
     "type": "mutation",

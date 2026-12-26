@@ -263,6 +263,35 @@ static cata::colony<item> nulitems;          // Returned when &i_at() is asked f
 static field              nulfield;          // Returned when &field_at() is asked for an OOB value
 static level_cache        nullcache;         // Dummy cache for z-levels outside bounds
 
+namespace
+{
+
+void for_each_item_at( map &here, const tripoint_bub_ms &p, const Character *ch,
+                       bool filter_vehicle_ownership, bool skip_ground_liquids,
+                       const std::function<void( const item & )> &fn )
+{
+    if( here.has_items( p ) && here.accessible_items( p ) ) {
+        for( const item &it : here.i_at( p ) ) {
+            if( ch && !it.is_owned_by( *ch, true ) ) {
+                continue;
+            }
+            if( !skip_ground_liquids || !it.made_of( phase_id::LIQUID ) ) {
+                fn( it );
+            }
+        }
+    }
+    if( const std::optional<vpart_reference> vp = here.veh_at( p ).cargo() ) {
+        for( const item &it : vp->items() ) {
+            if( filter_vehicle_ownership && ch && !it.is_owned_by( *ch, true ) ) {
+                continue;
+            }
+            fn( it );
+        }
+    }
+}
+
+} // namespace
+
 // Map stack methods.
 map_stack::iterator map_stack::erase( map_stack::const_iterator it )
 {
@@ -5346,7 +5375,7 @@ int map::calculate_vehicle_coverage( const tripoint_bub_ms &pt ) const
     return coverage;
 }
 
-void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
+bool map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &proj,
                  const bool hit_items, double dispersion )
 {
     // TODO: make bashing better a destroying, worse at penetrating
@@ -5361,8 +5390,8 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     []( float acc, const std::pair<const damage_type_id, float> &dmg ) {
         return acc + dmg.second;
     } );
-    if( initial_damage < 0 ) {
-        return;
+    if( initial_damage < 0.f ) {
+        return false;
     }
     // TODO: use this for more than just vehicle parts
     const damage_type_id &main_damage_type = std::max_element( dmg_by_type.begin(), dmg_by_type.end(),
@@ -5623,7 +5652,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     // Rescale the damage.
     if( dam <= 0 ) {
         impact.clear();
-        return;
+        return hit_something;
     } else if( dam < initial_damage ) {
         impact.mult_damage( dam / static_cast<double>( initial_damage ) );
     }
@@ -5631,7 +5660,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     // A single projectile cannot (at least for now) hit both an item and furniture/terrain. TODO: Overpenetration, ricochet, etc.
     // Thrown items do not damage items in the tile, just terrain/furniture if applicable.
     if( !hit_items || thrown_item || hit_something ) {
-        return;
+        return hit_something;
     }
 
     // Now, smash items on that tile.
@@ -5642,7 +5671,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
         total_volume += it.volume();
     }
     if( total_volume == 0_ml ) {
-        return;
+        return hit_something;
     }
     // Base chance we hit anything is the total volume of items in tile / 1000 Liters (max tile vol).
     float chance = total_volume.value() / 1000000.f;
@@ -5650,13 +5679,12 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
     const double dispersion_factor = std::clamp( dispersion / 1000.0, 0.1, 1.0 );
     chance /= dispersion_factor * dispersion_factor * dispersion_factor * dispersion_factor;
     int percentage = static_cast<int>( std::round( chance * 100.f ) );
-    add_msg_debug( debugmode::DF_MAP,
-                   "shoot(): chance to hit item is %1$d%%.", percentage );
+    add_msg_debug( debugmode::DF_MAP, "shoot(): chance to hit item is %1$d%%.", percentage );
     if( x_in_y( percentage, 100 ) ) {
         if( main_damage_type != damage_bash && main_damage_type != damage_bullet ) {
             // Arrows and (for now) lasers don't harm items.
             // TODO: Lasers and ammo_effect_IGNITE should ignite TINDER items.
-            return;
+            return hit_something;
         }
         int power = static_cast<int>( std::round( dam ) );
         bash_params bsh{
@@ -5664,6 +5692,7 @@ void map::shoot( tripoint_bub_ms &p, const tripoint_bub_ms &source, projectile &
         };
         manually_smash_items( p, power, false, bsh, false );
     }
+    return hit_something;
 }
 
 
@@ -9232,20 +9261,17 @@ void map::for_each_reachable_item( const tripoint_bub_ms &center, int radius,
                                    const std::function<void( const item & )> &fn )
 {
     for( const tripoint_bub_ms &p : reachable_flood_steps( center, radius, 1, 100 ) ) {
-        if( accessible_items( p ) ) {
-            for( const item &it : i_at( p ) ) {
-                if( ch && !it.is_owned_by( *ch, true ) ) {
-                    continue;
-                }
-                if( !it.made_of( phase_id::LIQUID ) ) {
-                    fn( it );
-                }
-            }
-        }
-        if( const std::optional<vpart_reference> vp = veh_at( p ).cargo() ) {
-            for( const item &it : vp->items() ) {
-                fn( it );
-            }
+        for_each_item_at( *this, p, ch, false, true, fn );
+    }
+}
+
+void map::for_each_visible_item( const tripoint_bub_ms &center, int radius,
+                                 const Character *ch,
+                                 const std::function<void( const item & )> &fn )
+{
+    for( const tripoint_bub_ms &p : points_in_radius( center, radius ) ) {
+        if( ch == nullptr || ch->sees( *this, p ) ) {
+            for_each_item_at( *this, p, ch, true, false, fn );
         }
     }
 }

@@ -54,6 +54,7 @@
 #include "field_type.h"
 #include "fire.h"
 #include "flag.h"
+#include "flat_set.h"
 #include "game.h"
 #include "game_constants.h"
 #include "gun_mode.h"
@@ -149,8 +150,6 @@ static const efftype_id effect_sleep( "sleep" );
 static const fault_id fault_emp_reboot( "fault_emp_reboot" );
 static const fault_id fault_overheat_safety( "fault_overheat_safety" );
 
-static const flag_id flag_WORN_WEAPON( "WORN_WEAPON" );
-
 static const furn_str_id furn_f_metal_smoking_rack_active( "f_metal_smoking_rack_active" );
 static const furn_str_id furn_f_smoking_rack_active( "f_smoking_rack_active" );
 static const furn_str_id furn_f_water_mill_active( "f_water_mill_active" );
@@ -188,26 +187,25 @@ static const itype_id itype_power_cord( "power_cord" );
 static const itype_id itype_rad_badge( "rad_badge" );
 static const itype_id itype_stock_none( "stock_none" );
 static const itype_id itype_tuned_mechanism( "tuned_mechanism" );
-static const itype_id itype_water( "water" );
-static const itype_id itype_water_clean( "water_clean" );
-static const itype_id itype_waterproof_gunmod( "waterproof_gunmod" );
 
 static const json_character_flag json_flag_CANNIBAL( "CANNIBAL" );
 static const json_character_flag json_flag_IMMUNE_SPOIL( "IMMUNE_SPOIL" );
 static const json_character_flag json_flag_PSYCHOPATH( "PSYCHOPATH" );
 static const json_character_flag json_flag_SAPIOVORE( "SAPIOVORE" );
 
-static const matec_id RAPID( "RAPID" );
-
+static const material_id material_acidchitin( "acidchitin" );
+static const material_id material_bone( "bone" );
+static const material_id material_hbone( "hbone" );
+static const material_id material_chitin( "chitin" );
+static const material_id material_gutskin( "gutskin" );
+static const material_id material_leather( "leather" );
 static const material_id material_migo_flesh( "migo_flesh" );
+static const material_id material_fur( "fur" );
 static const material_id material_wool( "wool" );
 
 static const mod_id MOD_INFORMATION_tlg( "tlg" );
 
 static const mtype_id mon_human( "mon_human" );
-static const mtype_id mon_zombie_smoker( "mon_zombie_smoker" );
-static const mtype_id mon_zombie_soldier( "mon_zombie_soldier" );
-static const mtype_id mon_zombie_survivor( "mon_zombie_survivor" );
 static const mtype_id pseudo_debug_mon( "pseudo_debug_mon" );
 
 static const quality_id qual_BOIL( "BOIL" );
@@ -229,6 +227,7 @@ static const trait_id trait_CARNIVORE( "CARNIVORE" );
 static const trait_id trait_JITTERY( "JITTERY" );
 static const trait_id trait_LIGHTWEIGHT( "LIGHTWEIGHT" );
 static const trait_id trait_TOLERANCE( "TOLERANCE" );
+static const trait_id trait_VEGAN( "VEGAN" );
 static const trait_id trait_WOOLALLERGY( "WOOLALLERGY" );
 
 static const vitamin_id vitamin_human_flesh_vitamin( "human_flesh_vitamin" );
@@ -4759,8 +4758,8 @@ void item::tool_info( std::vector<iteminfo> &info, const iteminfo_query *parts, 
     // UPS, rechargeable power cells, and bionic power
     if( has_flag( flag_USE_UPS ) && parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_UPSMODDED ) ) {
         info.emplace_back( "DESCRIPTION",
-                           _( "* This tool has been modified to use a <info>universal "
-                              "power supply</info> and is <neutral>not compatible"
+                           _( "* This tool has been modified to use a <info>power "
+                              "bank</info> and is <neutral>not compatible"
                               "</neutral> with <info>standard batteries</info>." ) );
     } else if( has_flag( flag_RECHARGE ) && has_flag( flag_NO_RELOAD ) &&
                parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_NORELOAD ) ) {
@@ -4772,7 +4771,7 @@ void item::tool_info( std::vector<iteminfo> &info, const iteminfo_query *parts, 
                parts->test( iteminfo_parts::DESCRIPTION_RECHARGE_UPSCAPABLE ) ) {
         info.emplace_back( "DESCRIPTION",
                            _( "* This tool has a <info>rechargeable power cell</info> "
-                              "and can be recharged in any <neutral>UPS-compatible "
+                              "and can be recharged in any <neutral>power bank-compatible "
                               "recharging station</neutral>. You could charge it with "
                               "<info>standard batteries</info>, but unloading it is "
                               "impossible." ) );
@@ -6309,8 +6308,13 @@ nc_color item::color_in_inventory( const Character *const ch ) const
     } else if( has_flag( flag_LITCIG ) ) { // NOLINT(bugprone-branch-clone)
         ret = c_red;
     } else if( is_armor() && player_character.has_trait( trait_WOOLALLERGY ) &&
-               ( made_of( material_wool ) || has_own_flag( flag_wooled ) ) ) {
-        ret = c_red;
+               made_of( material_wool ) ) {
+        ret = c_dark_gray;
+    } else if( is_armor() && player_character.has_trait( trait_VEGAN ) &&
+               ( made_of( material_wool ) || made_of( material_leather ) || made_of( material_chitin ) ||
+                 made_of( material_acidchitin ) || made_of( material_bone ) || made_of( material_hbone ) ||
+                 made_of( material_gutskin ) || made_of( material_fur ) ) ) {
+        ret = c_dark_gray;
     } else if( is_filthy() ) {
         ret = c_brown;
     } else if( is_relic() && !has_flag( flag_MUNDANE ) ) {
@@ -6335,7 +6339,6 @@ nc_color item::color_in_inventory( const Character *const ch ) const
         if( player_character.allergy_type( *this ) != morale_type::NULL_ID() ) {
             return c_red;
         }
-
         // Default: permafood, drugs
         // Brown: rotten (for non-saprophages) or non-rotten (for saprophages)
         // Dark gray: inedible
@@ -7499,7 +7502,6 @@ int item::damage_melee( const damage_type_id &dt ) const
             }
         }
         return *std::max_element( opts.begin(), opts.end() );
-
     }
 
     return std::max( res, 0 );
@@ -8780,6 +8782,73 @@ int item::get_warmth( const bodypart_id &bp ) const
     }
 
     return warmth;
+}
+
+void item::get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &result ) const
+{
+    result.clear();
+    const islot_armor *armor = find_armor_data();
+    if( armor == nullptr ) {
+        return;
+    }
+
+    const side side = get_side();
+    const double warmth = get_warmth();
+
+    body_part_set covered_bodyparts;
+    iterate_covered_body_parts_internal( side, [&]( const bodypart_str_id & bp ) {
+        covered_bodyparts.set( bp );
+    }, false );
+    result.reserve( covered_bodyparts.count() );
+
+    const auto find_result = [&]( const bodypart_id & bp ) {
+        return std::find_if( result.begin(), result.end(), [&]( const auto & entry ) {
+            return entry.first == bp;
+        } );
+    };
+
+    for( const bodypart_str_id &bp : covered_bodyparts ) {
+        result.emplace_back( bp.id(), has_sublocations() ? 0 : warmth );
+    }
+
+    if( has_sublocations() ) {
+        // Dedupe, `iterate_covered_sub_body_parts_internal` can call cb few times for single sub-bp
+        cata::flat_set<sub_bodypart_str_id> covered_sub_bodyparts;
+        iterate_covered_sub_body_parts_internal( side, [&]( const sub_bodypart_str_id & sbp ) {
+            covered_sub_bodyparts.insert( sbp );
+        }, false );
+
+        for( const sub_bodypart_str_id &sbp : covered_sub_bodyparts ) {
+            const bodypart_id bp = sbp->parent.id();
+            const auto entry = find_result( bp );
+            if( entry != result.end() ) {
+                entry->second += sbp->max_coverage;
+            }
+        }
+
+        for( auto &entry : result ) {
+            entry.second = static_cast<int>( std::round( warmth * entry.second / 100.0 ) );
+        }
+    }
+
+    if( is_ablative() ) {
+        std::vector<std::pair<bodypart_id, int>> ablative_warmth;
+        for( const item_pocket *pocket : contents.get_all_ablative_pockets() ) {
+            if( pocket->empty() ) {
+                continue;
+            }
+            pocket->front().get_warmth_by_bodypart( ablative_warmth );
+            for( const auto &[bp, w] : ablative_warmth ) {
+                if( !covered_bodyparts.test( bp.id() ) ) {
+                    continue;
+                }
+                const auto entry = find_result( bp );
+                if( entry != result.end() ) {
+                    entry->second += w;
+                }
+            }
+        }
+    }
 }
 
 units::volume item::get_pet_armor_max_vol() const
@@ -12214,7 +12283,7 @@ bool item::has_ammo() const
     }
 
     if( is_magazine() ) {
-        return !contents.empty() && contents.first_ammo().has_ammo_data();
+        return !contents.empty() && contents.first_ammo().has_ammo();
     }
 
     auto mods = is_gun() ? gunmods() : toolmods();
@@ -12239,7 +12308,7 @@ bool item::has_ammo_data() const
     }
 
     if( is_magazine() ) {
-        return !contents.empty() && contents.first_ammo().has_ammo();
+        return !contents.empty() && contents.first_ammo().has_ammo_data();
     }
 
     auto mods = is_gun() ? gunmods() : toolmods();
@@ -12583,9 +12652,6 @@ ret_val<void> item::is_gunmod_compatible( const item &mod ) const
     } else if( mod.type->gunmod->location.str() == "underbarrel" &&
                !mod.has_flag( flag_PUMP_RAIL_COMPATIBLE ) && has_flag( flag_PUMP_RAIL ) ) {
         return ret_val<void>::make_failure( _( "can only accept small mods on that slot" ) );
-
-    } else if( mod.typeId() == itype_waterproof_gunmod && has_flag( flag_WATERPROOF_GUN ) ) {
-        return ret_val<void>::make_failure( _( "is already waterproof" ) );
 
     } else if( mod.typeId() == itype_tuned_mechanism && has_flag( flag_NEVER_JAMS ) ) {
         return ret_val<void>::make_failure( _( "is already eminently reliable" ) );
@@ -13579,8 +13645,15 @@ int item::fill_with( const item &contained, const int amount,
         }
     }
     if( num_contained == 0 ) {
-        debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
-                  contained_item.typeId().str(), contained_item.charges, typeId().str() );
+        if( carrier ) {
+            if( !carrier->is_avatar() ) {
+                // Skip the error message unless an NPC is trying to do it, in which case that is probably a bug that needs fixing.
+                debugmsg( "tried to put an item (%s, amount %d) in a container (%s) that cannot contain it",
+                          contained_item.typeId().str(), contained_item.charges, typeId().str() );
+            } else {
+                add_msg( _( "The %s can't hold the %s." ), typeId().str(), contained_item.typeId().str() );
+            }
+        }
     }
     on_contents_changed();
     return num_contained;
@@ -14312,10 +14385,6 @@ void item::set_temp_flags( units::temperature new_temperature, float freeze_perc
     }
     // Handle zombies thawing and freezing.
     update_frozen_timer();
-    // Convert water into clean water if it starts boiling.
-    if( typeId() == itype_water && new_temperature > temperatures::boiling ) {
-        convert( itype_water_clean ).poison = 0;
-    }
 }
 
 float item::get_item_thermal_energy() const
@@ -14796,7 +14865,7 @@ ret_val<void> item::link_to( vehicle &veh, const point_rel_ms &mount, link_state
         }
     }
 
-    bool bio_link = link_has_states( link_state::no_link, link_state::bio_cable );
+    bool bio_link = link_has_states( link_state::bio_cable, link_state::no_link );
     if( bio_link || has_no_links() ) {
 
         // No link exists, so start a new link to a vehicle/appliance.
@@ -14989,7 +15058,8 @@ bool item::process_link( map &here, Character *carrier, const tripoint_bub_ms &p
     };
     if( link().source == link_state::ups ) {
         if( carrier == nullptr || !carrier->cache_has_item_with( flag_IS_UPS, used_ups ) ) {
-            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the UPS." ), link_name() );
+            add_msg_if_player_sees( pos, m_bad, _( "The %s has come loose from the power bank." ),
+                                    link_name() );
             reset_link( true, carrier );
             return false;
         }
@@ -15336,9 +15406,12 @@ bool item::reset_link( bool unspool_if_too_long, Character *p, int vpart_index,
     if( loose_message && p ) {
         p->add_msg_if_player( m_info, _( "You reel in the %s and wind it up." ), link_name() );
     }
-
+    bool bio_reset = link().source == link_state::bio_cable;
     link_.reset();
-    if( !cables().empty() ) {
+    if( bio_reset ) {
+        link().source = link_state::bio_cable;
+    }
+    if( bio_reset || !cables().empty() ) {
         // If there are extensions, keep link active to maintain max_length.
         update_link_traits();
     }
@@ -16519,6 +16592,17 @@ void item::set_passive_end_counter( int c )
 {
     cata_assert( craft_data_ );
     craft_data_->passive_end_counter = c;
+}
+
+bool item::is_awaiting_collection() const
+{
+    return craft_data_ && craft_data_->awaiting_collection;
+}
+
+void item::set_awaiting_collection( bool v )
+{
+    cata_assert( craft_data_ );
+    craft_data_->awaiting_collection = v;
 }
 
 const cata::value_ptr<islot_comestible> &item::get_comestible() const

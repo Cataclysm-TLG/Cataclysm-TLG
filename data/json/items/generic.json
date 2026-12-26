@@ -1475,38 +1475,6 @@
   },
   {
     "type": "ITEM",
-    "id": "broken_mech_lifter",
-    "name": { "str": "broken mech lifter" },
-    "description": "A broken mech exoskeleton suit, it looks beyond repair.",
-    "weight": "1280388 g",
-    "volume": "250 L",
-    "price": "10 USD",
-    "price_postapoc": "10 cent",
-    "to_hit": -3,
-    "material": [ "steel" ],
-    "symbol": ";",
-    "color": "light_green",
-    "flags": [ "TRADER_AVOID", "NO_REPAIR" ],
-    "melee_damage": { "bash": 8 }
-  },
-  {
-    "type": "ITEM",
-    "id": "broken_mech_combat",
-    "name": { "str": "broken combat mech" },
-    "description": "A broken mech exoskeleton suit, it looks beyond repair.",
-    "weight": "1480388 g",
-    "volume": "250 L",
-    "price": "10 USD",
-    "price_postapoc": "10 cent",
-    "to_hit": -3,
-    "material": [ "steel" ],
-    "symbol": ";",
-    "color": "light_green",
-    "flags": [ "TRADER_AVOID", "NO_REPAIR" ],
-    "melee_damage": { "bash": 8 }
-  },
-  {
-    "type": "ITEM",
     "id": "broken_dispatch",
     "symbol": ",",
     "color": "yellow",
@@ -2933,6 +2901,7 @@
     "symbol": "!",
     "description": "What was once a wonderfully addictive tube of dried tobacco leaf is now just a smelly piece of trash.  What a tragedy!\nThe leftover tobacco in a few of these could probably be used to roll another cigarette.  If you're willing to go that far…",
     "category": "other",
+    "material": [ "synthetic_fluff" ],
     "weight": "1 g",
     "volume": "1 ml",
     "flags": [ "TRADER_AVOID" ]
@@ -3192,7 +3161,7 @@
     "price_postapoc": "10 cent",
     "material": [ "steel" ],
     "symbol": "#",
-    "color": "black"
+    "color": "dark_gray"
   },
   {
     "id": "condensor_coil",
@@ -3206,7 +3175,7 @@
     "price_postapoc": "10 cent",
     "material": [ "steel" ],
     "symbol": "#",
-    "color": "black"
+    "color": "dark_gray"
   },
   {
     "id": "refrigerant_tank",

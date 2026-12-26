@@ -5,7 +5,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "bow saw" },
     "category": "tools",
-    "description": "A saw that is more at home outdoors than inside.  It's used for trimming trees, pruning, and cutting firewood, but may be used for other rough cuts as well.",
+    "description": "A saw that is more at home outdoors than inside.  It's used for trimming trees and roughly shaping wood, but unfit for cutting down a tree.",
     "weight": "750 g",
     "volume": "3500 ml",
     "longest_side": "88 cm",
@@ -15,7 +15,7 @@
     "material": [ "steel", "plastic" ],
     "symbol": "(",
     "color": "red",
-    "qualities": [ [ "AXE", 2 ], [ "SAW_W", 2 ], [ "BUTCHER", -90 ] ],
+    "qualities": [ [ "AXE", 1 ], [ "SAW_W", 2 ], [ "BUTCHER", -90 ] ],
     "flags": [ "NONCONDUCTIVE", "BELT_CLIP", "NO_SALVAGE" ],
     "melee_damage": { "cut": 1 }
   },
@@ -255,6 +255,7 @@
     "to_hit": { "grip": "solid", "length": "hand", "surface": "line", "balance": "uneven" },
     "power_draw": "400 W",
     "revert_to": "circsaw_off",
+    "charges_per_use": 0,
     "qualities": [ [ "CUT", 1 ], [ "SAW_W", 2 ], [ "BUTCHER", -40 ] ],
     "use_action": {
       "type": "effect_on_conditions",
@@ -314,7 +315,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "electric chainsaw (off)", "str_pl": "electric chainsaws (off)" },
     "category": "tools",
-    "description": "A treecutting tool moonlighting as a weapon of opportunity.  If loaded with batteries, using this item will turn it on, turning it into a very powerful but unwieldy melee weapon.",
+    "description": "A woodcutting tool moonlighting as a weapon of opportunity.  If loaded with batteries, using this item will turn it on, turning it into a very powerful but unwieldy melee weapon.  Unfortunately, battery-powered saws are nowhere near as good at cutting down trees.",
     "weight": "6577 g",
     "volume": "2500 ml",
     "longest_side": "82 cm",
@@ -324,7 +325,7 @@
     "material": [ "steel", "plastic" ],
     "symbol": "/",
     "color": "red",
-    "charges_per_use": 0,
+    "charges_per_use": 1,
     "techniques": [ "SWEEP" ],
     "use_action": {
       "type": "effect_on_conditions",
@@ -332,7 +333,7 @@
       "effect_on_conditions": [
         {
           "id": "EOC_toolweapon_activate__elec_chainsaw",
-          "condition": { "math": [ "rng(6, 10) - n_damage_level() > 5" ] },
+          "condition": { "and": [ { "math": [ "rng(6, 10) - n_damage_level() > 5" ] }, { "not": "u_is_underwater" }, "has_ammo" ] },
           "effect": {
             "run_eocs": "EOC_toolweapon_activate",
             "variables": {
@@ -419,7 +420,7 @@
         "effect_on_conditions": [
           {
             "id": "EOC_toolweapon_activate__elec_chainsaw_cord",
-            "condition": { "math": [ "rng(6, 10) - n_damage_level() > 5" ] },
+          "condition": { "and": [ { "math": [ "rng(6, 10) - n_damage_level() > 5" ] }, { "not": "u_is_underwater" }, "has_ammo" ] },
             "effect": {
               "run_eocs": "EOC_toolweapon_activate",
               "variables": {

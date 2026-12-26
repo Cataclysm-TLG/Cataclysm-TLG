@@ -240,7 +240,7 @@
         "repeat": 3,
         "chance": 20
       },
-      "&": { "item": "SUS_toilet", "chance": 50 }
+      "&": { "item": "SUS_toilet", "chance": 70 }
     }
   }
 ]
