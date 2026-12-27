@@ -663,7 +663,7 @@ bool mattack::shriek( monster *z )
 
     // It takes a while
     z->mod_moves( -to_moves<int>( 1_seconds ) * 2.4 );
-    sounds::sound( z->pos_bub(), 50, sounds::sound_t::alert, _( "a terrible shriek!" ), false, "shout",
+    sounds::sound( z->pos_bub(), z->get_size() * 20, sounds::sound_t::alert, _( "a terrible shriek!" ), false, "shout",
                    "shriek" );
     return true;
 }
@@ -684,7 +684,7 @@ bool mattack::shriek_alert( monster *z )
     }
     add_msg_if_player_sees( *z, _( "The %s begins shrieking!" ), z->name() );
     z->mod_moves( -to_moves<int>( 1_seconds ) * 1.5 );
-    sounds::sound( z->pos_bub(), 120, sounds::sound_t::alert, _( "a piercing wail!" ), false, "shout",
+    sounds::sound( z->pos_bub(), z->get_size() * 30, sounds::sound_t::alert, _( "a piercing wail!" ), false, "shout",
                    "wail" );
     z->add_effect( effect_shrieking, 1_minutes );
 
@@ -752,7 +752,7 @@ bool mattack::howl( monster *z )
 
     // It takes a while
     z->mod_moves( -to_moves<int>( 2_seconds ) );
-    sounds::sound( z->pos_bub(), 35, sounds::sound_t::alert, _( "an ear-piercing howl!" ), false,
+    sounds::sound( z->pos_bub(), z->get_size() * 20, sounds::sound_t::alert, _( "an ear-piercing howl!" ), false,
                    "shout",
                    "howl" );
 
@@ -789,7 +789,7 @@ bool mattack::rattle( monster *z )
 
     // It takes a very short while
     z->mod_moves( -to_moves<int>( 1_seconds ) * 0.2 );
-    sounds::sound( z->pos_bub(), 10, sounds::sound_t::alarm, _( "a sibilant rattling sound!" ), false,
+    sounds::sound( z->pos_bub(), 20, sounds::sound_t::alarm, _( "a sibilant rattling sound!" ), false,
                    "misc", "rattling" );
 
     return true;
