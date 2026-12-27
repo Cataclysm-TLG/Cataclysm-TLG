@@ -63,6 +63,16 @@ void activity_tracker::weary_clear()
     intake = 0;
     output = 0;
     low_activity_ticks = 0.0f;
+
+    brisk_activity = 0.0f;
+    active_activity = 0.0f;
+    extra_activity = 0.0f;
+    explosive_activity = 0.0f;
+
+    brisk_activity_new = 0.0f;
+    active_activity_new = 0.0f;
+    extra_activity_new = 0.0f;
+    explosive_activity_new = 0.0f;
 }
 
 int activity_tracker::debug_get_tracker() const
@@ -83,6 +93,11 @@ void activity_tracker::set_intake( int ncal )
 std::string activity_tracker::debug_weary_info() const
 {
     return string_format( "Intake: %.1f Tracker: %.1f", intake / 1000.0f, output / 1000.0f );
+}
+
+void activity_tracker::reset_current_turn()
+{
+    current_turn = calendar::turn;
 }
 
 void activity_tracker::calorie_adjust( int ncal )

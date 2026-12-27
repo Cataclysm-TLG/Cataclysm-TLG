@@ -36,6 +36,7 @@ class activity_tracker
         int tracker = 0;
         int intake = 0;
         int output = 0;
+        void reset_current_turn();
         // Logs activity level. If called multiple times in one turn, will preserve the highest.
         void log_activity( float new_level );
         // Informs the tracker that a new turn has started.

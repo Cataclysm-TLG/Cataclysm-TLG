@@ -6297,7 +6297,7 @@ bool game::npc_menu( npc &who )
         item_location loc = game_menus::inv::titled_filter_menu( will_accept, u, _( "Use which item?" ) );
 
         if( !loc ) {
-            add_msg( _( "Never mind" ) );
+            add_msg( _( "Nevermind." ) );
             return false;
         }
         item &used = *loc;

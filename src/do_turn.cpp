@@ -347,8 +347,15 @@ void monmove()
             guy.reboot();
         }
 
-        if( !guy.is_dead() ) {
-            guy.npc_update_body();
+        if( !guy.is_dead() && calendar::once_every( 10_seconds ) ) {
+            guy.update_body( guy.get_last_updated(), calendar::turn );
+            if( guy.is_player_ally() ) {
+                guy.update_bodytemp();
+                weather_manager weather = get_weather();
+                guy.update_body_wetness( *weather.weather_precise );
+                guy.apply_wetness_morale( weather.temperature );
+            }
+            guy.set_last_updated( calendar::turn );
         }
     }
     g->cleanup_dead();

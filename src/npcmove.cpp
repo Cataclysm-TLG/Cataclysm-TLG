@@ -6022,10 +6022,16 @@ std::vector<npc::scored_water_source> npc::find_nearby_water_sources() const
 std::vector<npc::scored_item> npc::find_nearby_food( map &here, bool require_visibility )
 {
     std::vector<scored_item> results;
-    if( is_player_ally() && !rules.has_flag( ally_rule::allow_pick_up ) ) {
+    if( is_player_ally() && !rules.has_flag( ally_rule::allow_pick_up ) && require_visibility ) {
         return results;
     }
-    const int want_hunger = std::max( 0, get_hunger() );
+    int want_hunger = std::max( 0, get_hunger() );
+
+    // Hack to get offscreen eating to work.
+    if( !require_visibility ) {
+        want_hunger = 300;
+    }
+
     const int want_quench = std::max( 0, get_thirst() );
 
     static const std::string locked_string( "LOCKED" );
@@ -6043,7 +6049,7 @@ std::vector<npc::scored_item> npc::find_nearby_food( map &here, bool require_vis
             return false;
         }
         float w = rate_food( *this, it, want_hunger, want_quench );
-        
+
         return w > 0.0f && will_eat( it ).success();
     };
 

@@ -1595,7 +1595,6 @@ void suffer::from_exertion( Character &you )
 
 void suffer::without_sleep( Character &you, const int sleep_deprivation )
 {
-    // redo as a snippet?
     if( sleep_deprivation >= SLEEP_DEPRIVATION_HARMLESS ) {
         if( one_turn_in( 50_minutes ) ) {
             switch( dice( 1, 4 ) ) {

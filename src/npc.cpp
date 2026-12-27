@@ -11,6 +11,7 @@
 
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
+#include "activity_tracker.h"
 #include "activity_type.h"
 #include "auto_pickup.h"
 #include "basecamp.h"
@@ -83,6 +84,7 @@
 #include "vehicle.h"
 #include "viewer.h"
 #include "visitable.h"
+#include "vitamin.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
 #include "weather.h"
@@ -189,6 +191,11 @@ static const trait_id trait_SHOUT3( "SHOUT3" );
 static const trait_id trait_SNARL( "SNARL" );
 static const trait_id trait_SQUEAMISH( "SQUEAMISH" );
 static const trait_id trait_TERRIFYING( "TERRIFYING" );
+
+static const vitamin_id vitamin_calcium( "calcium" );
+static const vitamin_id vitamin_iron( "iron" );
+static const vitamin_id vitamin_mutant_toxin( "mutant_toxin" );
+static const vitamin_id vitamin_vitC( "vitC" );
 
 class monfaction;
 
@@ -3435,22 +3442,6 @@ void npc::on_unload()
 {
 }
 
-void npc::update_bodytemp_and_wetness()
-{
-    update_bodytemp();
-    update_body_wetness( *get_weather().weather_precise );
-}
-
-// A throtled version of player::update_body since npc's don't need to-the-turn updates.
-void npc::npc_update_body()
-{
-    if( calendar::once_every( 10_seconds ) ) {
-        update_body( last_updated, calendar::turn );
-        last_updated = calendar::turn;
-        update_bodytemp_and_wetness();
-    }
-}
-
 void npc::on_load( map *here )
 {
     const auto advance_effects = [&]( const time_duration & elapsed_dur ) {
@@ -3476,7 +3467,6 @@ void npc::on_load( map *here )
         // This is pretty accurate as long as the equilibrium doesn't change too much during the period
         focus_pool = static_cast<int>( focus_ratio * focus_pool + ( 1 - focus_ratio ) * equilibrium );
     };
-
     // Capped at 1 year to prevent the game from exploding. Non-followers cap at 7 days.
     // TODO: Static NPCs could probably skip most of this and just magically get better in a day or two.
     time_duration dt_cap = 7_days;
@@ -3487,13 +3477,22 @@ void npc::on_load( map *here )
     const time_duration interval = dt > 2_days ? 8_hours : 30_minutes;
 
     // !!!!!! FIXME: Take available antibiotics or fungals as needed, heal wounds, mend bones.
-    
-    last_updated = calendar::turn;
     time_point cur = calendar::turn - dt;
     add_msg_debug( debugmode::DF_NPC, "on_load() by %s, %d turns", get_name(), to_turns<int>( dt ) );
     // First update with chosen granularity, then 5 minutes, then turns.
-    for( ; cur < calendar::turn - 30_minutes; cur += interval + 1_turns ) {
+    while( cur < calendar::turn - 30_minutes ) {
+        // If we are catching up more than 16 hours, assume we rested enough to reset most of our needs.
+        if( dt > 16_hours ) {
+            initialize_stomach_contents();
+            set_hunger( 0 );
+            set_fatigue( 0 );
+            set_sleep_deprivation( 0 );
+            activity_history.weary_clear();
+            activity_history.reset_current_turn();
+        }
+        set_thirst( 0 );
         update_body( cur, cur + interval );
+        suffer();
         advance_effects( interval );
         advance_focus( to_minutes<int>( interval ) );
         // Quick patch to get NPC followers to somewhat feed themselves when the player is away.
@@ -3504,6 +3503,15 @@ void npc::on_load( map *here )
                     continue;
                 }
                 const nutrients food_nutrients = compute_effective_nutrients( *it );
+                for( const auto &vitamin : food_nutrients.vitamins() ) {
+                    std::map<vitamin_id, int> vitamins;
+                    // Absorb necessary vitamins but don't turbo OD on drugs.
+                    if( vitamin.first == vitamin_calcium || vitamin.first == vitamin_iron ||
+                        vitamin.first == vitamin_vitC || vitamin.first == vitamin_mutant_toxin ) {
+                        vitamins[vitamin.first] = vitamin.second;
+                        vitamins_mod( effect_vitamin_mod( vitamins ) );
+                    }
+                }
                 set_stored_kcal( get_stored_kcal() + food_nutrients.kcal() );
                 food.loc.remove_item();
                 if( get_bmi_fat() >= character_weight_category::skinny ) {
@@ -3511,24 +3519,27 @@ void npc::on_load( map *here )
                 }
             }
         }
+        cur += interval + 1_turns;
     }
-    for( ; cur < calendar::turn - 5_minutes; cur += 5_minutes + 1_turns ) {
+    while( cur < calendar::turn - 5_minutes ) {
         update_body( cur, cur + 5_minutes );
         advance_effects( 5_minutes );
         advance_focus( 5 );
+        cur += 5_minutes + 1_turns;
     }
-    for( ; cur < calendar::turn; cur += 1_turns ) {
+    while( cur < calendar::turn ) {
         update_body( cur, cur + 1_turns );
         process_effects();
         if( ( cur - calendar::turn_zero ) % 1_minutes == 0_turns ) {
             update_mental_focus();
         }
+        cur += 1_turns;
     }
 
-    // Reconcile body temperature and wetness with current weather.
-    // The catch-up loops above ran update_body() but not update_bodytemp();
-    // one recompute at current conditions is enough since temp converges fast.
-    update_bodytemp_and_wetness();
+    update_bodytemp();
+    weather_manager weather = get_weather();
+    update_body_wetness( *weather.weather_precise );
+    apply_wetness_morale( weather.temperature );
 
     if( dt > 0_turns ) {
         // This ensures food is properly rotten at load
@@ -3674,6 +3685,11 @@ overmap_location_str_id npc::get_location_for( const npc_need &need )
 std::ostream &operator<< ( std::ostream &os, const npc_need &need )
 {
     return os << npc::get_need_str_id( need );
+}
+
+time_point npc::get_last_updated() const
+{
+    return last_updated;
 }
 
 bool npc::will_accept_from_player( const item &it ) const

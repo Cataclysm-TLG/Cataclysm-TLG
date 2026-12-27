@@ -4378,7 +4378,7 @@ void Character::reset_stats()
 
     // Reset our stats to normal levels
     // Any persistent buffs/debuffs will take place in effects,
-    // player::suffer(), etc.
+    // Character::suffer(), etc.
 
     // repopulate the stat fields
     str_cur = str_max + get_str_bonus();
@@ -5450,12 +5450,6 @@ int Character::weary_threshold() const
 {
     const int bmr = base_bmr();
     int threshold = static_cast<int>( std::round( bmr * 0.54 ) );
-    // reduce by 1% per 14 points of fatigue after 150 points
-    threshold *= 1.0f - ( ( std::max( fatigue, -20 ) - 150 ) / 1400.0f );
-    // Each 2 points of morale increase or decrease by 1%
-    threshold *= 1.0f + ( get_morale_level() / 200.0f );
-    // TODO: Hunger effects this
-
     return std::max( threshold, bmr / 10 );
 }
 
