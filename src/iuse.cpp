@@ -4554,7 +4554,7 @@ std::optional<int> iuse::boltcutters( Character *p, item *it, const tripoint_bub
     if( !f( pnt ) ) {
         if( pnt == p->pos_bub() ) {
             p->add_msg_if_player( m_info,
-                                  _( "You neatly sever all of the veins and arteries in your body.  Oh, wait; never mind." ) );
+                                  _( "You neatly sever all of the veins and arteries in your body.  Oh, wait; nevermind." ) );
         } else {
             p->add_msg_if_player( m_info, _( "You can't cut that." ) );
         }
@@ -5237,7 +5237,7 @@ std::optional<int> iuse::robotcontrol( Character *p, item *it, const tripoint_bu
             pick_robot.callback = &callback;
             pick_robot.query();
             if( pick_robot.ret < 0 || static_cast<size_t>( pick_robot.ret ) >= mons.size() ) {
-                p->add_msg_if_player( m_info, _( "Never mind" ) );
+                p->add_msg_if_player( m_info, _( "Nevermind" ) );
                 return 1;
             }
             const size_t mondex = pick_robot.ret;

@@ -967,20 +967,20 @@ void Character::initialize( bool learn_recipes )
 
     set_wielded_item( item() );
 
-    // Grab skills from profession and increment level
-    // We want to do this before the recipes
+    // Grab skills from profession and increment level.
+    // We want to do this before the recipes.
     for( const profession::StartingSkill &e : prof->skills() ) {
         mod_skill_level( e.first, e.second );
     }
 
     set_skills_from_hobbies();
 
-    // setup staring bank money
+    // Set starting bank money.
     cash = prof->starting_cash().value_or( rng( -200000, 200000 ) );
 
     randomize_heartrate();
 
-    //set stored kcal to a normal amount for your height
+    // Set stored kcal to a normal amount for your height.
     set_stored_kcal( get_healthy_kcal() );
     if( has_trait( trait_XS ) ) {
         set_stored_kcal( std::floor( get_stored_kcal() / 5 ) );
@@ -1016,24 +1016,24 @@ void Character::initialize( bool learn_recipes )
     }
 
     set_bionics_from_hobbies();
-    // Adjust current energy level to maximum
+    // Adjust current energy level to maximum.
     set_power_level( get_max_power_level() );
 
-    // Add profession proficiencies
+    // Add profession proficiencies.
     for( const proficiency_id &pri : prof->proficiencies() ) {
         add_proficiency( pri );
     }
 
-    // Add profession recipes
+    // Add profession recipes.
     for( const recipe_id &id : prof->recipes() ) {
         const recipe &r = recipe_dictionary::get_craft( id->result() );
         learn_recipe( &r );
     }
 
-    // Add hobby proficiencies
+    // Add hobby proficiencies.
     set_proficiencies_from_hobbies();
 
-    // Add hobby recipes
+    // Add hobby recipes.
     set_recipes_from_hobbies();
 
     // Activate some mutations right from the start.
@@ -1048,7 +1048,7 @@ void Character::initialize( bool learn_recipes )
     // Ensure that persistent morale effects (e.g. Optimist) are present at the start.
     apply_persistent_morale();
 
-    // Restart cardio accumulator
+    // Restart cardio accumulator.
     reset_cardio_acc();
 
     recalc_speed_bonus();
@@ -1058,6 +1058,9 @@ void Character::initialize( bool learn_recipes )
             activate_bionic( bio );
         }
     }
+
+    // Reset weariness, in case some bad data was lurking there.
+    activity_history.weary_clear();
 }
 
 void avatar::initialize( character_type type )

@@ -806,6 +806,10 @@ class Creature : public viewer
             return reachable_zone;
         }
 
+        void set_last_updated( const time_point &to ) {
+            last_updated = to;
+        }
+
     private:
         /** This number establishes a partition of zones on the map that have shared
          * reachability/visibility. In short, if you aren't in the same zone as some other monster,
