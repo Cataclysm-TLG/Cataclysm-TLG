@@ -6053,7 +6053,11 @@ std::vector<npc::scored_item> npc::find_nearby_food( map &here, bool require_vis
         return w > 0.0f && will_eat( it ).success();
     };
 
-    for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 6 ) ) {
+    int radius = 6;
+    if( !require_visibility ) {
+        radius = 30;
+    }
+    for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), radius ) ) {
         if( is_no_go_position( here.get_abs( p ) ) ) {
             continue;
         }
