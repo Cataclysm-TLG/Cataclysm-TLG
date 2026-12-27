@@ -12,7 +12,7 @@ TLG's primary aim is to preserve Cataclysm's depth and respect for plausibility 
 
 ## Links
 
-Website: cataclysmtlg.com
+Website: https://cataclysmtlg.com
 
 Discord: 
 
