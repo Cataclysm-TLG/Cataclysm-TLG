@@ -975,7 +975,7 @@ void Character::initialize( bool learn_recipes )
 
     set_skills_from_hobbies();
 
-    // Set staring bank money.
+    // Set starting bank money.
     cash = prof->starting_cash().value_or( rng( -200000, 200000 ) );
 
     randomize_heartrate();
