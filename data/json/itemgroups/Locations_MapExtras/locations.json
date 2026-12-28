@@ -2007,8 +2007,7 @@
       { "item": "survnote", "prob": 1 },
       { "item": "kittel", "prob": 25 },
       { "item": "kippah", "prob": 50 },
-      { "item": "tallit_gadol", "prob": 45 },
-      { "item": "tallit_katan", "prob": 20 }
+      { "item": "tallit", "prob": 50 }
     ]
   },
   {

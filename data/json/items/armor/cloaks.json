@@ -17,7 +17,7 @@
     "warmth": 8,
     "material_thickness": 0.1,
     "environmental_protection": 1,
-    "flags": [ "OVERSIZE", "BELTED", "ALLOWS_NATURAL_ATTACKS", "POCKETS", "COLLAR" ],
+    "flags": [ "OVERSIZE", "BELTED", "ALLOWS_NATURAL_ATTACKS", "POCKETS", "COLLAR", "ALLOWS_WINGS" ],
     "use_action": [ "POST_UP" ],
     "armor": [
       {
@@ -97,7 +97,7 @@
       "TRADER_AVOID",
       "NO_TAKEOFF",
       "NONCONDUCTIVE",
-      "ALLOWS_NATURAL_ATTACKS"
+      "ALLOWS_NATURAL_ATTACKS", "ALLOWS_WINGS", "ALLOWS_TAIL"
     ],
     "armor": [
       {
@@ -1883,7 +1883,7 @@
     "color": "red",
     "warmth": 15,
     "material_thickness": 0.5,
-    "flags": [ "OVERSIZE", "BELTED", "POCKETS" ],
+    "flags": [ "OVERSIZE", "BELTED", "POCKETS", "ALLOWS_WINGS" ],
     "armor": [
       {
         "encumbrance": 8,
@@ -1959,7 +1959,7 @@
     "warmth": 10,
     "material_thickness": 0.4,
     "environmental_protection": 2,
-    "flags": [ "OVERSIZE", "BELTED", "POCKETS" ],
+    "flags": [ "OVERSIZE", "BELTED", "POCKETS", "ALLOWS_WINGS" ],
     "armor": [
       { "encumbrance": 4, "coverage": 65, "covers": [ "torso" ] },
       {
@@ -2087,7 +2087,7 @@
     "warmth": 18,
     "material_thickness": 0.4,
     "environmental_protection": 3,
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "POCKETS", "COLLAR" ]
+    "flags": [ "OVERSIZE", "HOOD", "BELTED", "POCKETS", "COLLAR", "ALLOWS_WINGS" ]
   },
   {
     "id": "cloak_denim",
@@ -2105,7 +2105,7 @@
     "looks_like": "coat_rain",
     "symbol": "[",
     "color": "light_blue",
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "STURDY", "POCKETS" ],
+    "flags": [ "OVERSIZE", "HOOD", "BELTED", "STURDY", "POCKETS", "ALLOWS_WINGS" ],
     "environmental_protection": 2,
     "armor": [
       {
@@ -2183,7 +2183,7 @@
     "color": "dark_gray",
     "warmth": 6,
     "material_thickness": 0.1,
-    "flags": [ "OVERSIZE", "BELTED", "POCKETS" ],
+    "flags": [ "OVERSIZE", "BELTED", "POCKETS", "ALLOWS_WINGS" ],
     "variant_type": "generic",
     "armor": [
       {
@@ -2273,7 +2273,7 @@
     "color": "dark_gray",
     "warmth": 6,
     "material_thickness": 0.1,
-    "flags": [ "OVERSIZE", "BELTED", "POCKETS", "HOOD" ],
+    "flags": [ "OVERSIZE", "BELTED", "POCKETS", "HOOD", "ALLOWS_WINGS" ],
     "variant_type": "generic",
     "environmental_protection": 1,
     "armor": [
@@ -2365,7 +2365,7 @@
     "warmth": 60,
     "material_thickness": 2.0,
     "environmental_protection": 3,
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "RAINPROOF", "POCKETS" ],
+    "flags": [ "OVERSIZE", "HOOD", "BELTED", "RAINPROOF", "POCKETS", "ALLOWS_WINGS" ],
     "armor": [
       {
         "encumbrance": 8,
@@ -2441,7 +2441,7 @@
     "warmth": 40,
     "material_thickness": 1.5,
     "environmental_protection": 3,
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "RAINPROOF", "POCKETS" ],
+    "flags": [ "OVERSIZE", "HOOD", "BELTED", "RAINPROOF", "POCKETS", "ALLOWS_WINGS" ],
     "armor": [
       {
         "encumbrance": 8,
@@ -2517,7 +2517,7 @@
     "warmth": 50,
     "material_thickness": 0.6,
     "environmental_protection": 2,
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "POCKETS" ],
+    "flags": [ "OVERSIZE", "HOOD", "BELTED", "POCKETS", "ALLOWS_WINGS" ],
     "armor": [
       {
         "encumbrance": 6,
@@ -2605,7 +2605,7 @@
       },
       { "type": "link_up", "cable_length": 5, "charge_rate": "140 W" }
     ],
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "SOFT", "NO_REPAIR", "RAINPROOF", "POCKETS", "COLLAR", "NO_UNLOAD", "NO_RELOAD" ],
+    "flags": [ "OVERSIZE", "HOOD", "BELTED", "SOFT", "NO_REPAIR", "RAINPROOF", "POCKETS", "COLLAR", "NO_UNLOAD", "NO_RELOAD", "ALLOWS_WINGS" ],
     "armor": [
       {
         "encumbrance": 25,
@@ -2685,7 +2685,7 @@
       "COLLAR",
       "SPAWN_ACTIVE",
       "NO_UNLOAD",
-      "NO_RELOAD"
+      "NO_RELOAD", "ALLOWS_WINGS"
     ],
     "power_draw": "1 kW",
     "revert_to": "optical_cloak",
@@ -2721,7 +2721,7 @@
     "material_thickness": 0.5,
     "environmental_protection": 2,
     "use_action": [ "DIRECTIONAL_HOLOGRAM", { "type": "link_up", "cable_length": 5, "charge_rate": "140 W" } ],
-    "flags": [ "OVERSIZE", "HOOD", "WATERPROOF", "BELTED", "SOFT" ],
+    "flags": [ "OVERSIZE", "HOOD", "WATERPROOF", "BELTED", "SOFT", "ALLOWS_WINGS" ],
     "armor": [
       { "encumbrance": 10, "coverage": 70, "covers": [ "torso", "arm_l", "arm_r" ] },
       {
@@ -2800,7 +2800,7 @@
     "warmth": 35,
     "material_thickness": 0.6,
     "environmental_protection": 2,
-    "flags": [ "BELTED", "OVERSIZE", "POCKETS" ],
+    "flags": [ "BELTED", "OVERSIZE", "POCKETS", "ALLOWS_WINGS", "ALLOWS_WINGS" ],
     "armor": [
       { "encumbrance": 7, "coverage": 85, "covers": [ "torso" ] },
       {
@@ -2855,7 +2855,7 @@
     "weight": "30 g",
     "volume": "50 ml",
     "to_hit": -1,
-    "flags": [ "RAINPROOF", "OVERSIZE", "HOOD", "BELTED" ],
+    "flags": [ "RAINPROOF", "OVERSIZE", "HOOD", "BELTED", "ALLOWS_WINGS" ],
     "environmental_protection": 3,
     "material_thickness": 0.1,
     "armor": [ { "coverage": 90, "covers": [ "torso" ], "encumbrance": 3 } ]
@@ -2874,7 +2874,7 @@
     "material": [ "vinyl" ],
     "weight": "280 g",
     "volume": "250 ml",
-    "flags": [ "RAINPROOF", "HOOD", "OVERSIZE", "BELTED", "TRANSPARENT", "POCKETS" ],
+    "flags": [ "RAINPROOF", "HOOD", "OVERSIZE", "BELTED", "TRANSPARENT", "POCKETS", "ALLOWS_WINGS" ],
     "environmental_protection": 4,
     "material_thickness": 0.4,
     "armor": [
@@ -2981,7 +2981,7 @@
     ],
     "warmth": 15,
     "material_thickness": 2,
-    "flags": [ "OVERSIZE", "RAINPROOF", "BELTED", "POCKETS" ]
+    "flags": [ "OVERSIZE", "RAINPROOF", "BELTED", "POCKETS", "ALLOWS_WINGS" ]
   },
   {
     "id": "snuggie",
@@ -3001,7 +3001,7 @@
     "warmth": 50,
     "material_thickness": 2,
     "environmental_protection": 1,
-    "flags": [ "UNRESTRICTED", "OUTER", "POCKETS", "HOOD" ],
+    "flags": [ "UNRESTRICTED", "OUTER", "POCKETS", "HOOD", "ALLOWS_WINGS" ],
     "armor": [
       {
         "encumbrance": 20,

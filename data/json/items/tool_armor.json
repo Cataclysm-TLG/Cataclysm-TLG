@@ -16,7 +16,7 @@
     "sided": true,
     "warmth": 8,
     "material_thickness": 1,
-    "flags": [ "OUTER", "SPLINT" ],
+    "flags": [ "OUTER", "SPLINT", "ALLOWS_WINGS" ],
     "armor": [ { "encumbrance": 70, "coverage": 75, "covers": [ "arm_l", "arm_r", "wing_bird_l", "wing_bird_r" ] } ]
   },
   {
@@ -32,7 +32,7 @@
     "price": "250 USD",
     "price_postapoc": "50 cent",
     "material": [ "wood", "cotton" ],
-    "flags": [ "OVERSIZE", "PREFIX_XL", "OUTER", "SPLINT" ]
+    "flags": [ "OVERSIZE", "PREFIX_XL", "OUTER", "SPLINT", "ALLOWS_WINGS" ]
   },
   {
     "id": "arm_xs_splint",
@@ -46,7 +46,7 @@
     "volume": "500 ml",
     "price": "150 USD",
     "price_postapoc": "50 cent",
-    "flags": [ "UNDERSIZE", "OUTER", "SPLINT", "PREFIX_XS" ]
+    "flags": [ "UNDERSIZE", "OUTER", "SPLINT", "PREFIX_XS", "ALLOWS_WINGS" ]
   },
   {
     "id": "tourniquet_upper",
@@ -66,7 +66,7 @@
     "warmth": 0,
     "material_thickness": 1,
     "use_action": { "target": "tourniquet_upper_XL", "msg": "You adjust the tourniquet.", "menu_text": "Adjust", "type": "transform" },
-    "flags": [ "WATER_FRIENDLY", "OUTER", "TOURNIQUET" ],
+    "flags": [ "WATER_FRIENDLY", "OUTER", "TOURNIQUET", "ALLOWS_WINGS" ],
     "armor": [ { "encumbrance": 70, "coverage": 10, "covers": [ "arm_l", "arm_r" ] } ]
   },
   {
@@ -79,7 +79,7 @@
     "looks_like": "tourniquet_upper",
     "sided": true,
     "use_action": { "target": "tourniquet_upper_XS", "msg": "You adjust the tourniquet.", "menu_text": "Adjust", "type": "transform" },
-    "flags": [ "WATER_FRIENDLY", "OUTER", "TOURNIQUET", "OVERSIZE", "PREFIX_XL" ]
+    "flags": [ "WATER_FRIENDLY", "OUTER", "TOURNIQUET", "OVERSIZE", "PREFIX_XL", "ALLOWS_WINGS" ]
   },
   {
     "id": "tourniquet_upper_XS",
@@ -92,7 +92,7 @@
     "covers": [ "arm_l", "arm_r" ],
     "sided": true,
     "use_action": { "target": "tourniquet_lower", "msg": "You adjust the tourniquet.", "menu_text": "Adjust", "type": "transform" },
-    "flags": [ "WATER_FRIENDLY", "OUTER", "TOURNIQUET", "UNDERSIZE", "PREFIX_XS" ]
+    "flags": [ "WATER_FRIENDLY", "OUTER", "TOURNIQUET", "UNDERSIZE", "PREFIX_XS", "ALLOWS_WINGS" ]
   },
   {
     "id": "tourniquet_lower",
@@ -3166,7 +3166,7 @@
       },
       { "type": "link_up", "cable_length": 3, "charge_rate": "110 W" }
     ],
-    "flags": [ "OVERSIZE", "BELTED", "ALLOWS_NATURAL_ATTACKS", "HOOD", "COLLAR", "POCKETS", "WATER_BREAK" ],
+    "flags": [ "OVERSIZE", "BELTED", "ALLOWS_NATURAL_ATTACKS", "HOOD", "COLLAR", "POCKETS", "WATER_BREAK", "ALLOWS_WINGS" ],
     "pocket_data": [
       {
         "pocket_type": "MAGAZINE_WELL",

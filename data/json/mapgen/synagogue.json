@@ -66,7 +66,7 @@
         "A": "f_torah_ark"
       },
       "place_item": [
-        { "item": "tallit_gadol", "x": 15, "y": 4, "chance": 60, "repeat": [ 2, 4 ] },
+        { "item": "tallit", "x": 15, "y": 4, "chance": 60, "repeat": [ 2, 4 ] },
         { "item": "holybook_torah_scroll", "x": 11, "y": 17, "chance": 20 },
         { "item": "holybook_torah_scroll", "x": 12, "y": 17, "chance": 20 },
         { "item": "holybook_torah_scroll", "x": 12, "y": 17, "chance": 20 },
