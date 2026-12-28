@@ -280,7 +280,7 @@
     "warmth": 1,
     "material_thickness": 1,
     "environmental_protection": 5,
-    "flags": [ "SKINTIGHT", "STURDY", "TRADER_AVOID", "FILTHY", "NO_CLEAN", "SOFT", "OVERSIZE" ]
+    "flags": [ "SKINTIGHT", "STURDY", "TRADER_AVOID", "FILTHY", "NO_CLEAN", "SOFT", "OVERSIZE", "ALLOWS_WINGS" ]
   },
   {
     "id": "migo_skin_off",
@@ -322,7 +322,7 @@
     "warmth": 1,
     "material_thickness": 1,
     "environmental_protection": 1,
-    "flags": [ "SKINTIGHT", "STURDY", "TRADER_AVOID", "SOFT" ]
+    "flags": [ "SKINTIGHT", "STURDY", "TRADER_AVOID", "SOFT", "ALLOWS_WINGS" ]
   },
   {
     "id": "feeding_kit",

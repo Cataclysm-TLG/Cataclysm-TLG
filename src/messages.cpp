@@ -667,7 +667,7 @@ class dialog
         // border_width padding_width         border_width
         //      v           v                     v
         //
-        //      | 12 seconds Never mind. x 2      |
+        //      | 12 seconds Nevermind. x 2       |
         //
         //       '-----v---' '---------v---------'
         //        time_width       msg_width

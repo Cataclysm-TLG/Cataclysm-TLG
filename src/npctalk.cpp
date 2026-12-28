@@ -2008,7 +2008,7 @@ void dialogue::gen_responses( const talk_topic &the_topic )
                 add_response( text, "TALK_TRAIN_NPC_START", pr );
             }
         }
-        add_response_none( _( "Eh, never mind." ) );
+        add_response_none( _( "Eh, nevermind." ) );
     } else if( the_topic.id == "TALK_TRAIN_SEMINAR" ) {
         const std::vector<skill_id> &sklist = actor( true )->skills_teacheable();
         const std::vector<proficiency_id> &prlist = actor( true )->proficiencies_teacheable();
@@ -2041,7 +2041,7 @@ void dialogue::gen_responses( const talk_topic &the_topic )
                 string_format( "%s: %s", _( "Spell" ), actor( true )->spell_seminar_text( sp ) );
             add_response( text, "TALK_TRAIN_SEMINAR_START", sp );
         }
-        add_response_none( _( "Eh, never mind." ) );
+        add_response_none( _( "Eh, nevermind." ) );
     } else if( the_topic.id == "TALK_TRAIN" ) {
         if( !player_character.backlog.empty() && player_character.backlog.front().id() == ACT_TRAIN &&
             player_character.backlog.front().index == actor( true )->getID().get_value() ) {
@@ -2118,7 +2118,7 @@ void dialogue::gen_responses( const talk_topic &the_topic )
                 add_response( text, "TALK_TRAIN_START", trained );
             }
         }
-        add_response_none( _( "Eh, never mind." ) );
+        add_response_none( _( "Eh, nevermind." ) );
     } else if( the_topic.id == "TALK_HOW_MUCH_FURTHER" ) {
         add_response_none( _( "Okay, thanks." ) );
         add_response_done( _( "Let's keep moving." ) );

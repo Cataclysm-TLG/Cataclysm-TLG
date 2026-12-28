@@ -789,6 +789,22 @@
     ]
   },
   {
+    "id": "vest_leather_mod_xs",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "armored leather vest" },
+    "copy-from": "vest_leather_mod",
+    "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
+  },
+  {
+    "id": "vest_leather_mod_xl",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "armored leather vest" },
+    "copy-from": "vest_leather_mod",
+    "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
+  },
+  {
     "id": "armor_riot_torso",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],

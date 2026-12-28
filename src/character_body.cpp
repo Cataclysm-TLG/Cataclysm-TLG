@@ -277,7 +277,7 @@ void Character::update_body( const time_point &from, const time_point &to )
         check_needs_extremes();
         update_needs( five_mins );
         regen( five_mins );
-        // Note: mend ticks once per 5 minutes, but wants rate in TURNS, not 5 minute intervals
+        // Note: mend ticks once per 5 minutes, but wants rate in seconds.
         // TODO: change @ref mend to take time_duration
         mend( five_mins * to_turns<int>( 5_minutes ) );
         activity_history.reset_activity_level();
@@ -294,27 +294,31 @@ void Character::update_body( const time_point &from, const time_point &to )
         }
     }
     bool was_sleeping = get_value( "was_sleeping" ).str() == "true";
-    if( in_sleep_state() && was_sleeping ) {
-        needs_rates tmp_rates;
-        calc_sleep_recovery_rate( tmp_rates );
-        const float fatigue_regen_rate = tmp_rates.recovery;
-        if( fatigue_regen_rate > 0.0f ) {
-            const int turns = to_turns<int>( to - from );
-            const time_duration effective_time_slept = time_duration::from_turns(
-                        roll_remainder( turns * fatigue_regen_rate ) );
-            mod_daily_sleep( effective_time_slept );
-            mod_continuous_sleep( effective_time_slept );
+    if( was_sleeping ) {
+        if( in_sleep_state() ) {
+            needs_rates tmp_rates;
+            calc_sleep_recovery_rate( tmp_rates );
+            const float fatigue_regen_rate = tmp_rates.recovery;
+            if( fatigue_regen_rate > 0.0f ) {
+                const int turns = to_turns<int>( to - from );
+                const time_duration effective_time_slept = time_duration::from_turns(
+                            roll_remainder( turns * fatigue_regen_rate ) );
+                mod_daily_sleep( effective_time_slept );
+                mod_continuous_sleep( effective_time_slept );
+            }
+        } else {
+            // Healthy sleep gets adjusted by the fatigue recovery modifier. Sleepier people need more, less sleepy people need less.
+            time_duration healthy_continuous_sleep = 6_hours * enchantment_cache->modify_value(
+                        enchant_vals::mod::FATIGUE_REGEN, 1.0 );
+            if( get_continuous_sleep() >= healthy_continuous_sleep ) {
+                set_value( "sleep_health_mult", 2 );
+            }
+            reset_continuous_sleep();
         }
     }
-    if( was_sleeping && !in_sleep_state() ) {
-        if( get_continuous_sleep() >= 6_hours ) {
-            set_value( "sleep_health_mult", 2 );
-        }
-        reset_continuous_sleep();
-    }
-    if( calendar::once_every( 12_hours ) ) {
+    if( calendar::once_every( 24_hours ) ) {
         const int sleep_health_mult = get_value( "sleep_health_mult" ).dbl();
-        mod_daily_health( sleep_health_mult * to_hours<int>( get_daily_sleep() ), 10 );
+        mod_daily_health( sleep_health_mult * ( to_hours<int>( get_daily_sleep() ) / 2.0 ), 6 );
         set_value( "sleep_health_mult", 1 );
     }
     if( calendar::once_every( 1_days ) ) {
@@ -336,8 +340,9 @@ void Character::update_body( const time_point &from, const time_point &to )
     activity_history.new_turn( in_sleep_state() );
     // Lifestyle and cardio stuff.
     if( calendar::once_every( 1_days ) ) {
-        // not getting below half stamina even once in a whole day is not healthy
-        if( get_value( "got_to_half_stam" ).is_empty() ) {
+        // Not getting below half stamina even once in a whole day is not healthy.
+        // Exempt NPCs from this as it's a lot of faff.
+        if( get_value( "got_to_half_stam" ).is_empty() && !is_npc() ) {
             mod_daily_health( -5, -200 );
         } else {
             remove_value( "got_to_half_stam" );
@@ -451,6 +456,7 @@ void Character::update_body( const time_point &from, const time_point &to )
         as_avatar()->update_cardio_acc();
         as_avatar()->advance_daily_calories();
     }
+    last_updated = to;
 }
 
 /* Here lies the intended effects of body temperature

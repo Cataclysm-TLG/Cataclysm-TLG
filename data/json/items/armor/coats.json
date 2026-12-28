@@ -2021,38 +2021,6 @@
     "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
   },
   {
-    "id": "vest_leather_xs",
-    "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
-    "name": { "str": "leather vest" },
-    "copy-from": "vest_leather",
-    "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
-  },
-  {
-    "id": "vest_leather_xl",
-    "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
-    "name": { "str": "leather vest" },
-    "copy-from": "vest_leather",
-    "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
-  },
-  {
-    "id": "vest_leather_mod_xs",
-    "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
-    "name": { "str": "armored leather vest" },
-    "copy-from": "vest_leather_mod",
-    "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
-  },
-  {
-    "id": "vest_leather_mod_xl",
-    "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
-    "name": { "str": "armored leather vest" },
-    "copy-from": "vest_leather_mod",
-    "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
-  },
-  {
     "id": "coat_fur",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
@@ -2114,12 +2082,42 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str": "fur vest" },
     "description": "A warm vest made of animal fur.",
-    "copy-from": "vest_leather",
-    "material": "fur",
-    "color": "brown",
-    "material_thickness": 2.0,
+    "weight": "997 g",
+    "volume": "2500 ml",
+    "price": "55 USD",
+    "price_postapoc": "2 USD 50 cent",
+    "to_hit": 1,
+    "material": [ "fur" ],
+    "symbol": "[",
+    "looks_like": "vest",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "650 ml",
+        "max_contains_weight": "3 kg",
+        "max_item_length": "15 cm",
+        "moves": 80
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "800 ml",
+        "max_contains_weight": "3 kg",
+        "max_item_length": "15 cm",
+        "moves": 120
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "800 ml",
+        "max_contains_weight": "3 kg",
+        "max_item_length": "15 cm",
+        "moves": 120
+      }
+    ],
     "warmth": 70,
-    "extend": { "flags": [ "COLLAR" ] }
+    "material_thickness": 2.0,
+    "environmental_protection": 1,
+    "flags": [ "VARSIZE", "POCKETS", "OUTER", "RAINPROOF", "COLLAR" ],
+    "armor": [ { "encumbrance": [ 20, 22 ], "coverage": 95, "covers": [ "torso" ] } ]
   },
   {
     "id": "vest_fur_xs",
@@ -4059,11 +4057,6 @@
       { "covers": [ "torso" ], "specifically_covers": [ "torso_lower" ], "coverage": 100, "encumbrance": 3 },
       { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95 },
       {
-        "covers": [ "arm_l", "arm_r" ],
-        "specifically_covers": [ "arm_shoulder_l", "arm_shoulder_r" ],
-        "coverage": 40
-      },
-      {
         "covers": [ "leg_l", "leg_r" ],
         "specifically_covers": [ "leg_draped_l", "leg_draped_r" ],
         "coverage": 60,
@@ -4429,13 +4422,7 @@
     "flags": [ "VARSIZE", "FANCY" ],
     "armor": [
       { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "encumbrance": [ 8, 12 ], "coverage": 60 },
-      { "covers": [ "torso" ], "specifically_covers": [ "torso_lower" ], "coverage": 80 },
-      {
-        "covers": [ "arm_l", "arm_r" ],
-        "specifically_covers": [ "arm_shoulder_l", "arm_shoulder_r" ],
-        "coverage": 40,
-        "encumbrance": [ 2, 2 ]
-      }
+      { "covers": [ "torso" ], "specifically_covers": [ "torso_lower" ], "coverage": 80 }
     ]
   },
   {

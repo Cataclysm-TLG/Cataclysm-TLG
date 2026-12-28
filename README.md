@@ -12,7 +12,7 @@ TLG's primary aim is to preserve Cataclysm's depth and respect for plausibility 
 
 ## Links
 
-Website: cataclysmtlg.com
+Website: https://cataclysmtlg.com
 
 Discord: 
 
@@ -26,10 +26,6 @@ Some code distributed with the project is not part of the project and is release
 This project would not be possible without the work of thousands of contributions from the original project, [Cataclysm: Dark Days Ahead](https://github.com/CleverRaven/Cataclysm-DDA)
 
 ## Frequently Asked Questions
-
-#### I am coming from Cataclysm: Dark Days Ahead, what has changed in this fork?
-
-See [CHANGELOG.md](doc/CHANGELOG.md)
 
 #### Is there a tutorial?
 

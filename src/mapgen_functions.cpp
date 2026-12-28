@@ -1989,8 +1989,7 @@ void mapgen_ocean_shore( mapgendata &dat )
     // For each of our valid shoreline line segments, generate a slightly more interesting
     // set of line segments by splitting the line into four segments with jittered
     // midpoints.
-    // Draw water after the sand to make sure we don't get too much sand.  Everyone hates sand,
-    // it's coarse and - you know what, never mind.
+    // Draw water after the sand to make sure we don't get too much sand.
     for( auto &ls : line_segments ) {
         const point_bub_ms mp1 = jittered_midpoint( ls[0], ls[1] );
         const point_bub_ms mp2 = jittered_midpoint( ls[0], mp1 );

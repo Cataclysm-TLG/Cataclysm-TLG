@@ -897,7 +897,7 @@
     "id": "EOC_boomer_claymore",
     "effect": [
       {
-        "npc_explosion": { "power": 15, "max_noise": 65, "distance_factor": 0.8, "shrapnel": { "casing_mass": 3, "fragment_mass": 0.009 } }
+        "npc_explosion": { "power": 15, "max_noise": 45, "distance_factor": 0.8, "shrapnel": { "casing_mass": 3, "fragment_mass": 0.009 } }
       }
     ]
   },

@@ -32,6 +32,11 @@
     "type": "json_flag"
   },
   {
+    "id": "ALLOWS_WINGS",
+    "//": "Makes torso gear compatable with the WINGS_INSECT mutation.",
+    "type": "json_flag"
+  },
+  {
     "id": "ALLOWS_TALONS",
     "//": "Makes footwear compatable with the RAP_TALONS mutation.",
     "type": "json_flag"
