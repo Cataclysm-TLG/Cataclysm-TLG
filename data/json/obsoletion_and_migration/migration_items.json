@@ -4680,5 +4680,15 @@
     "type": "MIGRATION",
     "id": "kiln_full",
     "replace": "sheet_metal"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tallit_katan",
+    "replace": "tallit"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tallit_gadol",
+    "replace": "tallit"
   }
 ]
