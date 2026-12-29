@@ -2418,6 +2418,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                         veh->velocity = 200;
                         here.move_vehicle( *veh, { delta.x(), delta.y(), 0 }, veh->face );
                         player_character.set_moves( 0 );
+                        veh->velocity = 0;
                     }
                     break;
                 }
@@ -2531,6 +2532,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                         veh->velocity = 200;
                         here.move_vehicle( *veh, tripoint_rel_ms::below, veh->face );
                         player_character.set_moves( 0 );
+                        veh->velocity = 0;
                     }
                 }
             }
@@ -2558,6 +2560,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                         veh->velocity = 200;
                         here.move_vehicle( *veh, tripoint_rel_ms::above, veh->face );
                         player_character.set_moves( 0 );
+                        veh->velocity = 0;
                     }
                 }
             }
