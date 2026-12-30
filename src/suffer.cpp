@@ -1561,12 +1561,13 @@ static void apply_weariness( Character &you, int level, int old )
     }
 
     /*
-     * It's possible that old == level, but we need to make sure we're removing
-     * the old effect when that's not true It's simple enough to just remove
-     * the old effect then apply the new, effect, because no change will happen
-     * if they're equal
+     * Ensure that we're not rocking two different weariness levels at the same time.
      */
-    you.remove_effect( weary_effects[old] );
+    for( const efftype_id &effect : weary_effects ) {
+        if( effect != weary_effects[level] ) {
+            you.remove_effect( effect );
+        }
+    }
     you.add_effect( weary_effects[level], 1_turns, true );
     apply_weary_message( you, level, old );
 }

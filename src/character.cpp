@@ -791,7 +791,7 @@ bool Character::has_martialart( const matype_id &m ) const
 
 int Character::get_oxygen_max() const
 {
-    return 30 + ( has_bionic( bio_synlungs ) ? 30 : 2 * str_cur );
+    return 30 + ( has_active_bionic( bio_synlungs ) ? 30 : 2 * str_cur );
 }
 
 bool Character::can_recover_oxygen() const
