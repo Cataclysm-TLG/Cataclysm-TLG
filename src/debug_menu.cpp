@@ -159,7 +159,6 @@ static const faction_id faction_no_faction( "no_faction" );
 static const faction_id faction_your_followers( "your_followers" );
 
 static const itype_id itype_architect_cube( "architect_cube" );
-static const itype_id itype_debug_backpack( "debug_backpack" );
 
 static const matype_id style_none( "style_none" );
 
@@ -286,7 +285,6 @@ std::string enum_to_string<debug_menu::debug_menu_index>( debug_menu::debug_menu
         case debug_menu::debug_menu_index::IMPORT_FOLLOWER: return "IMPORT_FOLLOWER";
         case debug_menu::debug_menu_index::EXPORT_FOLLOWER: return "EXPORT_FOLLOWER";
         case debug_menu::debug_menu_index::EXPORT_SELF: return "EXPORT_SELF";
-		case debug_menu::debug_menu_index::QUICK_SETUP: return "QUICK_SETUP";
 		case debug_menu::debug_menu_index::TOGGLE_SETUP_MUTATION: return "TOGGLE_SETUP_MUTATION";
 		case debug_menu::debug_menu_index::NORMALIZE_BODY_STAT: return "NORMALIZE_BODY_STAT";
 		case debug_menu::debug_menu_index::SIX_MILLION_DOLLAR_SURVIVOR: return "SIX_MILLION_DOLLAR_SURVIVOR";
@@ -1041,18 +1039,6 @@ static int map_uilist()
     return uilist( _( "Map…" ), uilist_initializer );
 }
 
-static int quick_setup_uilist()
-{
-    const std::vector<uilist_entry> uilist_initializer = {
-        { uilist_entry( debug_menu_index::QUICK_SETUP, true, 'Q', _( "Quick setup…" ) ) },
-        { uilist_entry( debug_menu_index::TOGGLE_SETUP_MUTATION, true, 't', _( "Toggle debug mutations" ) ) },
-        { uilist_entry( debug_menu_index::NORMALIZE_BODY_STAT, true, 'n', _( "Normalize body stats" ) ) },
-        { uilist_entry( debug_menu_index::SIX_MILLION_DOLLAR_SURVIVOR, true, 'B', _( "Install ALL bionics" ) ) },
-    };
-
-    return uilist( _( "Quick setup…" ), uilist_initializer );
-}
-
 static int faction_uilist()
 {
     const std::vector<uilist_entry> uilist_initializer = {
@@ -1081,7 +1067,7 @@ static int dialogue_uilist()
 static std::optional<debug_menu_index> debug_menu_uilist( bool display_all_entries = true )
 {
     enum {
-        D_INFO, D_GAME, D_SPAWNING, D_PLAYER, D_MONSTER, D_FACTION, D_VEHICLE, D_TELEPORT, D_MAP, D_DIALOGUE, D_QUICK_SETUP
+        D_INFO, D_GAME, D_SPAWNING, D_PLAYER, D_MONSTER, D_FACTION, D_VEHICLE, D_TELEPORT, D_MAP, D_DIALOGUE
     };
 
     std::vector<uilist_entry> menu = {
@@ -1099,7 +1085,6 @@ static std::optional<debug_menu_index> debug_menu_uilist( bool display_all_entri
             { uilist_entry( D_TELEPORT,    true, 't', _( "Teleport…" ) ) },
             { uilist_entry( D_MAP,         true, 'm', _( "Map…" ) ) },
             { uilist_entry( D_DIALOGUE,    true, 'd', _( "Dialogue…" ) ) },
-            { uilist_entry( D_QUICK_SETUP, true, 'q', _( "Quick setup…" ) ) },
         };
 
         // insert debug-only menu right after "Info".
@@ -1144,9 +1129,6 @@ static std::optional<debug_menu_index> debug_menu_uilist( bool display_all_entri
                 break;
             case D_DIALOGUE:
                 action = dialogue_uilist();
-                break;
-            case D_QUICK_SETUP:
-                action = quick_setup_uilist();
                 break;
 
             default:
@@ -4492,27 +4474,6 @@ void debug()
             cata_path export_name = prepare_export_dir_and_find_unused_name( get_avatar().name );
             get_avatar().export_as_npc( export_name );
             popup( _( "Written: %s" ), export_name.get_unrelative_path().string() );
-            break;
-        }
-
-        case debug_menu_index::QUICK_SETUP: {
-            if( !debug_mode ) {
-                // Turn on debug mode if not already on, but without any filters enabled (to prevent log spam).
-                // Save a few keypresses.
-                debug_mode = true;
-                debugmode::enabled_filters.clear();
-            }
-            Character &u = get_avatar();
-            normalize_body( u );
-            // Specifically only adds mutations instead of toggling them.
-            u.set_mutations( setup_traits );
-            u.remove_weapon();
-            u.clear_worn();
-            item backpack( itype_debug_backpack );
-            u.wear_item( backpack );
-            for( const std::pair<const skill_id, SkillLevel> &pair : u.get_all_skills() ) {
-                u.set_skill_level( pair.first, 10 );
-            }
             break;
         }
 

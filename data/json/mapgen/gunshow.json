@@ -186,7 +186,7 @@
     "type": "item_group",
     "id": "kitted_kord",
     "subtype": "collection",
-    "container-item": "rifle_case_soft",
+    "container-item": "range_bag",
     "items": [
       { "item": "kord", "prob": 100 },
       { "item": "shoulder_strap", "prob": 100 },

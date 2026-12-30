@@ -33,7 +33,7 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 60 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
@@ -49,7 +49,7 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 60 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
@@ -65,13 +65,11 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 60 },
-        "transparent": true,
-        "flag_restriction": [ "BELT_CLIP" ]
+        "transparent": true
       },
       {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "4 L",
@@ -80,12 +78,11 @@
         "min_item_length": "40 cm",
         "moves": 300,
         "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
+        "description": "Compression strap.",
         "ripoff": 5,
         "transparent": true
       },
       {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "4 L",
@@ -94,7 +91,7 @@
         "min_item_length": "40 cm",
         "moves": 300,
         "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
+        "description": "Compression strap.",
         "ripoff": 5,
         "transparent": true
       }

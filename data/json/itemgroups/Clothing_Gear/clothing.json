@@ -1711,11 +1711,9 @@
     "id": "gun_cases",
     "subtype": "distribution",
     "entries": [
-      { "item": "rifle_case_soft", "prob": 50 },
-      { "item": "rifle_case_soft_leather", "prob": 30 },
-      { "item": "rifle_case_soft_2", "prob": 40 },
-      { "item": "rifle_case_soft_leather_2", "prob": 30 },
-      { "item": "rifle_case_xl_soft_leather", "prob": 30 }
+      { "item": "rifle_scabbard", "prob": 50 },
+      { "item": "rifle_scabbard_leather", "prob": 30 },
+      { "item": "range_bag", "prob": 40 }
     ]
   },
   {

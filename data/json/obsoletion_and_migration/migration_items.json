@@ -4690,5 +4690,35 @@
     "type": "MIGRATION",
     "id": "tallit_gadol",
     "replace": "tallit"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "debug_backpack",
+    "replace": "backpack"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "rifle_case_soft",
+    "replace": "rifle_scabbard"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "rifle_case_soft_leather",
+    "replace": "rifle_scabbard_leather"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "rifle_case_soft_2",
+    "replace": "range_bag"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "rifle_case_soft_leather_2",
+    "replace": "range_bag"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "rifle_case_xl_soft_leather",
+    "replace": "range_bag"
   }
 ]
