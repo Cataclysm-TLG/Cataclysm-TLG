@@ -99,7 +99,8 @@
       "NO_INSTALL_HIDDEN",
       "BOARDABLE",
       "NO_UNINSTALL",
-      "UNMOUNT_ON_DAMAGE"
+      "UNMOUNT_ON_DAMAGE",
+      "NO_MODIFY_VEHICLE"
     ],
     "breaks_into": [ { "item": "plastic_chunk", "count": [ 4, 8 ] }, { "item": "wheel_small_pair", "count": [ 0, 1 ] } ],
     "damage_reduction": { "all": 6, "stab": 4, "cut": 4 },
@@ -139,7 +140,8 @@
       "AISLE",
       "BOARDABLE",
       "NO_UNINSTALL",
-      "UNMOUNT_ON_DAMAGE"
+      "UNMOUNT_ON_DAMAGE",
+      "NO_MODIFY_VEHICLE"
     ],
     "breaks_into": [ { "item": "plastic_chunk", "count": [ 8, 10 ] }, { "item": "wheel_small_pair", "count": [ 0, 1 ] } ],
     "damage_reduction": { "all": 6, "stab": 4, "cut": 4 },
@@ -179,7 +181,8 @@
       "AISLE",
       "BOARDABLE",
       "NO_UNINSTALL",
-      "UNMOUNT_ON_DAMAGE"
+      "UNMOUNT_ON_DAMAGE",
+      "NO_MODIFY_VEHICLE"
     ],
     "breaks_into": [ { "item": "plastic_chunk", "count": [ 4, 8 ] }, { "item": "wheel_small_pair", "count": [ 0, 1 ] } ],
     "damage_reduction": { "all": 6, "stab": 4, "cut": 4 },

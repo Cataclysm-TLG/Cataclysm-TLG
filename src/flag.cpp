@@ -404,7 +404,13 @@ void json_flag::load( const JsonObject &jo, std::string_view )
     optional( jo, was_loaded, "conflicts", conflicts_ );
     optional( jo, was_loaded, "inherit", inherit_, true );
     optional( jo, was_loaded, "craft_inherit", craft_inherit_, false );
-    optional( jo, was_loaded, "requires_flag", requires_flag_ );
+    if( jo.has_string( "requires_flag" ) ) {
+        requires_flag_.push_back( jo.get_string( "requires_flag" ) );
+    } else if( jo.has_array( "requires_flag" ) ) {
+        for( const std::string &flag : jo.get_array( "requires_flag" ) ) {
+            requires_flag_.push_back( flag );
+        }
+    }
     optional( jo, was_loaded, "taste_mod", taste_mod_ );
     optional( jo, was_loaded, "restriction", restriction_ );
     optional( jo, was_loaded, "name", name_ );

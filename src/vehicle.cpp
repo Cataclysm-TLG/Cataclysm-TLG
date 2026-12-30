@@ -1312,33 +1312,53 @@ ret_val<void> vehicle::can_mount( const point_rel_ms &dp, const vpart_info &vpi 
     // Check all the flags of the part to see if they require other flags
     // If other flags are required check if those flags are present
     for( const std::string &flag : vpi.get_flags() ) {
-        const std::string &required_flag = json_flag::get( flag ).requires_flag();
+        const std::vector<std::string> &required_flag =
+            json_flag::get( flag ).requires_flag();
+
         if( required_flag.empty() ) {
             continue;
         }
-        const bool flag_found = std::any_of( parts_in_square.begin(), parts_in_square.end(),
-        [this, &required_flag]( int elem ) {
-            return part( elem ).info().has_flag( required_flag );
-        } );
+
+        const bool flag_found = std::any_of(
+            parts_in_square.begin(), parts_in_square.end(),
+            [this, &required_flag]( int elem ) {
+                const vpart_info &other = part( elem ).info();
+                return std::any_of(
+                    required_flag.begin(), required_flag.end(),
+                    [&other]( const std::string &required_flag ) {
+                        return other.has_flag( required_flag );
+                    } );
+            } );
+
         if( flag_found ) {
             continue;
         }
+
         std::set<std::string> possible_parts;
         for( const vpart_info &vpi_option : vehicles::parts::get_all() ) {
-            if( vpi_option.has_flag( required_flag ) &&
+            const bool provides_required_flag = std::any_of(
+                required_flag.begin(), required_flag.end(),
+                [&vpi_option]( const std::string &required_flag ) {
+                    return vpi_option.has_flag( required_flag );
+                } );
+
+            if( provides_required_flag &&
                 !vpi_option.has_flag( "NO_INSTALL_PLAYER" ) &&
                 !vpi_option.has_flag( "NO_INSTALL_HIDDEN" ) ) {
                 possible_parts.emplace( vpi_option.name() );
             }
         }
+
         if( possible_parts.empty() ) {
-            return ret_val<void>::make_failure( "%s flag required but no parts provide it, this is a bug",
-                                                required_flag );
+            return ret_val<void>::make_failure(
+                    "Required flags have no available parts.  This is a bug." );
         } else if( possible_parts.size() == 1 ) {
-            return ret_val<void>::make_failure( _( "Part requires %s." ), *possible_parts.begin() );
+            return ret_val<void>::make_failure(
+                    _( "Part requires %s." ), *possible_parts.begin() );
         } else {
-            return ret_val<void>::make_failure( _( "Part requires any of: %s." ),
-                                                enumerate_as_string( possible_parts, enumeration_conjunction::or_ ) );
+            return ret_val<void>::make_failure(
+                    _( "Part requires any of: %s." ),
+                    enumerate_as_string( possible_parts, enumeration_conjunction::or_ ) );
         }
     }
 
@@ -1355,8 +1375,41 @@ ret_val<void> vehicle::can_unmount( const vehicle_part &vp_to_remove, bool allow
     for( const int elem : parts_here ) {
         const vehicle_part &vp_here = parts[elem];
         for( const std::string &flag : vp_here.info().get_flags() ) {
-            if( vpi_to_remove.has_flag( json_flag::get( flag ).requires_flag() ) ) {
-                return ret_val<void>::make_failure( _( "Remove the attached %s first." ), vp_here.name() );
+            const std::vector<std::string> &required_flag =
+                json_flag::get( flag ).requires_flag();
+
+            if( required_flag.empty() ) {
+                continue;
+            }
+
+            const bool removed_part_provides_requirement = std::any_of(
+                required_flag.begin(), required_flag.end(),
+                [&vpi_to_remove]( const std::string &required_flag ) {
+                    return vpi_to_remove.has_flag( required_flag );
+                } );
+
+            if( !removed_part_provides_requirement ) {
+                continue;
+            }
+
+            const bool another_part_satisfies_requirement = std::any_of(
+                parts_here.begin(), parts_here.end(),
+                [this, &vp_to_remove, &required_flag]( int elem ) {
+                    const vehicle_part &other = part( elem );
+                    if( &other == &vp_to_remove ) {
+                        return false;
+                    }
+
+                    return std::any_of(
+                        required_flag.begin(), required_flag.end(),
+                        [&other]( const std::string &required_flag ) {
+                            return other.info().has_flag( required_flag );
+                        } );
+                } );
+
+            if( !another_part_satisfies_requirement ) {
+                return ret_val<void>::make_failure(
+                        _( "Remove the attached %s first." ), vp_here.name() );
             }
         }
     }
@@ -7821,13 +7874,22 @@ int vehicle::break_off( map &here, vehicle_part &vp, int dmg )
                 const vpart_info &vpi_here = vp_here.info();
                 bool remove = false;
                 for( const std::string &flag : vpi_here.get_flags() ) {
-                    const std::string &required_flag = json_flag::get( flag ).requires_flag();
+                    const std::vector<std::string> &required_flag =
+                        json_flag::get( flag ).requires_flag();
                     if( !required_flag.empty() ) {
                         remove = true;
+
                         for( const int elem : parts_here ) {
-                            if( parts[elem].info().has_flag( required_flag ) ) {
-                                remove = false;
+                            if( elem == part ) {
                                 continue;
+                            }
+                            const vpart_info &other = parts[elem].info();
+                            if( std::any_of( required_flag.begin(), required_flag.end(),
+                            [&other]( const std::string &required_flag ) {
+                                return other.has_flag( required_flag );
+                            } ) ) {
+                                remove = false;
+                                break;
                             }
                         }
                     }
