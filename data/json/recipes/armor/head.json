@@ -241,10 +241,7 @@
     "using": [ [ "sewing_standard", 10 ] ],
     "tools": [ [ [ "surface_heat", 5, "LIST" ] ] ],
     "components": [ [ [ "fur_patch", 2 ] ], [ [ "plastic_chunk", 3 ] ] ],
-    "proficiencies": [
-      { "proficiency": "prof_plasticworking" },
-      { "proficiency": "prof_leatherworking_basic" }
-    ]
+    "proficiencies": [ { "proficiency": "prof_plasticworking" }, { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "faux_fur_cat_ears",
@@ -259,9 +256,7 @@
     "using": [ [ "sewing_standard", 10 ] ],
     "tools": [ [ [ "surface_heat", 5, "LIST" ] ] ],
     "components": [ [ [ "faux_fur_patch", 2 ] ], [ [ "plastic_chunk", 3 ] ] ],
-    "proficiencies": [
-      { "proficiency": "prof_plasticworking" }
-    ]
+    "proficiencies": [ { "proficiency": "prof_plasticworking" } ]
   },
   {
     "result": "glasses_safety",
@@ -383,10 +378,7 @@
     "time": "2 h",
     "autolearn": true,
     "using": [ [ "tailoring_fur_sheet", 1 ] ],
-    "proficiencies": [
-      { "proficiency": "prof_millinery" },
-      { "proficiency": "prof_leatherworking_basic" }
-    ]
+    "proficiencies": [ { "proficiency": "prof_millinery" }, { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "hat_faux_fur",
@@ -399,9 +391,7 @@
     "time": "3 h",
     "book_learn": [ [ "textbook_tailor", 2 ], [ "recipe_fauxfur", 1 ] ],
     "using": [ [ "tailoring_faux_fur_sheet", 1 ] ],
-    "proficiencies": [
-      { "proficiency": "prof_millinery" }
-    ]
+    "proficiencies": [ { "proficiency": "prof_millinery" } ]
   },
   {
     "result": "hat_hard",

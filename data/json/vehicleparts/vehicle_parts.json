@@ -1203,7 +1203,7 @@
     "damage_reduction": { "all": 6 },
     "variants": [ { "symbols": "$", "symbols_broken": "$" } ]
   },
-    {
+  {
     "type": "vehicle_part",
     "id": "power_armor_controls",
     "name": { "str": "debug power armor controls" },

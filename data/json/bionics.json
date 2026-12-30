@@ -85,14 +85,7 @@
     "name": { "str": "Monomolecular Blade" },
     "description": "A deadly half-meter blade is concealed within your forearm, capable of being extended through the back of your wrist at the cost of a small amount of power.  Though exceptionally sharp, it will prevent you from holding anything else while extended.",
     "encumbrance": [ [ "arm_r", 3 ] ],
-    "mutation_conflicts": [
-      "ARM_TENTACLES",
-      "SMALL_NATURAL",
-      "SMALL",
-      "CRUSTACEAN_CLAW",
-      "SMALL2",
-      "SMALL_OK"
-    ],
+    "mutation_conflicts": [ "ARM_TENTACLES", "SMALL_NATURAL", "SMALL", "CRUSTACEAN_CLAW", "SMALL2", "SMALL_OK" ],
     "act_cost": "50 J",
     "fake_weapon": "bio_blade_weapon",
     "flags": [ "BIONIC_TOGGLED", "BIONIC_WEAPON", "BIONIC_NPC_USABLE" ]
@@ -103,14 +96,7 @@
     "name": { "str": "Shotgun Arm" },
     "description": "The bones in your forearm have been replaced with a 12 gauge shotgun that can pop out on command.",
     "encumbrance": [ [ "arm_l", 5 ] ],
-    "mutation_conflicts": [
-      "ARM_TENTACLES",
-      "SMALL_NATURAL",
-      "SMALL",
-      "CRUSTACEAN_CLAW",
-      "SMALL2",
-      "SMALL_OK"
-    ],
+    "mutation_conflicts": [ "ARM_TENTACLES", "SMALL_NATURAL", "SMALL", "CRUSTACEAN_CLAW", "SMALL2", "SMALL_OK" ],
     "act_cost": "50 J",
     "fake_weapon": "bio_shotgun_gun",
     "flags": [ "BIONIC_TOGGLED", "BIONIC_WEAPON", "NO_UNWIELD" ]
@@ -224,7 +210,7 @@
     "flags": [ "BIONIC_FAULTY" ],
     "social_modifiers": { "persuade": -50, "intimidate": 20 }
   },
-    {
+  {
     "id": "bio_nonfunctional",
     "type": "bionic",
     "name": { "str": "Nonfunctional Implant" },
@@ -306,7 +292,10 @@
     "mutation_conflicts": [ "BATEARS" ],
     "flags": [ "BIONIC_SLEEP_FRIENDLY", "BIONIC_TOGGLED" ],
     "active_flags": [ "SAFECRACK_NO_TOOL", "IMMUNE_HEARING_DAMAGE" ],
-    "enchantments": [ { "condition": "ACTIVE", "values": [ { "value": "HEARING_MULT", "multiply": 2.5 } ] }, { "condition": "INACTIVE", "mutations": [ "DEAF" ] } ],
+    "enchantments": [
+      { "condition": "ACTIVE", "values": [ { "value": "HEARING_MULT", "multiply": 2.5 } ] },
+      { "condition": "INACTIVE", "mutations": [ "DEAF" ] }
+    ],
     "act_cost": "3 J",
     "react_cost": "3 J",
     "time": "1 s",
@@ -624,7 +613,10 @@
     "time": "1 s",
     "enchantments": [
       { "condition": "ACTIVE", "values": [ { "value": "READING_EXP", "add": 2 }, { "value": "LEARNING_FOCUS", "add": 5 } ] },
-      { "condition": "INACTIVE", "values": [ { "value": "READING_EXP", "add": -2 }, { "value": "LEARNING_FOCUS", "add": -5 } ] }
+      {
+        "condition": "INACTIVE",
+        "values": [ { "value": "READING_EXP", "add": -2 }, { "value": "LEARNING_FOCUS", "add": -5 } ]
+      }
     ]
   },
   {

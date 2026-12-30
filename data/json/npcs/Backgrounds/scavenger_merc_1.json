@@ -29,7 +29,20 @@
       },
       {
         "text": "Is this enough whiskey for you?",
-        "condition": { "and": [ { "or": [ { "u_has_item": "whiskey" }, { "u_has_item": "cheap_whiskey" }, { "u_has_item": "single_malt_whiskey" }, { "u_has_item": "single_pot_whiskey" }, { "u_has_item": "canadian_whiskey" } ] }, { "npc_has_effect": "player_BGSS_SAIDYES" } ] },
+        "condition": {
+          "and": [
+            {
+              "or": [
+                { "u_has_item": "whiskey" },
+                { "u_has_item": "cheap_whiskey" },
+                { "u_has_item": "single_malt_whiskey" },
+                { "u_has_item": "single_pot_whiskey" },
+                { "u_has_item": "canadian_whiskey" }
+              ]
+            },
+            { "npc_has_effect": "player_BGSS_SAIDYES" }
+          ]
+        },
         "topic": "BGSS_SCAVENGER_MERC_1_STORY2"
       },
       { "text": "Fine.  Let's talk business, then.", "topic": "TALK_NONE" },

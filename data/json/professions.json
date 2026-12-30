@@ -2407,10 +2407,7 @@
     "description": "You used to work at a local hardware store, and you did plenty of home renovations yourself.  Now you look out at the horizon of a ruined world, and wonder - are your meager skills, and the few supplies you grabbed on the way out, sufficient to help rebuild?",
     "npc_background": "BG_survival_story_WORKER_COMMERCIAL",
     "points": 4,
-    "proficiencies": [
-      "prof_plumbing",
-      "prof_carpentry_basic"
-    ],
+    "proficiencies": [ "prof_plumbing", "prof_carpentry_basic" ],
     "skills": [ { "level": 4, "name": "fabrication" }, { "level": 3, "name": "traps" } ],
     "items": {
       "both": {
@@ -2515,7 +2512,7 @@
       "female": { "entries": [ { "group": "female_underwear_bottom" }, { "group": "female_underwear_top" } ] }
     }
   },
- {
+  {
     "type": "profession",
     "id": "cop",
     "name": "Police Officer",
@@ -3196,7 +3193,9 @@
           { "item": "silver_ring" }
         ]
       },
-      "male": { "entries": [ { "item": "jeans_skinny" }, { "item": "tank_top" }, { "group": "male_underwear_bottom" }, { "item": "socks" } ] },
+      "male": {
+        "entries": [ { "item": "jeans_skinny" }, { "item": "tank_top" }, { "group": "male_underwear_bottom" }, { "item": "socks" } ]
+      },
       "female": {
         "entries": [
           { "item": "skirt" },
@@ -5230,12 +5229,7 @@
     "points": 6,
     "bonus_aggression": { "rng": [ 3, 5 ] },
     "bonus_bravery": { "rng": [ 4, 6 ] },
-    "proficiencies": [
-      "prof_gunsmithing_basic",
-      "prof_spotting",
-      "prof_gun_cleaning",
-      "prof_knives_familiar"
-    ],
+    "proficiencies": [ "prof_gunsmithing_basic", "prof_spotting", "prof_gun_cleaning", "prof_knives_familiar" ],
     "CBMs": [ "bio_power_storage_mkII", "bio_targeting", "bio_carbon", "bio_cqb", "bio_metabolics" ],
     "skills": [
       { "level": 4, "name": "gun" },

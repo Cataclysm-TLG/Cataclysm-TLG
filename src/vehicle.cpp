@@ -279,10 +279,10 @@ bool vehicle::player_in_control( const map &here, const Character &p ) const
 
     const optional_vpart_position vp = here.veh_at( p.pos_bub() );
     if( vp && &vp->vehicle() == this &&
-        p.controlling_vehicle &&
+        ( p.controlling_vehicle || p.controlling_power_armor ) &&
         ( ( part_with_feature( vp->mount_pos(), "CONTROL_ANIMAL", true ) >= 0 &&
             has_engine_type( fuel_type_animal, false ) && get_harnessed_animal( here ) ) ||
-          ( part_with_feature( vp->part_index(), VPFLAG_CONTROLS, false ) >= 0 ) )
+          ( part_with_feature( vp->part_index(), VPFLAG_CONTROLS, false ) >= 0 ) || ( part_with_feature( vp->mount_pos(), "POWER_ARMOR_CONTROLS", true ) >= 0 ) )
       ) {
         return true;
     }

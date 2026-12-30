@@ -52,7 +52,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -86,7 +88,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -120,7 +124,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -162,7 +168,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -196,7 +204,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -230,7 +240,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -360,7 +372,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -394,7 +408,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -438,7 +454,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -472,7 +490,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
@@ -707,7 +727,9 @@
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },
-    "oxytorch": { "result": "t_rock_floor", "duration": "20 minutes",
+    "oxytorch": {
+      "result": "t_rock_floor",
+      "duration": "20 minutes",
       "message": "You finish cutting the metal.",
       "byproducts": [ { "item": "railroad_track_item", "count": 2 }, { "item": "spike", "count": 6 }, { "item": "2x4", "count": 3 } ]
     },

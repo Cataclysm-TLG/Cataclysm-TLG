@@ -6144,8 +6144,7 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
                     num_valid_controls++;
                     vehicle_position = elem;
                     vehicle_controls = controls;
-                }
-                if( power_armor_controls ) {
+                } else if( power_armor_controls ) {
                     num_valid_controls++;
                     vehicle_position = elem;
                     vehicle_controls = power_armor_controls;

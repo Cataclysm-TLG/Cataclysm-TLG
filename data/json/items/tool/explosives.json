@@ -689,7 +689,7 @@
     "description": "This makeshift insecticidal grenade has had its pin removed and is (or will shortly be) expelling highly toxic gas.",
     "emits": [ "emit_small_insecticidal_stream" ],
     "revert_to": "canister_empty",
-    "flags": [ "NPC_THROW_NOW",  "TRADER_AVOID", "DANGEROUS", "SPAWN_ACTIVE" ]
+    "flags": [ "NPC_THROW_NOW", "TRADER_AVOID", "DANGEROUS", "SPAWN_ACTIVE" ]
   },
   {
     "id": "LAW_Packed",

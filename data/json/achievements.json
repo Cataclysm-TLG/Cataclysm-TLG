@@ -1491,14 +1491,7 @@
     "name": "Cataclysm Award",
     "time_constraint": { "since": "game_start", "is": "<=", "target": "3 seconds" },
     "hidden_by": [ "achievement_survive_28_days" ],
-    "requirements": [
-      {
-        "event_statistic": "num_broken_torso",
-        "is": ">=",
-        "target": 1,
-        "description": "Die Immediately"
-      }
-    ]
+    "requirements": [ { "event_statistic": "num_broken_torso", "is": ">=", "target": 1, "description": "Die Immediately" } ]
   },
   {
     "id": "achievement_break_3_bones",

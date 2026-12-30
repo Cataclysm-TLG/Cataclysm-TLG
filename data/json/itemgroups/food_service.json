@@ -1242,15 +1242,15 @@
     "subtype": "distribution",
     "items": [
       [ "keg", 800 ],
-      { "item": "beer", "prob": 40, "charges": [ 1, 100], "container-item": "keg" },
-      { "item": "drink_hard_seltzer", "charges": [ 1, 100], "prob": 40, "container-item": "keg" },
-      { "item": "belgian_ale", "charges": [ 1, 100], "prob": 30, "container-item": "keg" },
-      { "item": "european_pilsner", "charges": [ 1, 100], "prob": 20, "container-item": "keg" },
-      { "item": "wine_barley", "charges": [ 1, 100], "prob": 17, "container-item": "keg" },
-      { "item": "india_pale_ale", "charges": [ 1, 100], "prob": 20, "container-item": "keg" },
-      { "item": "pale_ale", "charges": [ 1, 100], "prob": 20, "container-item": "keg" },
-      { "item": "stout", "charges": [ 1, 100], "prob": 10, "container-item": "keg" },
-      { "item": "imperial_stout", "charges": [ 1, 100], "prob": 5, "container-item": "keg" }
+      { "item": "beer", "prob": 40, "charges": [ 1, 100 ], "container-item": "keg" },
+      { "item": "drink_hard_seltzer", "charges": [ 1, 100 ], "prob": 40, "container-item": "keg" },
+      { "item": "belgian_ale", "charges": [ 1, 100 ], "prob": 30, "container-item": "keg" },
+      { "item": "european_pilsner", "charges": [ 1, 100 ], "prob": 20, "container-item": "keg" },
+      { "item": "wine_barley", "charges": [ 1, 100 ], "prob": 17, "container-item": "keg" },
+      { "item": "india_pale_ale", "charges": [ 1, 100 ], "prob": 20, "container-item": "keg" },
+      { "item": "pale_ale", "charges": [ 1, 100 ], "prob": 20, "container-item": "keg" },
+      { "item": "stout", "charges": [ 1, 100 ], "prob": 10, "container-item": "keg" },
+      { "item": "imperial_stout", "charges": [ 1, 100 ], "prob": 5, "container-item": "keg" }
     ]
   },
   {

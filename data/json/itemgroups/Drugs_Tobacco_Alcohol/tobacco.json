@@ -17,76 +17,61 @@
     "type": "item_group",
     "subtype": "collection",
     "id": "charged_ecig",
-    "entries": [ 
-      { "item": "ecig", "charges": 20, "contents-group": "nicotine_liquid_15" } ]
+    "entries": [ { "item": "ecig", "charges": 20, "contents-group": "nicotine_liquid_15" } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "charged_advanced_ecig",
-    "entries": [ 
-      { "item": "advanced_ecig", "charges": 20, "contents-group": "nicotine_liquid_30" } ]
+    "entries": [ { "item": "advanced_ecig", "charges": 20, "contents-group": "nicotine_liquid_30" } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "ecig",
-    "entries": [ 
-      { "item": "ecig", "charges": [ 0, 20 ], "contents-group": "nicotine_liquid_0-15" } ]
+    "entries": [ { "item": "ecig", "charges": [ 0, 20 ], "contents-group": "nicotine_liquid_0-15" } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "advanced_ecig",
-    "entries": [ 
-      { "item": "advanced_ecig", "charges": 20, "contents-group": "nicotine_liquid_0-30" } ]
+    "entries": [ { "item": "advanced_ecig", "charges": 20, "contents-group": "nicotine_liquid_0-30" } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "empty_ecig",
-    "entries": [ 
-      { "item": "ecig", "charges": [ 0, 5 ], "contents-group": "nicotine_liquid_0-1" } ]
+    "entries": [ { "item": "ecig", "charges": [ 0, 5 ], "contents-group": "nicotine_liquid_0-1" } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "nicotine_liquid_15",
-    "entries": [ 
-      { "item": "nicotine_liquid", "charges": 15 }
-    ]
+    "entries": [ { "item": "nicotine_liquid", "charges": 15 } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "nicotine_liquid_30",
-    "entries": [ 
-      { "item": "nicotine_liquid", "charges": 30 }
-    ]
+    "entries": [ { "item": "nicotine_liquid", "charges": 30 } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "nicotine_liquid_0-15",
-    "entries": [ 
-      { "item": "nicotine_liquid", "charges": [ 0, 15 ] }
-    ]
+    "entries": [ { "item": "nicotine_liquid", "charges": [ 0, 15 ] } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "nicotine_liquid_0-30",
-    "entries": [ 
-      { "item": "nicotine_liquid", "charges": [ 0, 30 ] }
-    ]
+    "entries": [ { "item": "nicotine_liquid", "charges": [ 0, 30 ] } ]
   },
   {
     "type": "item_group",
     "subtype": "collection",
     "id": "nicotine_liquid_0-1",
-    "entries": [ 
-      { "item": "nicotine_liquid", "charges": [ 0, 1 ] }
-    ]
+    "entries": [ { "item": "nicotine_liquid", "charges": [ 0, 1 ] } ]
   },
   {
     "id": "pocket_cigar",
