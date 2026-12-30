@@ -19,22 +19,20 @@
         "max_contains_volume": "25 L",
         "max_contains_weight": "30 kg",
         "max_item_length": "40 cm",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
-        "//": "water bottle pocket",
         "pocket_type": "CONTAINER",
-        "holster": true,
         "max_contains_volume": "510 ml",
         "max_contains_weight": "1 kg",
         "max_item_length": "24 cm",
         "min_item_length": "18 cm",
+        "description": "Open side pocket.",
         "moves": 80,
-        "description": "Small pocket for a water bottle.",
         "ripoff": 2
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -48,7 +46,6 @@
         "transparent": true
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -58,7 +55,7 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
@@ -92,6 +89,7 @@
         "max_contains_weight": "45 kg",
         "max_item_length": "60 cm",
         "magazine_well": "12 L",
+        "description": "Main compartment.",
         "moves": 450
       },
       {
@@ -100,7 +98,8 @@
         "max_contains_weight": "8 kg",
         "max_item_length": "35 cm",
         "magazine_well": "1 L",
-        "moves": 450
+        "description": "Secondary compartment.",
+        "moves": 250
       },
       {
         "pocket_type": "CONTAINER",
@@ -108,7 +107,8 @@
         "max_contains_weight": "2 kg",
         "max_item_length": "25 cm",
         "magazine_well": "500 ml",
-        "moves": 450
+        "description": "Side pouch.",
+        "moves": 150
       },
       {
         "pocket_type": "CONTAINER",
@@ -116,37 +116,18 @@
         "max_contains_weight": "2 kg",
         "max_item_length": "25 cm",
         "magazine_well": "500 ml",
-        "moves": 450
+        "description": "Side pouch.",
+        "moves": 150
       },
       {
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "1 L",
-        "max_contains_weight": "2 kg",
-        "max_item_length": "70 cm",
-        "moves": 40,
-        "holster": true,
-        "flag_restriction": [ "SHEATH_KNIFE", "SHEATH_SWORD" ]
-      },
-      {
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "1 L",
-        "max_contains_weight": "2 kg",
-        "max_item_length": "70 cm",
-        "moves": 40,
-        "holster": true,
-        "flag_restriction": [ "SHEATH_KNIFE", "SHEATH_SWORD" ]
-      },
-      {
-        "//": "hydration pouch storage",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "3250 ml",
         "max_contains_weight": "4 kg",
         "max_item_length": "30 cm",
         "moves": 500,
-        "description": "Pouch sized for a hydration pack."
+        "description": "Compartment sized for a hydration pack."
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -156,13 +137,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -172,13 +152,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "4 L",
@@ -187,13 +166,11 @@
         "min_item_length": "40 cm",
         "moves": 300,
         "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
+        "description": "Compression strap.",
         "ripoff": 5,
-        "transparent": true,
-        "flag_restriction": [ "BELT_CLIP" ]
+        "transparent": true
       },
       {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "4 L",
@@ -202,7 +179,7 @@
         "min_item_length": "40 cm",
         "moves": 300,
         "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
+        "description": "Compression strap.",
         "ripoff": 5,
         "transparent": true
       }
@@ -284,22 +261,21 @@
         "max_contains_volume": "25 L",
         "max_contains_weight": "30 kg",
         "max_item_length": "40 cm",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
-        "//": "water bottle pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "510 ml",
         "max_contains_weight": "1 kg",
         "max_item_length": "24 cm",
         "min_item_length": "18 cm",
+        "description": "Open side pocket.",
         "moves": 80,
-        "description": "Small pocket for a water bottle.",
         "ripoff": 2
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -339,6 +315,7 @@
         "max_contains_weight": "40 kg",
         "max_item_length": "70 cm",
         "magazine_well": "10 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
@@ -366,7 +343,6 @@
         "moves": 120
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -376,13 +352,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -392,13 +367,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -408,13 +382,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -471,22 +444,6 @@
         "description": "Tucked between you and the backpack.",
         "ripoff": 3,
         "transparent": true
-      },
-      {
-        "//": "carabiner pocket",
-        "pocket_type": "CONTAINER",
-        "holster": true,
-        "max_contains_volume": "5 L",
-        "max_contains_weight": "6 kg",
-        "max_item_length": "120 cm",
-        "min_item_length": "20 cm",
-        "moves": 150,
-        "extra_encumbrance": 3,
-        "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
-        "activity_noise": { "volume": 8, "chance": 10 },
-        "transparent": true,
-        "flag_restriction": [ "BELT_CLIP" ]
       }
     ],
     "warmth": 5,
@@ -500,7 +457,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str": "daypack" },
-    "description": "An ultralight nylon backpack intended for one-day hiking trips.  Waterproof, slim, and spacious.",
+    "description": "An ultralight nylon backpack intended for traveling light.  Waterproof, slim, and spacious.",
     "symbol": "[",
     "looks_like": "backpack",
     "color": "red",
@@ -518,10 +475,10 @@
         "max_contains_weight": "32 kg",
         "max_item_length": "60 cm",
         "magazine_well": "2 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -535,19 +492,16 @@
         "transparent": true
       },
       {
-        "//": "water bottle pocket",
         "pocket_type": "CONTAINER",
-        "holster": true,
         "max_contains_volume": "510 ml",
         "max_contains_weight": "1 kg",
         "max_item_length": "24 cm",
         "min_item_length": "18 cm",
+        "description": "Open side pocket.",
         "moves": 80,
-        "description": "Small pocket for a water bottle",
         "ripoff": 2
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -557,7 +511,7 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
@@ -586,7 +540,7 @@
     "color": "green",
     "pocket_data": [
       {
-        "description": "Center pocket.",
+        "description": "Main compartment.",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "3400 ml",
         "max_contains_weight": "6 kg",
@@ -594,7 +548,7 @@
         "moves": 100
       },
       {
-        "description": "Front pocket.",
+        "description": "Secondary compartment.",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "1800 ml",
         "max_contains_weight": "6 kg",
@@ -602,7 +556,7 @@
         "moves": 100
       },
       {
-        "description": "Side pocket.",
+        "description": "Side pouch.",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "600 ml",
         "max_contains_weight": "6 kg",
@@ -610,7 +564,7 @@
         "moves": 100
       },
       {
-        "description": "Side pocket.",
+        "description": "Side pouch.",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "600 ml",
         "max_contains_weight": "6 kg",
@@ -725,20 +679,6 @@
         "max_item_length": "65 cm",
         "magazine_well": "5 L",
         "moves": 450
-      },
-      {
-        "//": "items slipped under the top of a duffelbag not well secured",
-        "pocket_type": "CONTAINER",
-        "holster": true,
-        "max_contains_volume": "4 L",
-        "max_contains_weight": "6 kg",
-        "max_item_length": "100 cm",
-        "min_item_length": "40 cm",
-        "moves": 80,
-        "extra_encumbrance": 5,
-        "description": "Tucked under the carry handles.",
-        "ripoff": 1,
-        "transparent": true
       }
     ],
     "warmth": 10,
@@ -778,20 +718,6 @@
         "watertight": true,
         "magazine_well": "5 L",
         "moves": 450
-      },
-      {
-        "//": "items slipped under the top of a duffelbag not well secured",
-        "pocket_type": "CONTAINER",
-        "holster": true,
-        "max_contains_volume": "4 L",
-        "max_contains_weight": "6 kg",
-        "max_item_length": "100 cm",
-        "min_item_length": "40 cm",
-        "moves": 80,
-        "extra_encumbrance": 5,
-        "description": "Tucked under the carry handles.",
-        "ripoff": 1,
-        "transparent": true
       }
     ],
     "warmth": 10,
@@ -851,7 +777,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str": "fanny pack" },
-    "description": "A small fabric bag worn on the waist, with the pouch in front for easy access.  Once used as a visual shorthand for unstylish geeks and silly tourists, it was making a decent comeback before the apocalypse.",
+    "description": "A small bag worn on the waist, with the pouch in front for easy access.",
     "weight": "272 g",
     "volume": "1050 ml",
     "price": "35 USD",
@@ -906,7 +832,8 @@
         "max_contains_weight": "200 kg",
         "moves": 300,
         "rigid": true,
-        "max_item_length": "150 cm"
+        "max_item_length": "150 cm",
+        "description": "Main compartment."
       },
       { "max_contains_volume": "90 ml", "max_contains_weight": "750 g", "max_item_length": "10 cm", "moves": 200 },
       { "max_contains_volume": "90 ml", "max_contains_weight": "750 g", "max_item_length": "10 cm", "moves": 200 },
@@ -1235,6 +1162,7 @@
         "max_contains_volume": "1500 ml",
         "max_contains_weight": "2 kg",
         "max_item_length": "20 cm",
+        "description": "Main compartment.",
         "moves": 100
       },
       {
@@ -1592,19 +1520,18 @@
         "max_contains_weight": "40 kg",
         "max_item_length": "50 cm",
         "magazine_well": "5 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
-        "//": "hydration pouch storage",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "3250 ml",
         "max_contains_weight": "4 kg",
         "max_item_length": "30 cm",
         "moves": 500,
-        "description": "Pouch sized for a hydration pack."
+        "description": "Compartment sized for a hydration pack."
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1614,13 +1541,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1630,13 +1556,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1686,10 +1611,10 @@
         "max_contains_weight": "70 kg",
         "max_item_length": "50 cm",
         "magazine_well": "5 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
-        "//": "hydration pouch storage",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "3250 ml",
         "max_contains_weight": "4 kg",
@@ -1698,7 +1623,6 @@
         "description": "Pouch sized for a hydration pack."
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1708,13 +1632,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1724,13 +1647,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1780,10 +1702,10 @@
         "max_contains_weight": "80 kg",
         "max_item_length": "55 cm",
         "magazine_well": "8 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
-        "//": "hydration pouch storage",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "3250 ml",
         "max_contains_weight": "4 kg",
@@ -1792,7 +1714,6 @@
         "description": "Pouch sized for a hydration pack."
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1802,13 +1723,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -1818,13 +1738,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -2011,6 +1930,7 @@
         "max_contains_weight": "60 kg",
         "max_item_length": "55 cm",
         "magazine_well": "8 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
@@ -2019,6 +1939,7 @@
         "max_contains_weight": "10 kg",
         "max_item_length": "35 cm",
         "magazine_well": "1 L",
+        "description": "Secondary compartment.",
         "moves": 200
       },
       {
@@ -2027,6 +1948,7 @@
         "max_contains_weight": "3 kg",
         "max_item_length": "30 cm",
         "magazine_well": "800 ml",
+        "description": "Side pouch.",
         "moves": 120
       },
       {
@@ -2035,10 +1957,10 @@
         "max_contains_weight": "3 kg",
         "max_item_length": "30 cm",
         "magazine_well": "800 ml",
+        "description": "Side pouch.",
         "moves": 120
       },
       {
-        "//": "hydration pouch storage",
         "pocket_type": "CONTAINER",
         "max_contains_volume": "3250 ml",
         "max_contains_weight": "4 kg",
@@ -2047,7 +1969,6 @@
         "description": "Pouch sized for a hydration pack."
       },
       {
-        "//": "tucked against back",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -2061,7 +1982,6 @@
         "transparent": true
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -2071,13 +1991,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -2087,13 +2006,12 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
       },
       {
-        "//": "carabiner pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "5 L",
@@ -2103,7 +2021,7 @@
         "moves": 150,
         "extra_encumbrance": 3,
         "ripoff": 2,
-        "description": "Attached with a carabiner or strap.",
+        "description": "Carabiner clip.",
         "activity_noise": { "volume": 8, "chance": 10 },
         "transparent": true,
         "flag_restriction": [ "BELT_CLIP" ]
@@ -2214,6 +2132,7 @@
         "max_contains_weight": "40 kg",
         "max_item_length": "50 cm",
         "magazine_well": "4 L",
+        "description": "Main compartment.",
         "moves": 300
       },
       {
@@ -2222,6 +2141,7 @@
         "max_contains_weight": "10 kg",
         "max_item_length": "35 cm",
         "magazine_well": "500 ml",
+        "description": "Secondary compartment.",
         "moves": 200
       },
       {
@@ -2230,6 +2150,7 @@
         "max_contains_weight": "2 kg",
         "max_item_length": "20 cm",
         "magazine_well": "200 ml",
+        "description": "Side pouch.",
         "moves": 120
       },
       {
@@ -2238,22 +2159,21 @@
         "max_contains_weight": "2 kg",
         "max_item_length": "20 cm",
         "magazine_well": "200 ml",
+        "description": "Side pouch.",
         "moves": 120
       },
       {
-        "//": "water bottle pocket",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "510 ml",
         "max_contains_weight": "1 kg",
         "max_item_length": "24 cm",
         "min_item_length": "18 cm",
+        "description": "Open side pocket.",
         "moves": 80,
-        "description": "Small pocket for a water bottle",
         "ripoff": 2
       },
       {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "4 L",
@@ -2262,12 +2182,11 @@
         "min_item_length": "40 cm",
         "moves": 300,
         "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
+        "description": "Compression strap.",
         "ripoff": 5,
         "transparent": true
       },
       {
-        "//": "dedicated tool loops. either a daisy chain, hooking to compression straps, or ice axe loop",
         "pocket_type": "CONTAINER",
         "holster": true,
         "max_contains_volume": "4 L",
@@ -2276,7 +2195,7 @@
         "min_item_length": "40 cm",
         "moves": 300,
         "extra_encumbrance": 1,
-        "description": "Secured under compression straps or with a tool loop.",
+        "description": "Compression strap.",
         "ripoff": 5,
         "transparent": true
       }
@@ -2369,133 +2288,6 @@
     "material_thickness": 2,
     "flags": [ "BELTED", "WATER_FRIENDLY", "OVERSIZE", "UNRESTRICTED" ],
     "armor": [ { "encumbrance": [ 5, 20 ], "coverage": 50, "covers": [ "torso" ], "specifically_covers": [ "torso_hanging_back" ] } ]
-  },
-  {
-    "id": "debug_backpack",
-    "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
-    "name": { "str": "debug pocket universe" },
-    "description": "A pocket universe.  Can store approximately 384 * 10^6 bugs.",
-    "weight": "1 g",
-    "volume": "1 L",
-    "price": "0 cent",
-    "price_postapoc": "0 cent",
-    "material": [ "cotton" ],
-    "symbol": "[",
-    "looks_like": "backpack",
-    "color": "yellow",
-    "pocket_data": [
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      },
-      {
-        "rigid": true,
-        "pocket_type": "CONTAINER",
-        "max_contains_volume": "100000 L",
-        "max_contains_weight": "100000 kg",
-        "moves": 1,
-        "max_item_length": "1 km",
-        "watertight": true,
-        "airtight": true,
-        "weight_multiplier": 0.01,
-        "volume_multiplier": 0.01
-      }
-    ],
-    "warmth": 0,
-    "material_thickness": 0,
-    "flags": [ "BELTED", "WATER_FRIENDLY", "TARDIS", "OVERSIZE", "WATCH", "THERMOMETER", "UNRESTRICTED" ],
-    "armor": [ { "encumbrance": [ 0, 0 ], "covers": [ "torso" ], "specifically_covers": [ "torso_hanging_back" ] } ]
   },
   {
     "id": "long_duffelbag",
@@ -2801,6 +2593,7 @@
         "max_contains_weight": "16 kg",
         "max_item_length": "26 cm",
         "magazine_well": "2 L",
+        "description": "Camera compartment.",
         "moves": 200
       },
       {
@@ -2809,6 +2602,7 @@
         "max_contains_weight": "5 kg",
         "max_item_length": "23 cm",
         "magazine_well": "500 ml",
+        "description": "Accessory pouch.",
         "moves": 115
       }
     ],

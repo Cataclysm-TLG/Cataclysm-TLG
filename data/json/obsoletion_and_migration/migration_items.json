@@ -4690,5 +4690,10 @@
     "type": "MIGRATION",
     "id": "tallit_gadol",
     "replace": "tallit"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "debug_backpack",
+    "replace": "backpack"
   }
 ]
