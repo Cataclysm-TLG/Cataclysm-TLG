@@ -739,7 +739,12 @@
   },
   {
     "id": "NO_MODIFY_VEHICLE",
-    "info": "This vehicle cannot be modified in any way.",
+    "info": "No parts may be added or removed to this part of the vehicle.",
+    "type": "json_flag"
+  },
+  {
+    "id": "SIMPLE_PARTS_ONLY",
+    "info": "Only simple modifications can be made to this part of the vehicle.",
     "type": "json_flag"
   }
 ]
