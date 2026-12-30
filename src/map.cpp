@@ -1710,6 +1710,7 @@ void map::unboard_vehicle( const vpart_reference &vp, Character *passenger, bool
         vp.vehicle().skidding = true;
     }
     passenger->controlling_vehicle = false;
+    passenger->controlling_power_armor = false;
 }
 
 void map::unboard_vehicle( const tripoint_bub_ms &p, bool dead_passenger )
@@ -1723,6 +1724,7 @@ void map::unboard_vehicle( const tripoint_bub_ms &p, bool dead_passenger )
         if( passenger ) {
             passenger->in_vehicle = false;
             passenger->controlling_vehicle = false;
+            passenger->controlling_power_armor = false;
         }
         return;
     }

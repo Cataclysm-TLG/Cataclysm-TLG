@@ -6106,11 +6106,12 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
             if( veh->engine_on ) {
                 if( power_armor_controls_ok ) {
                     u.controlling_power_armor = true;
-                    add_msg( _( "You take control of power armor." ), veh->name );
+                    u.controlling_vehicle = false;
                 } else {
                     u.controlling_vehicle = true;
-                    add_msg( _( "You take control of the %s." ), veh->name );
+                    u.controlling_power_armor = false;
                 }
+                add_msg( _( "You take control of the %s." ), veh->name );
             } else {
                 veh->start_engines( here, &u, true, false, power_armor_controls_ok );
             }
