@@ -2991,7 +2991,7 @@ double map::ranged_target_size( const tripoint_bub_ms &p ) const
     return 0.1;
 }
 
-int map::climb_difficulty( const tripoint_bub_ms &p, const Creature &you ) const
+int map::climb_difficulty( const tripoint_bub_ms &p, const Creature &you, bool check_wielded ) const
 {
     if( p.z() > OVERMAP_HEIGHT || p.z() < -OVERMAP_DEPTH ) {
         debugmsg( "climb_difficulty on out of bounds point: %d, %d, %d", p.x(), p.y(), p.z() );
@@ -2999,32 +2999,7 @@ int map::climb_difficulty( const tripoint_bub_ms &p, const Creature &you ) const
     }
     int best_difficulty = INT_MAX;
     int blocks_movement = 0;
-    if( !you.is_monster() ) {
-        const Character &guy = *you.as_character();
-        item_location wielding = guy.get_wielded_item();
-        bool item_twohand = wielding && wielding->is_two_handed( guy );
-        if( wielding && item_twohand ) {
-            if( guy.is_avatar() ) {
-                if( query_yn(
-                        _( "You can't climb because you have to wield a %s with both hands.\n\nPut it away?" ),
-                        wielding->tname() ) ) {
-                    if( !get_avatar().unwield() ) {
-                        return INT_MAX;
-                    }
-                } else {
-                    return INT_MAX;
-                }
-            } else {
-                return INT_MAX;
-            }
-        }
-        bool armor_restricts_hands = guy.worn_with_flag( flag_RESTRICT_HANDS );
-        bool missing_arms = !guy.has_two_arms_lifting();
-        if( armor_restricts_hands || missing_arms ) {
-            you.add_msg_if_player( _( "You need the use of at least one hand to climb." ) );
-            return INT_MAX;
-        }
-    }
+
     if( has_flag( ter_furn_flag::TFLAG_RAMP_UP_LOW, p ) ) {
         // We're on something stair-like, so halfway there already.
         best_difficulty = 7;
@@ -3083,7 +3058,37 @@ int map::climb_difficulty( const tripoint_bub_ms &p, const Creature &you ) const
             }
         }
     }
+    int total_difficulty = std::max( 0, best_difficulty - blocks_movement );
 
+    if( total_difficulty < 5 ) {
+        if( !you.is_monster() ) {
+            const Character &guy = *you.as_character();
+            item_location wielding = guy.get_wielded_item();
+            bool item_twohand = wielding && ( wielding->is_two_handed( guy ) || guy.get_working_arm_count() == 1 );
+            if( check_wielded && wielding && item_twohand ) {
+                if( guy.is_avatar() ) {
+                    if( query_yn(
+                            _( "You can't climb because you're holding a %s.\n\nPut it away?" ),
+                            wielding->tname() ) ) {
+                        if( !get_avatar().unwield() ) {
+                            return INT_MAX;
+                        }
+                    } else {
+                        return INT_MAX;
+                    }
+                } else {
+                    return INT_MAX;
+                }
+            }
+            bool armor_restricts_hands = guy.worn_with_flag( flag_RESTRICT_HANDS );
+            bool missing_arms = guy.get_working_arm_count() < 1;
+            if( armor_restricts_hands || missing_arms ) {
+                you.add_msg_if_player( _( "You need the use of at least one hand to climb." ) );
+                return INT_MAX;
+            }
+        }
+    }
+    
     // TODO: Make this more sensible - check opposite sides, not just movement blocker count.
     return std::max( 0, best_difficulty - blocks_movement );
 }
@@ -11902,14 +11907,14 @@ bool map::try_fall( const tripoint_bub_ms &p, Creature *c )
         height = std::max( 0, ( height - std::max( 0, ( you->get_effect_int( effect_jumping ) - 1 ) ) ) );
     }
     if( you->can_fly() && you->has_flag( json_flag_WINGS_1 ) ) {
-        you->add_msg_player_or_npc( _( "You spread your wings to slow your fall." ),
+        you->add_msg_player_or_npc( _( "You flutter your wings to slow your fall." ),
                                     _( "<npcname> spreads their wings to slow their fall." ) );
-        height = std::max( 0, height - 1 );
+        height -= 1;
     }
     if( you->can_fly() && you->has_flag( json_flag_WINGS_2 ) ) {
         you->add_msg_player_or_npc( _( "You spread your wings to slow your fall." ),
                                     _( "<npcname> spreads their wings to slow their fall." ) );
-        height = std::max( 0, height - 2 );
+        height -= 2;
     }
     if( you->has_active_bionic( bio_shock_absorber ) ) {
         you->add_msg_if_player( m_info,
@@ -11926,7 +11931,7 @@ bool map::try_fall( const tripoint_bub_ms &p, Creature *c )
 
         }
     } else {
-        you->impact( height * 30, where );
+        you->impact( std::max( 0, height ) * 30, where );
     }
 
     if( has_flag( ter_furn_flag::TFLAG_DEEP_WATER, where ) ) {

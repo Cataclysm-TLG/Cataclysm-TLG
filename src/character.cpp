@@ -13489,7 +13489,7 @@ int Character::impact( const int force, const tripoint_bub_ms &p )
     if( get_size() == creature_size::small ) {
         effective_force = 15;
     }
-    //for wielded items
+    // For wielded items.
     if( !here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) &&
         weapon.affects_fall() ) {
         effective_force = std::max( 0, effective_force - weapon.fall_damage_reduction() );
@@ -14079,7 +14079,7 @@ void Character::use( item_location loc, int pre_obtain_moves, std::string const 
     }
 }
 
-int Character::climbing_cost( const tripoint_bub_ms &from, const tripoint_bub_ms &to ) const
+int Character::climbing_cost( const tripoint_bub_ms &from, const tripoint_bub_ms &to, bool check_wielded ) const
 {
     map &here = get_map();
     if( !here.valid_move( from, to, false, true ) ) {
@@ -14095,7 +14095,7 @@ int Character::climbing_cost( const tripoint_bub_ms &from, const tripoint_bub_ms
         }
     }
 
-    const int diff = here.climb_difficulty( from, *this );
+    const int diff = here.climb_difficulty( from, *this, check_wielded );
 
     if( diff > 5 ) {
         return 0;
