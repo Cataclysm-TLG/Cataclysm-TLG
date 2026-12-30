@@ -131,12 +131,10 @@
     "//": "We can generalize the grappling hook mechanism to portable ladders, so why not?",
     "copy-from": "generic_stepladder",
     "down": {
-      "menu_text": "Place your wooden stepladder below and climb down.",
-      "menu_cant": "Can't place your stepladder (needs open space one story below).",
+      "menu_text": "Place your wooden ladder below and climb down.",
+      "menu_cant": "There's no place to put your ladder below.",
       "menu_hotkey": "l",
-      "confirm_text": "Climb down with your stepladder?",
-      "msg_after": "You lower the ladder into place and climb down.",
-      "//": "This removes a stepladder from inventory and places it on the ground below.",
+      "confirm_text": "Climb down with your ladder?",
       "max_height": 1,
       "allow_remaining_height": false,
       "deploy_furn": "f_ladder",
@@ -150,10 +148,10 @@
     "//": "Variant of the wooden stepladder.",
     "copy-from": "item_stepladder",
     "down": {
-      "menu_text": "Place your aluminum stepladder below and climb down.",
-      "menu_cant": "Can't place your stepladder (needs open space one story below).",
+      "menu_text": "Place your aluminum ladder below and climb down.",
+      "menu_cant": "There's no place to put your ladder below.",
       "menu_hotkey": "l",
-      "confirm_text": "Climb down with your stepladder?",
+      "confirm_text": "Climb down with your ladder?",
       "deploy_furn": "f_aluminum_stepladder"
     },
     "condition": { "type": "item", "flag": "aluminum_stepladder", "uses": 1 }
@@ -220,19 +218,6 @@
       "easy_climb_back_up": 999
     },
     "condition": { "type": "trait", "flag": "WEB_RAPPEL" }
-  },
-  {
-    "type": "climbing_aid",
-    "id": "ability_INSECT_ARMS_OK",
-    "//": "Four insectoid arms makes climbing quite easy.",
-    "copy-from": "generic_superpower",
-    "down": {
-      "menu_text": "Crawl down using all your arms.",
-      "confirm_text": "Crawl down?",
-      "msg_after": "You crawl down using all your arms.",
-      "max_height": 2
-    },
-    "condition": { "type": "trait", "flag": "INSECT_ARMS_OK" }
   },
   {
     "type": "climbing_aid",
