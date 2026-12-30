@@ -6046,7 +6046,8 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
         veh = &vp->vehicle();
         const int controls_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROLS" );
         const int reins_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROL_ANIMAL" );
-        const int power_armor_controls_idx = veh->avail_part_with_feature( vp->mount_pos(), "POWER_ARMOR_CONTROLS" );
+        const int power_armor_controls_idx = veh->avail_part_with_feature( vp->mount_pos(),
+                                             "POWER_ARMOR_CONTROLS" );
         controls_ok = controls_idx >= 0; // Controls available to drive.
         reins_ok = reins_idx >= 0 // Reins + animal available to drive.
                    && veh->has_engine_type( fuel_type_animal, false )
@@ -6129,14 +6130,16 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
             return;
         }
     }
-    if( !controls_ok && !reins_ok && !power_armor_controls_ok ) { // No controls or reins under player position, search nearby.
+    if( !controls_ok && !reins_ok &&
+        !power_armor_controls_ok ) { // No controls or reins under player position, search nearby.
         int num_valid_controls = 0;
         std::optional<tripoint_bub_ms> vehicle_position;
         std::optional<vpart_reference> vehicle_controls;
         for( const tripoint_bub_ms &elem : here.points_in_radius( u.pos_bub(), 1 ) ) {
             if( const optional_vpart_position vp = here.veh_at( elem ) ) {
                 const std::optional<vpart_reference> controls = vp.value().part_with_feature( "CONTROLS", true );
-                const std::optional<vpart_reference> power_armor_controls = vp.value().part_with_feature( "POWER_ARMOR_CONTROLS", true );
+                const std::optional<vpart_reference> power_armor_controls =
+                    vp.value().part_with_feature( "POWER_ARMOR_CONTROLS", true );
                 if( controls ) {
                     num_valid_controls++;
                     vehicle_position = elem;

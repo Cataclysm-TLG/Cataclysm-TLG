@@ -2412,7 +2412,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                     const tripoint_bub_ms target = { pos.x() + delta.x(), pos.y() + delta.y(), pos.z() };
                     const tripoint_rel_ms rel_target = { delta.x(), delta.y(), pos.z() };
                     const Creature *critter = get_creature_tracker().creature_at( target );
-                    if( critter ) {                
+                    if( critter ) {
                         avatar_action::move( player_character, here, rel_target );
                     } else if( player_character.move_effects( false, target ) ) {
                         veh->velocity = 200;
@@ -2526,7 +2526,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                     vehicle *veh = ( !vp ) ? nullptr : &vp->vehicle();
                     const tripoint_bub_ms target = { pos.x(), pos.y(), pos.z() - 1 };
                     const Creature *critter = get_creature_tracker().creature_at( target );
-                    if( critter ) {                
+                    if( critter ) {
                         avatar_action::move( player_character, here, tripoint_rel_ms::below );
                     } else if( player_character.move_effects( false, target ) ) {
                         veh->velocity = 200;
@@ -2554,7 +2554,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                     vehicle *veh = ( !vp ) ? nullptr : &vp->vehicle();
                     const tripoint_bub_ms target = { pos.x(), pos.y(), pos.z() + 1 };
                     const Creature *critter = get_creature_tracker().creature_at( target );
-                    if( critter ) {                
+                    if( critter ) {
                         avatar_action::move( player_character, here, tripoint_rel_ms::above );
                     } else if( player_character.move_effects( false, target ) ) {
                         veh->velocity = 200;
