@@ -59,7 +59,14 @@
     "terrain": {
       " ": [ [ "t_region_groundcover", 20 ], [ "t_region_groundcover_forest", 100 ], [ "t_trunk", 1 ] ],
       "*": [ [ "t_region_groundcover", 6 ], [ "t_region_soil", 200 ], [ "t_trunk", 1 ] ],
-      "7": [ [ "t_region_groundcover", 1 ], [ "t_tree_apple", 2 ], [ "t_tree_very_dead", 1 ], [ "t_tree_young", 3 ], [ "t_tree_dead", 4 ], "t_stump" ]
+      "7": [
+        [ "t_region_groundcover", 1 ],
+        [ "t_tree_apple", 2 ],
+        [ "t_tree_very_dead", 1 ],
+        [ "t_tree_young", 3 ],
+        [ "t_tree_dead", 4 ],
+        "t_stump"
+      ]
     }
   },
   {
@@ -68,7 +75,14 @@
     "terrain": {
       " ": [ [ "t_region_groundcover", 50 ], [ "t_region_groundcover_barren", 5 ], [ "t_trunk", 2 ] ],
       "*": [ [ "t_region_groundcover", 2 ], [ "t_region_soil", 200 ], [ "t_region_groundcover_barren", 4 ], [ "t_trunk", 1 ] ],
-      "7": [ [ "t_region_groundcover", 10 ], [ "t_tree_apple", 1 ], [ "t_tree_very_dead", 16 ], [ "t_tree_young", 12 ], [ "t_tree_dead", 12 ], [ "t_stump", 32 ] ]
+      "7": [
+        [ "t_region_groundcover", 10 ],
+        [ "t_tree_apple", 1 ],
+        [ "t_tree_very_dead", 16 ],
+        [ "t_tree_young", 12 ],
+        [ "t_tree_dead", 12 ],
+        [ "t_stump", 32 ]
+      ]
     }
   },
   {
@@ -77,7 +91,14 @@
     "terrain": {
       " ": [ [ "t_region_groundcover", 20 ], [ "t_region_groundcover_forest", 100 ], [ "t_trunk", 1 ] ],
       "*": [ [ "t_region_groundcover", 6 ], [ "t_region_soil", 200 ], [ "t_trunk", 1 ] ],
-      "7": [ [ "t_region_groundcover", 1 ], [ "t_tree_pear", 2 ], [ "t_tree_very_dead", 1 ], [ "t_tree_young", 3 ], [ "t_tree_dead", 4 ], "t_stump" ]
+      "7": [
+        [ "t_region_groundcover", 1 ],
+        [ "t_tree_pear", 2 ],
+        [ "t_tree_very_dead", 1 ],
+        [ "t_tree_young", 3 ],
+        [ "t_tree_dead", 4 ],
+        "t_stump"
+      ]
     }
   },
   {
@@ -86,7 +107,14 @@
     "terrain": {
       " ": [ [ "t_region_groundcover", 20 ], [ "t_region_groundcover_forest", 100 ], [ "t_trunk", 1 ] ],
       "*": [ [ "t_region_groundcover", 6 ], [ "t_region_soil", 200 ], [ "t_trunk", 1 ] ],
-      "7": [ [ "t_region_groundcover", 1 ], [ "t_tree_pine", 5 ], [ "t_tree_very_dead", 1 ], [ "t_tree_young", 3 ], [ "t_tree_deadpine", 3 ], "t_stump" ]
+      "7": [
+        [ "t_region_groundcover", 1 ],
+        [ "t_tree_pine", 5 ],
+        [ "t_tree_very_dead", 1 ],
+        [ "t_tree_young", 3 ],
+        [ "t_tree_deadpine", 3 ],
+        "t_stump"
+      ]
     }
   }
 ]

@@ -153,7 +153,7 @@
       ]
     }
   },
-    {
+  {
     "type": "mapgen",
     "om_terrain": [ "orchard_tree_pear" ],
     "weight": 100,
@@ -197,7 +197,7 @@
       ]
     }
   },
-    {
+  {
     "type": "mapgen",
     "om_terrain": [ "orchard_tree_bare" ],
     "weight": 100,
@@ -241,7 +241,7 @@
       ]
     }
   },
-    {
+  {
     "type": "mapgen",
     "om_terrain": [ "tree_farm" ],
     "weight": 100,

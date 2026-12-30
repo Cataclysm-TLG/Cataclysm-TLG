@@ -2403,6 +2403,26 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
         case ACTION_MOVE_BACK_LEFT:
         case ACTION_MOVE_LEFT:
         case ACTION_MOVE_FORTH_LEFT:
+            if( player_character.controlling_power_armor ) {
+                tripoint_bub_ms pos = player_character.pos_bub();
+                optional_vpart_position vp = here.veh_at( pos );
+                vehicle *veh = ( !vp ) ? nullptr : &vp->vehicle();
+                if( veh != nullptr ) {
+                    const point_rel_ms delta = { get_delta_from_movement_action( act, iso_rotate::yes ) };
+                    const tripoint_bub_ms target = { pos.x() + delta.x(), pos.y() + delta.y(), pos.z() };
+                    const tripoint_rel_ms rel_target = { delta.x(), delta.y(), pos.z() };
+                    const Creature *critter = get_creature_tracker().creature_at( target );
+                    if( critter ) {
+                        avatar_action::move( player_character, here, rel_target );
+                    } else if( player_character.move_effects( false, target ) ) {
+                        veh->velocity = 200;
+                        here.move_vehicle( *veh, { delta.x(), delta.y(), 0 }, veh->face );
+                        player_character.set_moves( 0 );
+                        veh->velocity = 0;
+                    }
+                    break;
+                }
+            }
             if( player_character.maybe_get_value( "remote_controlling" ) &&
                 ( player_character.has_active_item( itype_radiocontrol ) ||
                   player_character.has_active_bionic( bio_remote ) ) ) {
@@ -2490,7 +2510,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                             break;
                         }
 
-                        // If player selected direction, climb down there, and exit from the whole ACTION_MOVE_DOWN case
+                        // If player selected direction, climb down there, and exit from the whole _DOWN case
                         climb_down( *pnt );
                         break;
                     }
@@ -2499,6 +2519,22 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                 // If we're here, we might or might not be standing on tiles with stairs, ropes, ladders etc
                 // In any case, attempt a descend
                 vertical_move( -1, false );
+            } else if( player_character.controlling_power_armor ) {
+                if( here.has_flag( ter_furn_flag::TFLAG_GOES_DOWN, player_character.pos_bub() ) ) {
+                    tripoint_bub_ms pos = player_character.pos_bub();
+                    optional_vpart_position vp = here.veh_at( pos );
+                    vehicle *veh = ( !vp ) ? nullptr : &vp->vehicle();
+                    const tripoint_bub_ms target = { pos.x(), pos.y(), pos.z() - 1 };
+                    const Creature *critter = get_creature_tracker().creature_at( target );
+                    if( critter ) {
+                        avatar_action::move( player_character, here, tripoint_rel_ms::below );
+                    } else if( player_character.move_effects( false, target ) ) {
+                        veh->velocity = 200;
+                        here.move_vehicle( *veh, tripoint_rel_ms::below, veh->face );
+                        player_character.set_moves( 0 );
+                        veh->velocity = 0;
+                    }
+                }
             }
             break;
         }
@@ -2510,6 +2546,22 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                 const optional_vpart_position vp = here.veh_at( player_character.pos_bub() );
                 if( vp->vehicle().is_rotorcraft( here ) ) {
                     pldrive( tripoint_rel_ms::above );
+                }
+            } else if( player_character.controlling_power_armor ) {
+                if( here.has_flag( ter_furn_flag::TFLAG_GOES_UP, player_character.pos_bub() ) ) {
+                    tripoint_bub_ms pos = player_character.pos_bub();
+                    optional_vpart_position vp = here.veh_at( pos );
+                    vehicle *veh = ( !vp ) ? nullptr : &vp->vehicle();
+                    const tripoint_bub_ms target = { pos.x(), pos.y(), pos.z() + 1 };
+                    const Creature *critter = get_creature_tracker().creature_at( target );
+                    if( critter ) {
+                        avatar_action::move( player_character, here, tripoint_rel_ms::above );
+                    } else if( player_character.move_effects( false, target ) ) {
+                        veh->velocity = 200;
+                        here.move_vehicle( *veh, tripoint_rel_ms::above, veh->face );
+                        player_character.set_moves( 0 );
+                        veh->velocity = 0;
+                    }
                 }
             }
             break;

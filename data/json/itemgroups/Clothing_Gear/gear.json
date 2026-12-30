@@ -324,11 +324,7 @@
     "type": "item_group",
     "id": "full_stab_vest",
     "subtype": "distribution",
-    "entries": [
-      {
-        "collection": [ { "item": "stab_vest" }, { "group": "some_stab_front_plates" } ]
-      }
-    ]
+    "entries": [ { "collection": [ { "item": "stab_vest" }, { "group": "some_stab_front_plates" } ] } ]
   },
   {
     "type": "item_group",

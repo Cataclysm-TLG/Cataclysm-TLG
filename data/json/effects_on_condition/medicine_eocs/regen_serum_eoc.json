@@ -51,9 +51,7 @@
     "type": "effect_type",
     "id": "regen_serum_main",
     "name": [ "Injected 48x-\"Locutus\"" ],
-    "desc": [
-      "You feel sick, but your wounds heal with unnatural speed."
-    ],
+    "desc": [ "You feel sick, but your wounds heal with unnatural speed." ],
     "apply_message": "You inject the serum.",
     "rating": "mixed",
     "flags": [ "MEND_ALL" ],

@@ -741,10 +741,7 @@
     "autolearn": true,
     "using": [ [ "tailoring_fur_sheet", 4 ], [ "fastener_small", 1 ] ],
     "byproducts": [ [ "fur_patch", 3 ] ],
-    "proficiencies": [
-      { "proficiency": "prof_closures" },
-      { "proficiency": "prof_leatherworking_basic" }
-    ]
+    "proficiencies": [ { "proficiency": "prof_closures" }, { "proficiency": "prof_leatherworking_basic" } ]
   },
   {
     "result": "pants_faux_fur",
@@ -758,9 +755,7 @@
     "book_learn": [ [ "textbook_tailor", 3 ], [ "tailor_portfolio", 3 ], [ "recipe_fauxfur", 2 ] ],
     "using": [ [ "tailoring_faux_fur_sheet", 2 ], [ "tailoring_cotton_sheet", 14 ], [ "fastener_small", 1 ] ],
     "byproducts": [ [ "faux_fur_patch", 6 ], [ "cotton_patch", 5 ] ],
-    "proficiencies": [
-      { "proficiency": "prof_closures" }
-    ]
+    "proficiencies": [ { "proficiency": "prof_closures" } ]
   },
   {
     "result": "pants_leather",
@@ -1177,7 +1172,7 @@
     "using": [ [ "tailoring_spandex_sheet", 24 ], [ "tailoring_kevlar_sheet", 24 ] ],
     "flags": [ "BLIND_HARD" ]
   },
-    {
+  {
     "result": "tail_warmer",
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",

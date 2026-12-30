@@ -124,11 +124,7 @@
     "id": "Zomborg_CBM_harvest_expensive_combat_systems",
     "type": "item_group",
     "subtype": "distribution",
-    "entries": [
-      { "item": "bio_cqb", "prob": 15 },
-      { "item": "bio_targeting", "prob": 5 },
-      { "item": "bio_adrenaline", "prob": 10 }
-    ]
+    "entries": [ { "item": "bio_cqb", "prob": 15 }, { "item": "bio_targeting", "prob": 5 }, { "item": "bio_adrenaline", "prob": 10 } ]
   },
   {
     "id": "Zomborg_CBM_harvest_expensive_utilities",

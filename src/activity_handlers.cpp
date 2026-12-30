@@ -2370,6 +2370,7 @@ void activity_handlers::start_engines_finish( player_activity *act, Character *y
 
     if( take_control && !veh->engine_on && !veh->velocity ) {
         you->controlling_vehicle = false;
+        you->controlling_power_armor = false;
         you->add_msg_if_player( _( "You let go of the controls." ) );
     }
 }

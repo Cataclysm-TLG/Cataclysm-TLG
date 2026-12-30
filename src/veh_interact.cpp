@@ -816,7 +816,10 @@ bool veh_interact::update_part_requirements( map &here )
         msg = string_format( _( "Only one %1$s powered engine can be installed." ), conflict.value() );
         return false;
     }
-    if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) ) {
+    if( veh->has_part( "NO_MODIFY_VEHICLE" ) ) {
+        msg = _( "This vehicle cannot be modified.\n" );
+        return false;
+    } else if( veh->has_part( "SIMPLE_PARTS_ONLY" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) ) {
         msg = _( "This vehicle cannot be modified in this way.\n" );
         return false;
     } else if( sel_vpart_info->has_flag( "NO_INSTALL_PLAYER" ) ) {
@@ -1210,7 +1213,7 @@ void veh_interact::do_repair( map &here )
             if( !pt.is_repairable() ) {
                 nmsg += colorize( _( "This part cannot be repaired.\n" ), c_light_red );
                 ok = false;
-            } else if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !vp.has_flag( "SIMPLE_PART" ) ) {
+            } else if( veh->has_part( "SIMPLE_PARTS_ONLY" ) && !vp.has_flag( "SIMPLE_PART" ) ) {
                 nmsg += colorize( _( "This vehicle cannot be repaired.\n" ), c_light_red );
                 ok = false;
             } else {
@@ -1772,7 +1775,7 @@ bool veh_interact::can_remove_part( map &here, int idx, const Character &you )
     std::string nmsg;
     bool smash_remove = sel_vpart_info->has_flag( "SMASH_REMOVE" );
 
-    if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) &&
+    if( veh->has_part( "SIMPLE_PARTS_ONLY" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) &&
         !smash_remove ) {
         msg = _( "This vehicle cannot be modified in this way.\n" );
         return false;

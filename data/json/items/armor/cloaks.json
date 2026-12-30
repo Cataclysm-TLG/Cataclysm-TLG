@@ -97,7 +97,9 @@
       "TRADER_AVOID",
       "NO_TAKEOFF",
       "NONCONDUCTIVE",
-      "ALLOWS_NATURAL_ATTACKS", "ALLOWS_WINGS", "ALLOWS_TAIL"
+      "ALLOWS_NATURAL_ATTACKS",
+      "ALLOWS_WINGS",
+      "ALLOWS_TAIL"
     ],
     "armor": [
       {
@@ -2605,7 +2607,19 @@
       },
       { "type": "link_up", "cable_length": 5, "charge_rate": "140 W" }
     ],
-    "flags": [ "OVERSIZE", "HOOD", "BELTED", "SOFT", "NO_REPAIR", "RAINPROOF", "POCKETS", "COLLAR", "NO_UNLOAD", "NO_RELOAD", "ALLOWS_WINGS" ],
+    "flags": [
+      "OVERSIZE",
+      "HOOD",
+      "BELTED",
+      "SOFT",
+      "NO_REPAIR",
+      "RAINPROOF",
+      "POCKETS",
+      "COLLAR",
+      "NO_UNLOAD",
+      "NO_RELOAD",
+      "ALLOWS_WINGS"
+    ],
     "armor": [
       {
         "encumbrance": 25,
@@ -2685,7 +2699,8 @@
       "COLLAR",
       "SPAWN_ACTIVE",
       "NO_UNLOAD",
-      "NO_RELOAD", "ALLOWS_WINGS"
+      "NO_RELOAD",
+      "ALLOWS_WINGS"
     ],
     "power_draw": "1 kW",
     "revert_to": "optical_cloak",
@@ -2807,7 +2822,7 @@
         "covers": [ "arm_l", "arm_r" ],
         "coverage": 98,
         "encumbrance": 7,
-        "specifically_covers": [ "arm_shoulder_l", "arm_shoulder_r"],
+        "specifically_covers": [ "arm_shoulder_l", "arm_shoulder_r" ],
         "layers": [ "BELTED" ]
       },
       {

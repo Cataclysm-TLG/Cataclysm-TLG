@@ -229,8 +229,10 @@
     "subtypes": [ "COMESTIBLE" ],
     "id": "cracklins",
     "name": { "str_sp": "cracklins" },
-        "conditional_names": [ { "type": "COMPONENT_ID_SUBSTRING", "condition": "human", "name": { "str_sp": "cannibal %s" } },
-        { "type": "COMPONENT_ID_SUBSTRING", "condition": "mutant", "name": { "str_sp": "cataclysm %s" } } ],
+    "conditional_names": [
+      { "type": "COMPONENT_ID_SUBSTRING", "condition": "human", "name": { "str_sp": "cannibal %s" } },
+      { "type": "COMPONENT_ID_SUBSTRING", "condition": "mutant", "name": { "str_sp": "cataclysm %s" } }
+    ],
     "weight": "40 g",
     "color": "brown",
     "spoils_in": "7 days",
@@ -267,7 +269,14 @@
     "price_postapoc": "125 cent",
     "material": [ "hflesh" ],
     "flags": [ "EATEN_HOT", "NUTRIENT_OVERRIDE" ],
-    "vitamins": [ [ "vitC", 0 ], [ "calcium", 0 ], [ "iron", 3 ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ], [ "junk_allergen", 1 ] ],
+    "vitamins": [
+      [ "vitC", 0 ],
+      [ "calcium", 0 ],
+      [ "iron", 3 ],
+      [ "meat_allergen", 1 ],
+      [ "human_flesh_vitamin", 1 ],
+      [ "junk_allergen", 1 ]
+    ],
     "fun": 3
   },
   {
@@ -289,7 +298,14 @@
     "price_postapoc": "125 cent",
     "material": [ "flesh" ],
     "flags": [ "EATEN_HOT", "NUTRIENT_OVERRIDE", "BAD_TASTE" ],
-    "vitamins": [ [ "vitC", 0 ], [ "calcium", 0 ], [ "iron", 3 ], [ "meat_allergen", 1 ], [ "junk_allergen", 1 ], [ "mutant_toxin", 18 ] ],
+    "vitamins": [
+      [ "vitC", 0 ],
+      [ "calcium", 0 ],
+      [ "iron", 3 ],
+      [ "meat_allergen", 1 ],
+      [ "junk_allergen", 1 ],
+      [ "mutant_toxin", 18 ]
+    ],
     "fun": 0
   },
   {

@@ -262,10 +262,7 @@
     "time": "20 h",
     "autolearn": true,
     "using": [ [ "sewing_standard", 50 ] ],
-    "proficiencies": [
-      { "proficiency": "prof_closures_waterproofing" },
-      { "proficiency": "prof_polymerworking" }
-    ],
+    "proficiencies": [ { "proficiency": "prof_closures_waterproofing" }, { "proficiency": "prof_polymerworking" } ],
     "tools": [ [ [ "rubber_spray_can", 3 ] ] ],
     "components": [
       [ [ "duct_tape", 80 ] ],

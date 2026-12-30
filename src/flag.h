@@ -433,8 +433,8 @@ class json_flag
             return craft_inherit_;
         }
 
-        /** Requires this flag to be installed on vehicle */
-        const std::string &requires_flag() const {
+        /** One of these flags must be present on the vehicle tile to install this part. */
+        const std::vector<std::string> &requires_flag() const {
             return requires_flag_;
         }
 
@@ -461,7 +461,7 @@ class json_flag
         std::set<std::string> conflicts_;
         bool inherit_ = true;
         bool craft_inherit_ = false;
-        std::string requires_flag_;
+        std::vector<std::string> requires_flag_;
         int taste_mod_ = 0;
 
         /** Load flag definition from JSON */

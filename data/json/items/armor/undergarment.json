@@ -575,7 +575,7 @@
       { "coverage": 90, "covers": [ "leg_l", "leg_r" ], "specifically_covers": [ "leg_upper_l", "leg_upper_r" ] }
     ]
   },
-    {
+  {
     "id": "leg_warmers_xl",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],

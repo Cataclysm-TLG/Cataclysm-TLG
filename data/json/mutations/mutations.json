@@ -5230,7 +5230,16 @@
     "types": [ "WINGS" ],
     "prereqs": [ "WINGS_STUB" ],
     "category": [ "INSECT" ],
-    "restricts_gear": [ "torso_hanging_back", "arm_shoulder_l", "arm_shoulder_r", "arm_shoulder_l", "wing_bird_shoulder_l", "wing_bird_shoulder_r", "cephalopod_tentacle_l_base", "cephalopod_tentacle_r_base" ],
+    "restricts_gear": [
+      "torso_hanging_back",
+      "arm_shoulder_l",
+      "arm_shoulder_r",
+      "arm_shoulder_l",
+      "wing_bird_shoulder_l",
+      "wing_bird_shoulder_r",
+      "cephalopod_tentacle_l_base",
+      "cephalopod_tentacle_r_base"
+    ],
     "allowed_items": [ "ALLOWS_WINGS" ],
     "flags": [ "WINGS_1" ],
     "active": true,
@@ -5245,7 +5254,16 @@
     "copy-from": "WINGS_INSECT",
     "valid": false,
     "flags": [ "WINGS_1", "MUSCLE_VEH_BOOST" ],
-    "restricts_gear": [ "torso_hanging_back", "arm_shoulder_l", "arm_shoulder_r", "arm_shoulder_l", "wing_bird_shoulder_l", "wing_bird_shoulder_r", "cephalopod_tentacle_l_base", "cephalopod_tentacle_r_base" ],
+    "restricts_gear": [
+      "torso_hanging_back",
+      "arm_shoulder_l",
+      "arm_shoulder_r",
+      "arm_shoulder_l",
+      "wing_bird_shoulder_l",
+      "wing_bird_shoulder_r",
+      "cephalopod_tentacle_l_base",
+      "cephalopod_tentacle_r_base"
+    ],
     "allowed_items": [ "ALLOWS_WINGS" ],
     "enchantments": [ "ench_wings_insect_active", { "values": [ { "value": "WEIGHT", "multiply": 0.04 } ] } ],
     "transform": { "target": "WINGS_INSECT", "msg_transform": "Your wings go still.", "active": false, "moves": 0 }
@@ -9352,7 +9370,7 @@
     "types": [ "ACCLIMATIZATION" ],
     "changes_to": [ "RESISTCHILL_RESISTWARM" ],
     "category": [ "LIZARD", "PLANT" ],
-    "threshreq": [ "THRESH_LIZARD", "THRESH_PLANT"  ],
+    "threshreq": [ "THRESH_LIZARD", "THRESH_PLANT" ],
     "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "CLIMATE_CONTROL_CHILL", "add": 25 } ] } ]
   },
   {

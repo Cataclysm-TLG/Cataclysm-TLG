@@ -592,7 +592,13 @@
         " ______________________ ",
         "                        "
       ],
-      "terrain": { "_": "t_concrete", " ": "t_region_groundcover_urban", "n": "t_concrete", "w": "t_water_pool_outdoors", "s": "t_sidewalk" },
+      "terrain": {
+        "_": "t_concrete",
+        " ": "t_region_groundcover_urban",
+        "n": "t_concrete",
+        "w": "t_water_pool_outdoors",
+        "s": "t_sidewalk"
+      },
       "furniture": { "n": "f_dive_block" },
       "place_monster": [ { "group": "GROUP_MAPGEN_POOL", "x": [ 5, 18 ], "y": [ 5, 18 ], "repeat": [ 2, 6 ] } ]
     }

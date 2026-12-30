@@ -319,30 +319,18 @@
       { "x": -4, "y": 3, "parts": [ "hdframe#cross", "board#horizontal", "roof" ] },
       { "x": -4, "y": 4, "parts": [ "hdframe#vertical_2", "board#vertical_T_right" ] },
       { "x": -5, "y": -2, "parts": [ "hdframe#vertical_2", "board#vertical_left" ] },
-      {
-        "x": -5,
-        "y": -1,
-        "parts": [ "hdframe#cross", "engine_electric_train", "large_storage_battery", "roof" ]
-      },
+      { "x": -5, "y": -1, "parts": [ "hdframe#cross", "engine_electric_train", "large_storage_battery", "roof" ] },
       { "x": -5, "y": 0, "parts": [ "hdframe#cross", "board#vertical_right", "roof" ] },
       { "x": -5, "y": 1, "parts": [ "hdframe#cross", "aisle#vertical", "roof" ] },
       { "x": -5, "y": 2, "parts": [ "hdframe#cross", "board#vertical_left", "roof" ] },
       { "x": -5, "y": 3, "parts": [ "hdframe#cross", "large_storage_battery", "roof" ] },
       { "x": -5, "y": 4, "parts": [ "hdframe#vertical_2", "board#vertical_right" ] },
       { "x": -6, "y": -2, "parts": [ "hdframe#vertical_2", "board#vertical_left" ] },
-      {
-        "x": -6,
-        "y": -1,
-        "parts": [ "hdframe#cross", "engine_electric_train", "large_storage_battery", "roof" ]
-      },
+      { "x": -6, "y": -1, "parts": [ "hdframe#cross", "engine_electric_train", "large_storage_battery", "roof" ] },
       { "x": -6, "y": 0, "parts": [ "hdframe#cross", "board#vertical_right", "roof" ] },
       { "x": -6, "y": 1, "parts": [ "hdframe#cross", "aisle#vertical", "roof" ] },
       { "x": -6, "y": 2, "parts": [ "hdframe#cross", "board#vertical_left", "roof" ] },
-      {
-        "x": -6,
-        "y": 3,
-        "parts": [ "hdframe#cross", "engine_electric_train", "large_storage_battery", "roof" ]
-      },
+      { "x": -6, "y": 3, "parts": [ "hdframe#cross", "engine_electric_train", "large_storage_battery", "roof" ] },
       { "x": -6, "y": 4, "parts": [ "hdframe#vertical_2", "board#vertical_right" ] },
       { "x": -7, "y": -2, "parts": [ "hdframe#vertical_2", "board#vertical_T_left" ] },
       { "x": -7, "y": -1, "parts": [ "hdframe#cross", "board#horizontal", "roof" ] },

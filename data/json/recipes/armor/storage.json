@@ -1719,7 +1719,6 @@
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "proficiencies": [ { "proficiency": "prof_basketweaving" } ]
   },
-
   {
     "result": "light_load_bearing_vest",
     "type": "recipe",

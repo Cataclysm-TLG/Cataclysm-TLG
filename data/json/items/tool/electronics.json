@@ -54,7 +54,7 @@
     ],
     "melee_damage": { "bash": 6 }
   },
- {
+  {
     "id": "laptop_on",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -68,7 +68,18 @@
     "revert_to": "laptop",
     "e_port": "laptop",
     "//": "CAN_USE_IN_DARK is applied here because while the screen only provides very dim illumination, it is backlit and therefore perfectly fine to read from.",
-    "flags": [ "NO_UNLOAD", "NO_RELOAD", "WATCH", "WATER_BREAK", "ELECTRONIC", "ALLOWS_REMOTE_USE", "USE_UPS", "TRADER_AVOID", "SPAWN_ACTIVE", "CAN_USE_IN_DARK" ],
+    "flags": [
+      "NO_UNLOAD",
+      "NO_RELOAD",
+      "WATCH",
+      "WATER_BREAK",
+      "ELECTRONIC",
+      "ALLOWS_REMOTE_USE",
+      "USE_UPS",
+      "TRADER_AVOID",
+      "SPAWN_ACTIVE",
+      "CAN_USE_IN_DARK"
+    ],
     "material": [ { "type": "aluminum", "portion": 75 }, { "type": "plastic", "portion": 25 } ],
     "weight": "1319 g",
     "volume": "703 ml",
@@ -81,12 +92,7 @@
       "EBOOKSAVE",
       "PORTABLE_GAME",
       { "type": "link_up", "cable_length": 5, "charge_rate": "140 W" },
-      {
-        "target": "laptop",
-        "msg": "You turn the laptop off.",
-        "menu_text": "Power off",
-        "type": "transform"
-      }
+      { "target": "laptop", "msg": "You turn the laptop off.", "menu_text": "Power off", "type": "transform" }
     ],
     "pocket_data": [
       { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "battery": 200 } },

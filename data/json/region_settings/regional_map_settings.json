@@ -843,9 +843,9 @@
     "park_sigma": 0,
     "city_size": 0,
     "city_spacing": 0,
-    "houses": [],
-    "parks": [],
-    "shops": []
+    "houses": [  ],
+    "parks": [  ],
+    "shops": [  ]
   },
   {
     "type": "map_extra_collection",

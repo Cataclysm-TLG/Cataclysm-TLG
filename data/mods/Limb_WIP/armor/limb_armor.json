@@ -300,9 +300,7 @@
     ],
     "armor": [
       {
-        "material": [
-          { "type": "steel", "covered_by_mat": 100, "thickness": 4.0 }
-        ],
+        "material": [ { "type": "steel", "covered_by_mat": 100, "thickness": 4.0 } ],
         "covers": [ "leg_bionic_treads" ],
         "specifically_covers": [ "bionic_treads_body" ],
         "coverage": 95,

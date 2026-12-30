@@ -801,7 +801,7 @@ void vehicle::stop_engines( map &here )
 }
 
 void vehicle::start_engines( map &here, Character *driver, const bool take_control,
-                             const bool autodrive )
+                             const bool autodrive, const bool power_armor )
 {
     bool has_engine = std::any_of( engines.begin(), engines.end(), [&]( int idx ) {
         return parts[ idx ].enabled && !parts[ idx ].is_broken();
@@ -840,7 +840,11 @@ void vehicle::start_engines( map &here, Character *driver, const bool take_contr
     }
 
     if( take_control && driver && !driver->controlling_vehicle ) {
-        driver->controlling_vehicle = true;
+        if( power_armor ) {
+            driver->controlling_power_armor = true;
+        } else {
+            driver->controlling_vehicle = true;
+        }
         driver->add_msg_if_player( _( "You take control of the %s." ), name );
     }
     if( !autodrive && driver ) {
@@ -1998,8 +2002,9 @@ void vehicle::build_interact_menu( veh_menu &menu, map *here, const tripoint_bub
     const bool has_electronic_controls = remote
                                          ? has_parts( {"CTRL_ELECTRONIC", "REMOTE_CONTROL"} ).any()
                                          : has_part_here( "CTRL_ELECTRONIC" );
-    const bool controls_here = has_part_here( "CONTROLS" );
-    const bool player_is_driving = get_player_character().controlling_vehicle;
+    const bool controls_here = has_part_here( "CONTROLS" ) || has_part_here( "POWER_ARMOR_CONTROLS" );
+    const bool player_is_driving = get_player_character().controlling_vehicle ||
+                                   get_player_character().controlling_power_armor;
     const bool player_inside = here->veh_at( get_player_character().pos_abs() ) ?
                                &here->veh_at( get_player_character().pos_abs() )->vehicle() == this :
                                false;
@@ -2080,6 +2085,7 @@ void vehicle::build_interact_menu( veh_menu &menu, map *here, const tripoint_bub
         .skip_theft_check()
         .on_submit( [] {
             get_player_character().controlling_vehicle = false;
+            get_player_character().controlling_power_armor = false;
             g->setremoteveh( nullptr );
             add_msg( _( "You stop controlling the vehicle." ) );
         } );
@@ -2100,6 +2106,7 @@ void vehicle::build_interact_menu( veh_menu &menu, map *here, const tripoint_bub
                     disable_smart_controller_if_needed();
                     stop_engines( *here );
                     get_player_character().controlling_vehicle = false;
+                    get_player_character().controlling_power_armor = false;
                     g->setremoteveh( nullptr );
                 } );
             } else if( controls_here && has_engine_type_not( fuel_type_muscle, true ) ) {
@@ -2127,6 +2134,7 @@ void vehicle::build_interact_menu( veh_menu &menu, map *here, const tripoint_bub
             .skip_theft_check()
             .on_submit( [] {
                 get_player_character().controlling_vehicle = false;
+                get_player_character().controlling_power_armor = false;
                 add_msg( _( "You let go of the controls." ) );
             } );
 

@@ -6,7 +6,7 @@
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "name": { "str": "KRISS Vector SMG" },
-    "description":  "The Vector SMG is a delayed blowback submachine gun with a unique, in-line design that places both the shooter's hand and shoulder in line with the bore axis, reducing muzzle climb during bursts.",
+    "description": "The Vector SMG is a delayed blowback submachine gun with a unique, in-line design that places both the shooter's hand and shoulder in line with the bore axis, reducing muzzle climb during bursts.",
     "weight": "3100 g",
     "volume": "4248 ml",
     "longest_side": "611 mm",
