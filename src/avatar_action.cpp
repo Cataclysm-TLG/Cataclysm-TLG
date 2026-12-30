@@ -393,11 +393,13 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
                     return false;
                 }
             }
-            you.melee_attack( critter, true );
-            if( critter.is_hallucination() ) {
-                critter.die( &m, &you );
+            const bool attacked = you.melee_attack( critter, true );
+            if( attacked ) {
+                if( critter.is_hallucination() ) {
+                    critter.die( &m, &you );
+                }
+                g->draw_hit_mon( dest_loc, critter, critter.is_dead() );
             }
-            g->draw_hit_mon( dest_loc, critter, critter.is_dead() );
             return false;
         } else if( critter.has_flag( mon_flag_IMMOBILE ) || critter.has_effect( effect_harnessed ) ||
                    critter.has_effect( effect_ridden ) || critter.has_flag( json_flag_CANNOT_MOVE ) ) {

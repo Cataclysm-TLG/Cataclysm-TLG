@@ -623,15 +623,6 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         }
     }
     bool drop_weapon = false;
-    melee::melee_stats.attack_count += 1;
-    int hit_spread = t.deal_melee_attack( this, hit_roll() );
-    if( !t.is_avatar() ) {
-        // TODO: Per-NPC tracking? Right now monster hit by either npc or player will draw aggro...
-        t.add_effect( effect_hit_by_player, 10_minutes ); // Flag as attacked by us for AI
-    }
-    // Fighting is as strenuous as it gets. Melee actions almost always take just a second or
-    // two, so we use EXPLOSIVE_EXERCISE to better simulate the exhausting effects of combat.
-    set_activity_level( EXPLOSIVE_EXERCISE );
 
     item_location cur_weapon = allow_unarmed ? used_weapon() : get_wielded_item();
     item cur_weap = cur_weapon ? *cur_weapon : null_item_reference();
@@ -671,7 +662,15 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
             }
         }
     }
-
+    melee::melee_stats.attack_count += 1;
+    int hit_spread = t.deal_melee_attack( this, hit_roll() );
+    if( !t.is_avatar() ) {
+        // TODO: Per-NPC tracking? Right now monster hit by either npc or player will draw aggro...
+        t.add_effect( effect_hit_by_player, 10_minutes ); // Flag as attacked by us for AI
+    }
+    // Fighting is as strenuous as it gets. Melee actions almost always take just a second or
+    // two, so we use EXPLOSIVE_EXERCISE to better simulate the exhausting effects of combat.
+    set_activity_level( EXPLOSIVE_EXERCISE );
     const bool hits = hit_spread >= 0;
 
     if( monster *m = t.as_monster() ) {
@@ -1101,9 +1100,6 @@ int Character::get_total_melee_stamina_cost( const item *weap ) const
 void Character::reach_attack( const tripoint_bub_ms &p, int forced_movecost,
                               matec_id force_technique )
 {
-    // Fighting is hard work
-    set_activity_level( EXPLOSIVE_EXERCISE );
-
     creature_tracker &creatures = get_creature_tracker();
     Creature *critter = creatures.creature_at( p );
     // Original target size, used when there are monsters in front of our target
@@ -1156,6 +1152,7 @@ void Character::reach_attack( const tripoint_bub_ms &p, int forced_movecost,
 
             here.bash( rand, get_arm_str() + weapon.damage_melee( damage_bash ) );
             handle_melee_wear( get_wielded_item() );
+            set_activity_level( EXPLOSIVE_EXERCISE );
             mod_moves( -move_cost );
             return;
         } else if( here.impassable( path_point ) &&
@@ -1167,6 +1164,7 @@ void Character::reach_attack( const tripoint_bub_ms &p, int forced_movecost,
             /** @ARM_STR increases bash effects when reach attacking past something */
             here.bash( path_point, get_arm_str() + weapon.damage_melee( damage_bash ) );
             handle_melee_wear( get_wielded_item() );
+            set_activity_level( EXPLOSIVE_EXERCISE );
             mod_moves( forced_movecost >= 0 ? -forced_movecost : -move_cost );
             add_msg_if_player( m_warning, _( "Your attack gets caught on the %s." ),
                                here.ter( path_point ).obj().name() );
@@ -1184,6 +1182,7 @@ void Character::reach_attack( const tripoint_bub_ms &p, int forced_movecost,
         }
         here.bash( rand, get_arm_str() + weapon.damage_melee( damage_bash ) );
         handle_melee_wear( get_wielded_item() );
+        set_activity_level( EXPLOSIVE_EXERCISE );
         mod_moves( -move_cost );
         return;
     }
@@ -1197,11 +1196,12 @@ void Character::reach_attack( const tripoint_bub_ms &p, int forced_movecost,
             move_cost /= 3; // "Probing" is faster than a regular miss
             // Communicate this with a different message?
         }
-
+        set_activity_level( EXPLOSIVE_EXERCISE );
         mod_moves( forced_movecost >= 0 ? -forced_movecost : -move_cost );
         return;
     }
     reach_attacking = !is_adjacent( this, critter );
+    set_activity_level( EXPLOSIVE_EXERCISE );
     melee_attack_abstract( *critter, true, force_technique, false, forced_movecost );
     last_target_pos = std::nullopt;
     shared_ptr_fast<Creature> last_target = this->last_target.lock();
