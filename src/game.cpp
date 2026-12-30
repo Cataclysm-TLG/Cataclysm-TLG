@@ -270,11 +270,13 @@ static const efftype_id effect_psi_stunned( "psi_stunned" );
 static const efftype_id effect_revived_marker( "revived_marker" );
 static const efftype_id effect_ridden( "ridden" );
 static const efftype_id effect_riding( "riding" );
+static const efftype_id effect_strengthened_gravity( "strengthened_gravity" );
 static const efftype_id effect_stunned( "stunned" );
 static const efftype_id effect_tetanus( "tetanus" );
 static const efftype_id effect_tied( "tied" );
 static const efftype_id effect_took_xanax( "took_xanax" );
 static const efftype_id effect_transition_contacts( "transition_contacts" );
+static const efftype_id effect_weakened_gravity( "weakened_gravity" );
 static const efftype_id effect_winded( "winded" );
 
 static const faction_id faction_no_faction( "no_faction" );
@@ -286,6 +288,8 @@ static const flag_id json_flag_LEVITATION( "LEVITATION" );
 static const flag_id json_flag_NO_RELOAD( "NO_RELOAD" );
 static const flag_id json_flag_PIT( "PIT" );
 static const flag_id json_flag_SPLINT( "SPLINT" );
+static const flag_id json_flag_WINGS_1( "WINGS_1" );
+static const flag_id json_flag_WINGS_2( "WINGS_2" );
 
 static const furn_str_id furn_f_rope_up( "f_rope_up" );
 static const furn_str_id furn_f_vine_up( "f_vine_up" );
@@ -13823,6 +13827,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
 
     map &here = get_map();
     Character &you = get_player_character();
+
     // If player is grabbed, trapped, or somehow otherwise movement-impeded, first try to break free.
     if( !you.move_effects( false, examp ) ) {
         // Move_effects determined we could not move, waste all moves.
@@ -13837,36 +13842,38 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
 
     // Scan the height of the drop and what's in the way.
     const climbing_aid::fall_scan fall( examp );
-    const item_location weapon = you.get_wielded_item();
-    if( weapon && weapon->is_two_handed( you ) ) {
-        if( query_yn(
-                _( "You can't climb because you have to wield a %s with both hands.\n\nPut it away?" ),
-                weapon->tname() ) ) {
-            if( !you.unwield() ) {
-                return;
-            }
-        } else {
-            return;
-        }
-    }
-    int estimated_climb_cost = you.climbing_cost( tripoint_bub_ms( fall.pos_bottom() ), examp );
+
+    int estimated_climb_cost = you.climbing_cost( tripoint_bub_ms( fall.pos_bottom() ), examp, false );
     const float fall_mod = you.fall_damage_mod();
+
     add_msg_debug( debugmode::DF_IEXAMINE, "Climb cost %d", estimated_climb_cost );
     add_msg_debug( debugmode::DF_IEXAMINE, "Fall damage modifier %.2f", fall_mod );
 
     std::string query;
 
-    // The most common query reads as follows:
-    //   It [seems somewhat risky] to climb down like this.
-    //   Falling [would hurt].
-    //   You [probably won't be able to climb back up].
-    //   Climb down the rope?
-
-    // Calculate chance of slipping.  Prints possible causes to log.
+    // Calculate chance of slipping. Prints possible causes to log.
     int slip_chance = slip_down_chance( climb_maneuver::down, aid_id, true );
 
     // Roughly estimate damage if we should fall.
-    int damage_estimate = 10 * fall.height;
+    int height_modifier = 0;
+    if( you.can_fly() ) {
+        if( you.has_flag( json_flag_WINGS_1 ) ) {
+            height_modifier -= 1;
+        } else if( you.has_flag( json_flag_WINGS_2 ) ) {
+            height_modifier -= 2;
+        }
+    }
+    if( you.get_size() == 1 ) {
+        height_modifier -= 1;
+    }
+    if( you.has_effect( effect_weakened_gravity ) ) {
+        height_modifier -= 1;
+    }
+    if( you.has_effect( effect_strengthened_gravity ) ) {
+        height_modifier += 1;
+    }
+
+    int damage_estimate = 10 * std::max( 0, fall.height + height_modifier );
     if( damage_estimate <= 30 ) {
         damage_estimate *= fall_mod;
     } else {
@@ -13894,7 +13901,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
     if( !seems_perfectly_safe ) {
         std::string hint_fall_damage;
         if( damage_estimate >= 100 ) {
-            hint_fall_damage = _( "Falling <color_pink>would kill you</color>." );
+            hint_fall_damage = _( "Falling <color_pink>could kill you</color>." );
         } else if( damage_estimate >= 60 ) {
             hint_fall_damage = _( "Falling <color_pink>could cripple or kill you</color>." );
         } else if( damage_estimate >= 30 ) {
@@ -13906,12 +13913,13 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
         } else {
             hint_fall_damage = _( "Falling <color_green>wouldn't hurt much</color>." );
         }
+
         query += "\n";
         query += hint_fall_damage;
     }
 
     if( fall.height > aid.down.max_height ) {
-        // Warn the player that they will fall even after a successful climb
+        // Warn the player that they will fall even after a successful climb.
         int remaining_height = fall.height - aid.down.max_height;
         query += "\n";
         query += string_format( n_gettext(
@@ -13928,6 +13936,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
     // Note, this easy_climb_back_up can be set by factors other than the climbing aid.
     bool easy_climb_back_up = false;
     std::string hint_climb_back;
+
     if( estimated_climb_cost <= 0 ) {
         hint_climb_back = _( "You <color_red>probably won't be able to climb back up</color>." );
     } else if( estimated_climb_cost < 200 ) {
@@ -13936,6 +13945,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
     } else {
         hint_climb_back = _( "You <color_yellow>may have problems trying to climb back up</color>." );
     }
+
     query += "\n";
     query += hint_climb_back;
 
@@ -13943,6 +13953,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
     if( !aid.down.confirm_text.empty() ) {
         query_prompt = aid.down.confirm_text.translated();
     }
+
     query += "\n\n";
     query += query_prompt;
 
@@ -13954,8 +13965,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
                    fall.height );
 
     if( !seems_perfectly_safe || !easy_climb_back_up ) {
-
-        // This is used to mention object names.  TODO make this more flexible.
+        // This is used to mention object names. TODO make this more flexible.
         std::string target_disp_name = here.disp_name( fall.pos_furniture_or_floor() );
 
         // Show the risk prompt.
@@ -13964,18 +13974,49 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
         }
     }
 
-    you.set_activity_level( EXPLOSIVE_EXERCISE );
-    float weary_mult = 1.0f / you.exertion_adjusted_move_multiplier( EXPLOSIVE_EXERCISE );
+    // Deploy climbing aid furniture before climbing.
+    tripoint_bub_ms deploy_pos = examp;
+    for( int i = 0; i < fall.height && i < aid.down.max_height; ++i ) {
+        deploy_pos.z()--;
+        if( aid.down.deploys_furniture() ) {
+            here.furn_set( deploy_pos, aid.down.deploy_furn );
+        }
+    }
 
-    you.mod_moves( -to_moves<int>( 1_seconds + 1_seconds * fall_mod ) * weary_mult );
-    you.setpos( here, examp, false );
+    // Use up items.
+    if( aid.base_condition.cat == climbing_aid::category::item && aid.base_condition.uses_item > 0 ) {
+        for( item &used_item : you.use_amount( itype_id( aid.base_condition.flag ),
+                                               aid.base_condition.uses_item ) ) {
+            used_item.spill_contents( you );
+        }
+    }
+
+    // Check wielded weapon after deploying the climbing aid and consuming its item.
+    const item_location weapon = you.get_wielded_item();
+    if( weapon && weapon->is_two_handed( you ) ) {
+        if( query_yn(
+                _( "You can't climb because you have to wield a %s with both hands.\n\nPut it away?" ),
+                weapon->tname() ) ) {
+            if( !you.unwield() ) {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
 
     // Pre-descent message.
     if( !aid.down.msg_before.empty() ) {
         you.add_msg_if_player( aid.down.msg_before.translated() );
     }
 
-    // Descent: perform one slip check per level
+    you.set_activity_level( EXPLOSIVE_EXERCISE );
+    float weary_mult = 1.0f / you.exertion_adjusted_move_multiplier( EXPLOSIVE_EXERCISE );
+
+    you.mod_moves( -to_moves<int>( 1_seconds + 1_seconds * fall_mod ) * weary_mult );
+    you.setpos( here, examp, false );
+
+    // Descent: perform one slip check per level.
     tripoint_bub_ms descent_pos = examp;
     for( int i = 0; i < fall.height && i < aid.down.max_height; ++i ) {
         if( g->slip_down( climb_maneuver::down, aid_id, false ) ) {
@@ -13983,9 +14024,6 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
             return;
         } else {
             descent_pos.z()--;
-            if( aid.down.deploys_furniture() ) {
-                here.furn_set( descent_pos, aid.down.deploy_furn );
-            }
         }
     }
 
@@ -13994,15 +14032,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
 
     // Post-descent logic...
 
-    // Use up items after successful climb
-    if( aid.base_condition.cat == climbing_aid::category::item && aid.base_condition.uses_item > 0 ) {
-        for( item &used_item : you.use_amount( itype_id( aid.base_condition.flag ),
-                                               aid.base_condition.uses_item ) ) {
-            used_item.spill_contents( you );
-        }
-    }
-
-    // Pre-descent message.
+    // Post-descent message.
     if( !aid.down.msg_after.empty() ) {
         you.add_msg_if_player( aid.down.msg_after.translated() );
     }

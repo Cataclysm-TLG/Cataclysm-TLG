@@ -333,7 +333,7 @@ class Creature : public viewer
         bool vehicle_not_blocking( const tripoint_bub_ms &p ) const;
         /** Moves the creature to the given location and calls the on_move() handler. */
         void move_to( const tripoint_abs_ms &loc );
-        virtual int climbing_cost( const tripoint_bub_ms &from, const tripoint_bub_ms &to ) const;
+        virtual int climbing_cost( const tripoint_bub_ms &from, const tripoint_bub_ms &to, bool check_wielded = true ) const;
         /** Recreates the Creature from scratch. */
         virtual void normalize();
         /** Processes effects and bonuses and allocates move points based on speed. */
