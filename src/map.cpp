@@ -872,14 +872,7 @@ void map::vehmove()
         }
         level_cache &cache = *cache_lazy;
         for( vehicle *veh : cache.vehicle_list ) {
-            bool skip = false;
-            for( const vpart_reference &vp : veh->get_all_parts() ) {
-                // TODO: This is probably not efficient.
-                if( veh->avail_part_with_feature( vp.mount_pos(), "POWER_ARMOR_CONTROLS" ) ) {
-                    skip = true;
-                }
-            }
-            if( skip ) {
+            if( veh->has_part( "POWER_ARMOR_CONTROLS" ) ) {
                 continue;
             }
             if( veh->is_following ) {
