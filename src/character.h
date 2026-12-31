@@ -2938,7 +2938,7 @@ class Character : public Creature, public visitable
         }
     protected:
         int focus_pool = 0;
-        std::set<mtype_id> known_monsters;
+        std::set<std::pair<mtype_id, int>> known_monsters;
     public:
         int cash = 0;
         weak_ptr_fast<Creature> last_target;
@@ -2972,12 +2972,16 @@ class Character : public Creature, public visitable
         /** Returns true if the character is familiar with the given creature type **/
         bool knows_creature_type( const mtype_id &c ) const;
         /** This character becomes familiar with creatures of the given type **/
-        void set_knows_creature_type( const Creature *c );
+        void set_knows_creature_type( const Creature *c, const int level );
         /** This character becomes familiar with creatures of the given type **/
-        void set_knows_creature_type( const mtype_id &c );
+        void set_knows_creature_type( const mtype_id &c, const int level );
         /** Returns a list of all monster types known by this character **/
-        const std::set<mtype_id> &get_known_monsters() const {
-            return known_monsters;
+        std::set<mtype_id> get_known_monsters() const {
+            std::set<mtype_id> result;
+            for( const auto &[id, value] : known_monsters ) {
+                result.insert( id );
+            }
+            return result;
         }
 
         shared_ptr_fast<monster> mounted_creature;
@@ -3702,6 +3706,15 @@ class Character : public Creature, public visitable
         recipe_subset get_recipes_from_books( const inventory &crafting_inv ) const;
         /** Returns all recipes that are known from the books inside ereaders (either in inventory or nearby). */
         recipe_subset get_recipes_from_ebooks( const inventory &crafting_inv ) const;
+
+        // Get the knowledge level we have for a given mtype.
+        int get_known_monster_level( const mtype_id &c ) const {
+            auto it = known_monsters.lower_bound( { c, 0 } );
+            if( it != known_monsters.end() && it->first == c ) {
+                return it->second;
+            }
+            return 0;
+        }
     protected:
         /**
           * Return all available recipes (from books and companions)
