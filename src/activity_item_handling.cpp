@@ -2703,6 +2703,8 @@ static bool chop_tree_activity( Character &you, const tripoint_bub_ms &src_loc )
         you.activity.placement = here.get_abs( src_loc );
         return true;
     } else if( ter == ter_t_trunk || ter == ter_t_stump ) {
+        // As in iuse, it is faster than chopping down a tree.
+        moves *= 0.7;
         you.assign_activity( chop_logs_activity_actor( moves, item_location( you, &best_qual ) ) );
         you.activity.placement = here.get_abs( src_loc );
         return true;

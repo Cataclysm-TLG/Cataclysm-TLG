@@ -4362,7 +4362,7 @@ std::optional<int> iuse::chop_logs( Character *p, item *it, const tripoint_bub_m
         return std::nullopt;
     }
     // It's a bit easier than cutting down a whole ass tree.
-    int moves = static_cast<int>( std::round( p->chop_moves( *it ) * 0.8 ) );
+    int moves = static_cast<int>( std::round( p->chop_moves( *it ) * 0.7 ) );
     const std::vector<Character *> helpers = p->get_crafting_helpers();
     for( std::size_t i = 0; i < helpers.size() && i < 3; i++ ) {
         add_msg( m_info, _( "%s helps with this task…" ), helpers[i]->get_name() );
