@@ -895,7 +895,21 @@ void Character::load( const JsonObject &data )
     recalculate_enchantment_cache();
     recalculate_size();
 
-    data.read( "known_monsters", known_monsters );
+    if( data.has_array( "known_monsters" ) ) {
+        JsonArray known = data.get_array( "known_monsters" );
+        known_monsters.clear();
+        while( known.has_more() ) {
+            if( known.test_string() ) {
+                known_monsters.emplace( mtype_id( known.next_string() ), 0 );
+            } else if( known.test_array() ) {
+                std::pair<mtype_id, int> entry;
+                known.read_next( entry );
+                known_monsters.insert( entry );
+        } else {
+            known.next_value();
+        }
+        }
+    }
 
     invalidate_pseudo_items();
     update_bionic_power_capacity();
@@ -1442,20 +1456,20 @@ void Character::store( JsonOut &json ) const
     json.member( "underwater", underwater );
     json.member( "oxygen", oxygen );
 
-    // traits: permanent 'mutations' more or less
+    // traits: permanent 'mutations' more or less.
+    // todo: are traits still being used?
     json.member( "traits", my_traits );
     json.member( "mutations", my_mutations );
     json.member( "cached_mutations", cached_mutations );
     json.member( "moncams", moncams );
     json.member( "magic", magic );
     json.member( "martial_arts_data", martial_arts_data );
-    // "Fracking Toasters" - Saul Tigh, toaster
     json.member( "my_bionics", *my_bionics );
 
     json.member_as_string( "move_mode",  move_mode );
 
-    // monsters recorded by the character
-    json.member( "known_monsters", known_monsters );
+    json.member( "known_monsters", get_known_monsters() );
+    json.member( "known_monster_levels", known_monsters );
 
     // storing the mount
     if( is_mounted() ) {
