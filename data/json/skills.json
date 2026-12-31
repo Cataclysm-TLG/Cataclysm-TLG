@@ -12,7 +12,7 @@
     "type": "skill",
     "id": "computer",
     "name": { "str": "computers" },
-    "description": "Your skill in accessing and manipulating computers.  Higher levels can allow a user to navigate complex software systems and even bypass their security, or program and operate drones and other robots.",
+    "description": "Your skill in accessing, and operating computers and devices such as video games and cameras.  Higher levels can allow a user to navigate complex software systems and even bypass their security, or program and operate drones and other robots.",
     "display_category": "display_interaction",
     "sort_rank": 22000
   },

@@ -6449,7 +6449,7 @@ bool Character::made_of_any( const std::set<material_id> &ms ) const
 bool Character::is_blind() const
 {
     return worn_with_flag( flag_BLIND ) ||
-           has_flag( json_flag_BLIND ) || get_limb_score( limb_score_vision ) <= 0;
+           has_flag( json_flag_BLIND ) || get_limb_score( limb_score_vision ) <= 0.f;
 }
 
 bool Character::is_invisible() const
@@ -9456,20 +9456,30 @@ bool Character::knows_creature_type( const Creature *c ) const
 
 bool Character::knows_creature_type( const mtype_id &c ) const
 {
-    return known_monsters.count( c ) > 0;
+    return std::any_of( known_monsters.begin(), known_monsters.end(),
+    [&c]( const auto &entry ) {
+        return entry.first == c;
+    } );
 }
 
-void Character::set_knows_creature_type( const Creature *c )
+void Character::set_knows_creature_type( const Creature *c, const int level )
 {
     if( const monster *mon = dynamic_cast<const monster *>( c ) ) {
-        set_knows_creature_type( mon->type->id );
+        set_knows_creature_type( mon->type->id, level );
     }
 }
 
-void Character::set_knows_creature_type( const mtype_id &c )
+void Character::set_knows_creature_type( const mtype_id &c, const int level )
 {
-    if( known_monsters.emplace( c ).second ) {
-        practice( skill_survival, 10 );
+    auto it = known_monsters.lower_bound( { c, 0 } );
+    if( it != known_monsters.end() && it->first == c ) {
+        if( level > it->second ) {
+            known_monsters.erase( it );
+            known_monsters.emplace( c, level );
+        }
+    } else {
+        known_monsters.emplace( c, level );
+        practice( skill_survival, std::clamp( c->difficulty, 10, 50 ) );
     }
 }
 

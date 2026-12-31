@@ -255,6 +255,8 @@ static const flag_id json_flag_WASH_SOFT( "WASH_SOFT" );
 
 static const furn_str_id furn_f_translocator_buoy( "f_translocator_buoy" );
 
+static const mongroup_id GROUP_FISH( "GROUP_FISH" );
+
 static const harvest_drop_type_id harvest_drop_blood( "blood" );
 
 static const itype_id itype_apparatus( "apparatus" );
@@ -325,7 +327,7 @@ static const json_character_flag json_flag_GLARE_RESIST( "GLARE_RESIST" );
 static const json_character_flag json_flag_PAIN_IMMUNE( "PAIN_IMMUNE" );
 static const json_character_flag json_flag_SUN_GLASSES( "SUN_GLASSES" );
 
-static const mongroup_id GROUP_FISH( "GROUP_FISH" );
+static const limb_score_id limb_score_vision( "vision" );
 
 static const morale_type morale_food_bad( "morale_food_bad" );
 static const morale_type morale_food_good( "morale_food_good" );
@@ -6169,6 +6171,7 @@ static item::extended_photo_def photo_def_for_camera_point( const tripoint_bub_m
     return photo;
 }
 
+
 static void item_save_monsters( Character &p, item &it, const std::vector<monster *> &monster_vec,
                                 const int photo_quality )
 {
@@ -6181,8 +6184,6 @@ static void item_save_monsters( Character &p, item &it, const std::vector<monste
         const std::string name = monster_p->name();
         // Position of <monster type string>
         const size_t mon_str_pos = monster_photos.find( "," + mtype + "," );
-        // Monster gets recorded by the character, add to known types.
-        p.set_knows_creature_type( monster_p->type->id );
         if( mon_str_pos == std::string::npos ) { // New monster.
             monster_photos += string_format( "%s,%d,", mtype, photo_quality );
         } else { // Replace quality character, if new photo is better.
@@ -6190,7 +6191,6 @@ static void item_save_monsters( Character &p, item &it, const std::vector<monste
             const size_t next_comma = monster_photos.find( ',', quality_num_pos );
             const int old_quality =
                 get_quality_from_string( monster_photos.substr( quality_num_pos, next_comma - quality_num_pos ) );
-
             if( photo_quality > old_quality ) {
                 const std::string quality_s = string_format( "%d", photo_quality );
                 cata_assert( quality_s.size() == 1 );
@@ -6208,6 +6208,15 @@ static void item_save_monsters( Character &p, item &it, const std::vector<monste
                                          colorize( name, c_light_blue ) );
                 }
             }
+        }
+        int level = p.get_known_monster_level( monster_p->type->id );
+        if( photo_quality > level ) {
+            const int difficulty = std::clamp( monster_p->type->difficulty, 10, 100 );
+            const int xp = difficulty * ( photo_quality - level ) / 5;
+            p.practice( skill_survival, xp );
+            p.set_knows_creature_type( monster_p->type->id, photo_quality );
+        } else if( photo_quality == 0 && level == 0 ) {
+            p.set_knows_creature_type( monster_p->type->id, photo_quality );
         }
     }
     it.set_var( "CAMERA_MONSTER_PHOTOS", monster_photos );
@@ -6303,9 +6312,7 @@ static bool show_photo_selection( Character &p, item &it, const std::string &var
 
 std::optional<int> iuse::camera( Character *p, item *it, const tripoint_bub_ms & )
 {
-
     enum {c_shot, c_view};
-
     // From item processing
     if( !p ) {
         debugmsg( "%s called action camera that requires character but no character is present",
@@ -6359,11 +6366,9 @@ std::optional<int> iuse::camera( Character *p, item *it, const tripoint_bub_ms &
         tripoint_range<tripoint_bub_ms> aim_bounds = here.points_in_radius( aim_point, 2 );
         std::vector<tripoint_bub_ms> trajectory = line_to( p->pos_bub(), aim_point, 0, 0 );
         trajectory.push_back( aim_point );
-
         p->mod_moves( -to_moves<int>( 1_seconds ) * 0.5 );
         sounds::sound( p->pos_bub(), 8, sounds::sound_t::activity, _( "Click." ), true, "tool",
                        "camera_shutter" );
-
         for( std::vector<tripoint_bub_ms>::iterator point_it = trajectory.begin();
              point_it != trajectory.end();
              ++point_it ) {
@@ -6378,19 +6383,23 @@ std::optional<int> iuse::camera( Character *p, item *it, const tripoint_bub_ms &
                     aim_bounds = here.points_in_radius( trajectory_point, 2 );
                 }
             }
-
             monster *const mon = creatures.creature_at<monster>( trajectory_point, true );
             Character *const guy = creatures.creature_at<Character>( trajectory_point );
             if( mon || guy || trajectory_point == aim_point ) {
-                int dist = trig_dist( p->pos_bub(), trajectory_point );
-                int camera_bonus = it->has_flag( flag_CAMERA_PRO ) ? 10 : 0;
-                int photo_quality = 20 - rng( dist, dist * 2 ) * 2 + rng( camera_bonus / 2, camera_bonus );
-                if( photo_quality > 5 ) {
-                    photo_quality = 5;
-                }
-                if( photo_quality < 0 ) {
-                    photo_quality = 0;
-                }
+                float dist = trig_dist_precise( p->pos_bub(), trajectory_point );
+                float camera_bonus = it->has_flag( flag_CAMERA_PRO ) ? 5.f : 0.f;
+                camera_bonus += p->get_skill_level( skill_computer ) - 5.f;
+                float adjusted_per = p->get_per() * p->get_limb_score( limb_score_vision );
+                camera_bonus += std::clamp( adjusted_per, 1.f, 20.f ) - 8.f;
+                camera_bonus += -10.f + std::min( here.ambient_light_at( trajectory_point ), 20.f );
+                float distance_penalty = 4.f + rng_float( dist * 1.f, dist * 4.f );
+                camera_bonus -= mon->get_dodge();
+                camera_bonus += mon->type->size - 1;
+                camera_bonus -= it->damage_level();
+                int photo_quality = static_cast<int>( std::round(
+                    rng_float( 0.f, 10.f ) - distance_penalty + camera_bonus
+                ) );
+                photo_quality = std::clamp( photo_quality, 0, 5 );
                 if( p->is_blind() ) {
                     photo_quality /= 2;
                 }

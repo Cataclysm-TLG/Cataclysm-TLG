@@ -1009,7 +1009,7 @@ void faction_manager::display() const
             break;
             case tab_mode::TAB_CREATURES: {
                 const std::string no_creatures =
-                    _( "You haven't recorded sightings of any creatures.  Taking photos can be a good way to keep track of them." );
+                    _( "You haven't recorded sightings of any creatures.  Taking photos can be a good way to keep track of them and practice ecology in the process." );
                 const int w = getmaxx( w_missions ) - 31 - 2;
                 if( active_vec_size > 0 ) {
                     draw_scrollbar( w_missions, selection, entries_per_page, active_vec_size,
@@ -1095,13 +1095,16 @@ void faction_manager::display() const
             debugmsg( "The sanity check failed because tab=%d", static_cast<int>( tab ) );
             tab = tab_mode::FIRST_TAB;
         }
-        creatures.clear();
-        creatures.reserve( player_character.get_known_monsters().size() );
-        creatures.insert( creatures.end(), player_character.get_known_monsters().begin(),
-                          player_character.get_known_monsters().end() );
-        std::sort( creatures.begin(), creatures.end(), []( const mtype_id & a, const mtype_id & b ) {
-            return localized_compare( a->nname(), b->nname() );
-        } );
+creatures.clear();
+
+const std::set<mtype_id> known = player_character.get_known_monsters();
+
+creatures.assign( known.begin(), known.end() );
+
+std::sort( creatures.begin(), creatures.end(), []( const mtype_id &a, const mtype_id &b ) {
+    return localized_compare( a->nname(), b->nname() );
+} );
+        creatures.erase( std::unique( creatures.begin(), creatures.end() ), creatures.end() );
         active_vec_size = camps.size();
         if( tab == tab_mode::TAB_FOLLOWERS ) {
             if( selection < followers.size() ) {
