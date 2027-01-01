@@ -4782,6 +4782,7 @@ bool cata_tiles::draw_critter_at( const tripoint_bub_ms &p, lit_level ll, int &h
             const bool use_scaling = get_option<bool>( "CREATURE_TILE_SCALING" );
             float scale_x = 1.0f;
             float scale_y = 1.0f;
+
             if( use_scaling ) {
                 switch( pl->enum_size() ) {
                     case 1:
@@ -4804,6 +4805,24 @@ bool cata_tiles::draw_critter_at( const tripoint_bub_ms &p, lit_level ll, int &h
                         break;
                 }
             }
+
+            const float bmi_fat = pl->get_bmi_fat();
+            if( bmi_fat < character_weight_category::skinny ) {
+                scale_x *= 0.9f;
+            } else if( bmi_fat < character_weight_category::underweight ) {
+                scale_x *= 0.94f;
+            } else if( bmi_fat < character_weight_category::normal ) {
+                scale_x *= 0.96f;
+            } else if( bmi_fat >= character_weight_category::morbidly_obese ) {
+                scale_x *= 1.154f;
+            } else if( bmi_fat >= character_weight_category::very_obese ) {
+                scale_x *= 1.13f;
+            } else if( bmi_fat >= character_weight_category::obese ) {
+                scale_x *= 1.1f;
+            } else if( bmi_fat >= character_weight_category::overweight ) {
+                scale_x *= 1.04f;
+            }
+
             draw_entity_with_overlays( *pl, p, ll, height_3d, scale_x, scale_y );
             result = true;
             if( pl->is_avatar() ) {
