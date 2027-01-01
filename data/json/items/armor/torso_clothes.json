@@ -693,7 +693,7 @@
     "id": "longshirt",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
-    "name": { "str": "long-sleeved t-shirt" },
+    "name": { "str": "long-sleeved shirt" },
     "description": "A soft cotton shirt with long sleeves.",
     "weight": "146 g",
     "volume": "750 ml",
@@ -702,7 +702,7 @@
     "material": [ "cotton" ],
     "symbol": "[",
     "looks_like": "dress_shirt",
-    "color": "blue",
+    "color": "white",
     "warmth": 5,
     "material_thickness": 0.1,
     "flags": [ "VARSIZE", "SKINTIGHT" ],
@@ -710,6 +710,45 @@
       { "covers": [ "torso" ], "coverage": 98, "encumbrance": 4 },
       { "covers": [ "arm_l", "arm_r" ], "coverage": 98, "encumbrance": 4 },
       { "coverage": 95, "covers": [ "cephalopod_tentacle_l", "cephalopod_tentacle_r" ], "encumbrance": 4 }
+    ],
+    "variant_type": "generic",
+    "variants": [
+      {
+        "id": "longshirt",
+        "description": "A white cotton shirt with long sleeves.",
+        "color": "white",
+        "weight": 5
+      },
+      {
+        "id": "gray",
+        "color": "light_gray",
+        "description": "A gray cotton shirt with long sleeves.",
+        "weight": 5
+      },
+      {
+        "id": "black",
+        "color": "dark_gray",
+        "description": "A black cotton shirt with long sleeves.",
+        "weight": 3
+      },
+      {
+        "id": "green",
+        "color": "green",
+        "description": "A green cotton shirt with long sleeves.",
+        "weight": 5
+      },
+      {
+        "id": "purple",
+        "color": "magenta",
+        "description": "A purple cotton shirt with long sleeves.",
+        "weight": 2
+      },
+      {
+        "id": "blue",
+        "color": "blue",
+        "description": "A blue cotton shirt with long sleeves.",
+        "weight": 3
+      }
     ]
   },
   {
