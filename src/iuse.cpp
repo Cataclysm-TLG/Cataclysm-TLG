@@ -6393,8 +6393,14 @@ std::optional<int> iuse::camera( Character *p, item *it, const tripoint_bub_ms &
                 camera_bonus += std::clamp( adjusted_per, 1.f, 20.f ) - 8.f;
                 camera_bonus += -10.f + std::min( here.ambient_light_at( trajectory_point ), 20.f );
                 float distance_penalty = 4.f + rng_float( dist * 1.f, dist * 4.f );
-                camera_bonus -= mon->get_dodge();
-                camera_bonus += mon->type->size - 1;
+                if( mon ) {
+                    camera_bonus -= mon->get_dodge();
+                    camera_bonus += mon->type->size - 1;
+                }
+                if( guy ) {
+                    camera_bonus -= guy->get_dodge();
+                    camera_bonus += guy->get_size() - 1;
+                }
                 camera_bonus -= it->damage_level();
                 int photo_quality = static_cast<int>( std::round(
                     rng_float( 0.f, 10.f ) - distance_penalty + camera_bonus
