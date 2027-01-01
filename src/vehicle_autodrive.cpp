@@ -842,6 +842,8 @@ bool vehicle::autodrive_controller::check_drivable( map &here, const tripoint_bu
     } else if( terrain_type.has_flag( ter_furn_flag::TFLAG_LIQUID ) ) {
         // water and lava
         return false;
+    } else if( terrain_type.has_flag( ter_furn_flag::TFLAG_TIRE_DAMAGE ) || terrain_type.has_flag( ter_furn_flag::TFLAG_SHARP ) ) {
+        return false;
     }
     return true;
 }
