@@ -269,11 +269,24 @@
     "subcategory": "CSC_ARMOR_LEGS",
     "skill_used": "tailor",
     "difficulty": 2,
-    "time": "6 h",
-    "book_learn": [ [ "textbook_tailor", 3 ], [ "tailor_portfolio", 5 ], [ "manual_tailor", 3 ], [ "survival_book", 3 ] ],
+    "time": "5 h",
+    "book_learn": [ [ "textbook_tailor", 1 ], [ "tailor_portfolio", 4 ], [ "manual_tailor", 1 ], [ "survival_book", 1 ] ],
     "proficiencies": [ { "proficiency": "prof_closures" } ],
-    "using": [ [ "tailoring_cotton_sheet", 7 ], [ "fastener_small", 1 ] ],
+    "using": [ [ "tailoring_cotton_sheet", 4 ], [ "fastener_small", 1 ] ],
     "byproducts": [ [ "cotton_patch", 2 ] ]
+  },
+  {
+    "result": "skirt_pencil",
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_ARMOR",
+    "subcategory": "CSC_ARMOR_LEGS",
+    "skill_used": "tailor",
+    "difficulty": 3,
+    "time": "6 h",
+    "book_learn": [ [ "textbook_tailor", 2 ], [ "tailor_portfolio", 4 ], [ "manual_tailor", 2 ] ],
+    "proficiencies": [ { "proficiency": "prof_closures" } ],
+    "using": [ [ "tailoring_nylon_sheet", 6 ], [ "fastener_small", 1 ] ]
   },
   {
     "result": "skirt_leather",
@@ -283,11 +296,11 @@
     "subcategory": "CSC_ARMOR_LEGS",
     "skill_used": "tailor",
     "difficulty": 3,
-    "time": "4 h",
+    "time": "6 h",
     "book_learn": [ [ "textbook_tailor", 2 ], [ "tailor_portfolio", 2 ], [ "manual_tailor", 2 ] ],
     "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_leatherworking" } ],
     "qualities": [ { "id": "LEATHER_AWL", "level": 1 } ],
-    "using": [ [ "fastener_small", 1 ], [ "sewing_standard", 15 ], [ "tailoring_leather_sheet", 1 ] ],
+    "using": [ [ "fastener_small", 1 ], [ "tailoring_leather_sheet", 4 ] ],
     "byproducts": [ [ "leather_patch", 1 ] ]
   },
   {
@@ -298,7 +311,7 @@
     "subcategory": "CSC_ARMOR_LEGS",
     "skill_used": "tailor",
     "difficulty": 2,
-    "time": "3 h",
+    "time": "6 h",
     "book_learn": [ [ "textbook_tailor", 2 ], [ "tailor_portfolio", 2 ], [ "manual_tailor", 2 ] ],
     "proficiencies": [ { "proficiency": "prof_closures" } ],
     "using": [ [ "tailoring_denim_sheet", 4 ], [ "fastener_small", 1 ] ]
@@ -311,7 +324,7 @@
     "subcategory": "CSC_ARMOR_LEGS",
     "skill_used": "tailor",
     "difficulty": 4,
-    "time": "5 h",
+    "time": "7 h",
     "reversible": { "time": "30 m" },
     "book_learn": [ [ "scots_tailor", 3 ] ],
     "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_leatherworking" } ],
@@ -339,7 +352,7 @@
     "subcategory": "CSC_ARMOR_LEGS",
     "skill_used": "tailor",
     "difficulty": 5,
-    "time": "6 h",
+    "time": "7 h",
     "book_learn": [ [ "scots_tailor", 4 ], [ "scots_cookbook", 7 ] ],
     "proficiencies": [ { "proficiency": "prof_closures" } ],
     "using": [ [ "tailoring_canvas_sheet", 7 ], [ "strap_small", 1 ], [ "clasps", 1 ] ]
