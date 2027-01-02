@@ -1050,6 +1050,7 @@
     "items": [
       [ "skirt", 40 ],
       [ "skirt_long", 40 ],
+      [ "skirt_pencil", 40 ],
       [ "skirt_denim", 15 ],
       [ "skirt_leather", 5 ],
       [ "dress", 120 ],
@@ -1153,6 +1154,7 @@
       [ "motorbike_pants", 5 ],
       [ "breeches", 5 ],
       [ "skirt", 75 ],
+      [ "skirt_pencil", 30 ],
       [ "skirt_long", 50 ],
       [ "skirt_denim", 10 ],
       [ "dress", 70 ],
@@ -1381,6 +1383,7 @@
       [ "pants_cargo", 70 ],
       [ "shorts_cargo", 50 ],
       [ "skirt", 75 ],
+      [ "skirt_pencil", 20 ],
       [ "skirt_long", 55 ],
       [ "skirt_denim", 10 ],
       [ "skirt_leather", 5 ],
@@ -1463,6 +1466,7 @@
       [ "tophat", 30 ],
       [ "tux", 50 ],
       [ "gown", 50 ],
+      [ "skirt_pencil", 40 ],
       [ "long_glove_white", 30 ],
       [ "breeches", 10 ]
     ]
@@ -1808,6 +1812,7 @@
       { "item": "polo_shirt", "prob": 65 },
       { "item": "dress_shirt", "prob": 60 },
       { "item": "denim_shirt", "prob": 30 },
+      { "item": "skirt_pencil", "prob": 60 },
       { "item": "tank_top", "prob": 50 },
       { "item": "camisole", "prob": 30 },
       { "item": "bra", "prob": 30 },
@@ -2286,6 +2291,7 @@
       [ "pants", 75 ],
       [ "pants_cargo", 70 ],
       [ "skirt", 75 ],
+      [ "skirt_pencil", 20 ],
       [ "skirt_long", 60 ],
       [ "skirt_denim", 10 ]
     ]
@@ -2888,6 +2894,7 @@
       [ "longshirt", 80 ],
       [ "polo_shirt", 65 ],
       [ "dress_shirt", 60 ],
+      [ "skirt_pencil", 30 ],
       [ "shirt_western", 30 ],
       [ "denim_shirt", 20 ],
       [ "tank_top", 50 ],
