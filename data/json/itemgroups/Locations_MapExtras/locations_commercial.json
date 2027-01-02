@@ -1596,6 +1596,7 @@
       [ "skirt_leather", 15 ],
       [ "nanoskirt", 15 ],
       [ "skirt", 10 ],
+      [ "skirt_pencil", 5 ],
       [ "hot_pants", 20 ],
       [ "hot_pants_leather", 20 ],
       [ "hot_pants_fur", 20 ],

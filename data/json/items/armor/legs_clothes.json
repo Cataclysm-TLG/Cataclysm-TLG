@@ -930,6 +930,84 @@
     ]
   },
   {
+    "id": "skirt_pencil",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "pencil skirt" },
+    "description": "A form-fitting business skirt.  It looks professional, but its sleek cut is a bit restrictive.",
+    "weight": "320 g",
+    "volume": "400 ml",
+    "price": "80 USD",
+    "price_postapoc": "50 cent",
+    "material": [ "nylon" ],
+    "symbol": "[",
+    "looks_like": "kilt",
+    "color": "dark_gray",
+    "warmth": 8,
+    "material_thickness": 0.15,
+    "flags": [ "VARSIZE", "FANCY" ],
+    "armor": [
+      {
+        "encumbrance": 10,
+        "coverage": 98,
+        "covers": [ "leg_l", "leg_r" ],
+        "specifically_covers": [ "leg_hip_l", "leg_hip_r" ]
+      },
+      {
+        "coverage": 100,
+        "covers": [ "leg_l", "leg_r" ],
+        "specifically_covers": [ "leg_upper_l", "leg_upper_r" ]
+      },
+      {
+        "coverage": 75,
+        "covers": [ "leg_l", "leg_r" ],
+        "specifically_covers": [ "leg_knee_l", "leg_knee_r" ]
+      },
+      { "covers": [ "long_tail" ], "specifically_covers": [ "long_tail_base" ], "coverage": 98, "encumbrance": 10 },
+      { "covers": [ "long_tail" ], "specifically_covers": [ "long_tail_tip" ], "coverage": 10 },
+      {
+        "encumbrance": 2,
+        "coverage": 98,
+        "covers": [
+          "cephalopod_arm_1",
+          "cephalopod_arm_2",
+          "cephalopod_arm_3",
+          "cephalopod_arm_4",
+          "cephalopod_arm_5",
+          "cephalopod_arm_6"
+        ],
+        "specifically_covers": [
+          "cephalopod_arm_1_base",
+          "cephalopod_arm_2_base",
+          "cephalopod_arm_3_base",
+          "cephalopod_arm_4_base",
+          "cephalopod_arm_5_base",
+          "cephalopod_arm_6_base"
+        ]
+      },
+      {
+        "encumbrance": 2,
+        "coverage": 20,
+        "covers": [
+          "cephalopod_arm_1",
+          "cephalopod_arm_2",
+          "cephalopod_arm_3",
+          "cephalopod_arm_4",
+          "cephalopod_arm_5",
+          "cephalopod_arm_6"
+        ],
+        "specifically_covers": [
+          "cephalopod_arm_1_tip",
+          "cephalopod_arm_2_tip",
+          "cephalopod_arm_3_tip",
+          "cephalopod_arm_4_tip",
+          "cephalopod_arm_5_tip",
+          "cephalopod_arm_6_tip"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pants_costume",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],

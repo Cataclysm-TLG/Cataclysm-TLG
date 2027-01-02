@@ -4066,7 +4066,7 @@
       {
         "covers": [ "gastropod_foot" ],
         "coverage": 50,
-        "encumbrance": 3,
+        "encumbrance": 2,
         "specifically_covers": [ "gastropod_foot_draped" ],
         "layers": [ "BELTED" ]
       },
@@ -4162,14 +4162,14 @@
     "material_thickness": 0.3,
     "flags": [ "VARSIZE" ],
     "armor": [
-      { "covers": [ "torso" ], "specifically_covers": [ "torso_lower" ], "coverage": 100, "encumbrance": 12 },
+      { "covers": [ "torso" ], "specifically_covers": [ "torso_lower" ], "coverage": 100, "encumbrance": 4 },
       { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95 },
-      { "covers": [ "arm_l", "arm_r" ], "coverage": 98, "encumbrance": 12 },
+      { "covers": [ "arm_l", "arm_r" ], "coverage": 98, "encumbrance": 4 },
       {
         "covers": [ "cephalopod_tentacle_l", "cephalopod_tentacle_r" ],
         "coverage": 100,
         "specifically_covers": [ "cephalopod_tentacle_l_base", "cephalopod_tentacle_r_base" ],
-        "encumbrance": 12
+        "encumbrance": 4
       },
       {
         "covers": [ "cephalopod_tentacle_l", "cephalopod_tentacle_r" ],
